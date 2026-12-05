@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d2b">
+  <meta name="description" content="Explore constitutions, discover laws and research legal systems around the world with World Law Atlas.">
+  <title>World Law Atlas — Understand the law, wherever life takes you</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23101d2b'/%3E%3Cpath d='M50 15 78 31v38L50 85 22 69V31z' fill='none' stroke='%23e8b96c' stroke-width='5'/%3E%3Cpath d='M50 15v70M22 31l56 38M78 31 22 69' fill='none' stroke='%23e8b96c' stroke-width='3'/%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="app-shell">
+    <header class="site-header">
+      <a class="brand" href="#" data-page="home" aria-label="World Law Atlas home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 42 42" fill="none"><path d="M21 3.8 36 12.4v17.2L21 38.2 6 29.6V12.4L21 3.8Z" stroke="currentColor" stroke-width="1.7"/><path d="M21 4v34M6.2 12.5 35.8 29.5M35.8 12.5 6.2 29.5" stroke="currentColor" stroke-width="1.15" opacity=".8"/><circle cx="21" cy="21" r="5.1" fill="currentColor"/></svg>
+        </span>
+        <span class="brand-copy"><strong>WORLD LAW <span>ATLAS</span></strong><small>KNOW THE LAW. EXPLORE THE WORLD.</small></span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-page="home">Overview</button>
+        <button class="nav-link" data-page="constitutions">Constitutions</button>
+        <button class="nav-link" data-page="laws">Laws &amp; rules</button>
+        <button class="nav-link" data-page="compare">Compare</button>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button" id="themeButton" aria-label="Change appearance" title="Appearance"><span class="theme-glyph">◐</span></button>
+        <button class="sign-in-button" id="accountButton"><span class="avatar-dot">H</span><span>Account</span></button>
+        <button class="mobile-menu-button" id="mobileMenuButton" aria-label="Open navigation" aria-expanded="false">☰</button>
+      </div>
+    </header>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+      <button data-page="home" class="active">Overview</button>
+      <button data-page="constitutions">Constitutions</button>
+      <button data-page="laws">Laws &amp; rules</button>
+      <button data-page="compare">Compare</button>
+      <button data-page="ai">AI research</button>
+    </nav>
+
+    <main id="main">
+      <section class="page active" id="page-home" data-page-view="home">
+        <section class="hero">
+          <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+          <div class="hero-map" aria-hidden="true">
+            <svg viewBox="0 0 700 500" fill="none">
+              <defs><linearGradient id="mapline" x1="70" y1="40" x2="620" y2="440"><stop stop-color="#e8b96c" stop-opacity=".08"/><stop offset="1" stop-color="#e8b96c" stop-opacity=".48"/></linearGradient></defs>
+              <circle cx="350" cy="250" r="207" stroke="url(#mapline)" stroke-width="1.2"/><ellipse cx="350" cy="250" rx="105" ry="207" stroke="#e8b96c" stroke-opacity=".16"/><ellipse cx="350" cy="250" rx="170" ry="207" stroke="#e8b96c" stroke-opacity=".13"/><path d="M146 250h408M174 157h352M174 343h352M350 43v414" stroke="#e8b96c" stroke-opacity=".14"/>
+              <path d="m205 135 40-34 46 8 20 25-13 25-35 8-22 26-30-8-14-26-17-7 25-17ZM294 211l43-10 31 19 6 33-22 20-5 46-22 42-27-30-9-50-23-34 28-36ZM375 105l46-17 48 13 21 30-17 25-38-1-25 19-28-19-16-28 9-22ZM469 225l52-10 31 24-12 30-47 3-34-23 10-24ZM522 321l27-12 24 18-9 25-31 5-17-17 6-19Z" fill="#e8b96c" fill-opacity=".12" stroke="#e8b96c" stroke-opacity=".38" stroke-width="1.4"/>
+              <circle cx="245" cy="146" r="4" fill="#e8b96c"/><circle cx="345" cy="274" r="4" fill="#e8b96c"/><circle cx="470" cy="150" r="4" fill="#e8b96c"/><circle cx="516" cy="248" r="4" fill="#e8b96c"/>
+            </svg>
+          </div>
+          <div class="hero-content">
+            <div class="eyebrow"><span class="eyebrow-line"></span> A WORLDWIDE LEGAL KNOWLEDGE PLATFORM</div>
+            <h1>Understand the law.<br><em>Wherever life</em> takes you.</h1>
+            <p class="hero-description">Explore constitutions, discover laws and ask questions about the legal systems that shape countries, states and communities around the world.</p>
+            <div class="hero-search-wrap">
+              <span class="search-symbol">⌕</span>
+              <input id="globalSearch" type="search" placeholder="Search a country, constitution, law or legal topic..." autocomplete="off" aria-label="Search countries and legal topics">
+              <button id="searchButton" class="search-submit">Search <span>→</span></button>
+              <div class="search-results" id="searchResults" role="listbox" aria-label="Search suggestions"></div>
+            </div>
+            <div class="hero-meta"><span><i class="status-pulse"></i> Global legal discovery</span><span>•</span><span>Built for curious minds</span></div>
+          </div>
+          <div class="hero-side-note"><span class="side-note-rule"></span><span>LAW<br>HAS NO<br>BORDERS.</span></div>
+          <div class="hero-bottomline"><span>01 / DISCOVER</span><span>CONSTITUTIONS · LEGISLATION · LEGAL RESEARCH</span></div>
+        </section>
+
+        <section class="quick-ai-section">
+          <div class="quick-ai-card">
+            <div class="ai-emblem"><span>✳</span></div>
+            <div class="quick-ai-copy">
+              <div class="eyebrow eyebrow-light">YOUR WORLDWIDE LEGAL RESEARCHER</div>
+              <h2>One question can open up a world of law.</h2>
+              <p>Ask whether a country has a particular law, explore a constitutional right, or compare how different places approach the same issue.</p>
+            </div>
+            <form class="quick-ai-form" id="quickAskForm">
+              <label for="quickQuestion">What would you like to understand?</label>
+              <div class="quick-input-row"><input id="quickQuestion" required placeholder="e.g. Does Ghana protect freedom of expression?"><button type="submit" aria-label="Ask the AI research assistant">Ask AI <span>↗</span></button></div>
+              <div class="quick-suggestions"><button type="button" data-prompt="Does a state in the United States have its own constitution?">State constitutions</button><button type="button" data-prompt="How do countries protect the right to education?">Right to education</button><button type="button" data-prompt="Compare privacy protections in different countries.">Privacy protections</button></div>
+            </form>
+          </div>
+        </section>
+
+        <section class="section-block pillars-section">
+          <div class="section-heading"><div><div class="eyebrow">EXPLORE THE PLATFORM</div><h2>Three ways into the world of law.</h2></div><p>From original legal texts to intelligent research, everything begins with a question.</p></div>
+          <div class="pillar-grid">
+            <button class="pillar-card pillar-constitution" data-page="constitutions">
+              <div class="pillar-top"><span class="pillar-icon">§</span><span class="card-arrow">↗</span></div>
+              <div class="pillar-number">01 — THE FOUNDATIONS</div><h3>Constitutions</h3><p>Explore the highest legal frameworks of countries and the constitutional arrangements of their states and regions.</p><span class="text-link">Explore the library <b>→</b></span>
+              <div class="pillar-watermark">§</div>
+            </button>
+            <button class="pillar-card pillar-laws" data-page="laws">
+              <div class="pillar-top"><span class="pillar-icon">⚖</span><span class="card-arrow">↗</span></div>
+              <div class="pillar-number">02 — THE RULES</div><h3>Laws &amp; rules</h3><p>Discover legislation, regulations, court decisions and official guidance across jurisdictions.</p><span class="text-link">Discover legal topics <b>→</b></span>
+              <div class="pillar-watermark">⚖</div>
+            </button>
+            <button class="pillar-card pillar-ai" data-page="ai">
+              <div class="pillar-top"><span class="pillar-icon">✳</span><span class="card-arrow">↗</span></div>
+              <div class="pillar-number">03 — THE INTELLIGENCE</div><h3>AI legal research</h3><p>Ask about any country, state or place. Find relevant laws, understand provisions and compare legal systems.</p><span class="text-link">Start a conversation <b>→</b></span>
+              <div class="pillar-watermark">✳</div>
+            </button>
+          </div>
+        </section>
+
+        <section class="section-block explore-section">
+          <div class="section-heading"><div><div class="eyebrow">A WORLD OF JURISDICTIONS</div><h2>Start with a place.</h2></div><button class="subtle-link" data-page="constitutions">Browse all jurisdictions <span>→</span></button></div>
+          <div class="continent-grid">
+            <button class="continent-card africa" data-continent="Africa"><span class="continent-symbol">◉</span><span class="continent-name">Africa</span><span class="continent-caption">Explore countries &amp; regions</span><span class="continent-arrow">↗</span></button>
+            <button class="continent-card europe" data-continent="Europe"><span class="continent-symbol">◎</span><span class="continent-name">Europe</span><span class="continent-caption">Explore countries &amp; regions</span><span class="continent-arrow">↗</span></button>
+            <button class="continent-card asia" data-continent="Asia"><span class="continent-symbol">◇</span><span class="continent-name">Asia</span><span class="continent-caption">Explore countries &amp; regions</span><span class="continent-arrow">↗</span></button>
+            <button class="continent-card americas" data-continent="Americas"><span class="continent-symbol">◌</span><span class="continent-name">Americas</span><span class="continent-caption">Explore countries &amp; regions</span><span class="continent-arrow">↗</span></button>
+            <button class="continent-card oceania" data-continent="Oceania"><span class="continent-symbol">✧</span><span class="continent-name">Oceania</span><span class="continent-caption">Explore countries &amp; regions</span><span class="continent-arrow">↗</span></button>
+          </div>
+        </section>
+
+        <section class="section-block trust-section">
+          <div class="trust-intro"><div class="eyebrow">BUILT AROUND TRUST</div><h2>Legal knowledge deserves reliable sources.</h2><p>Every legal answer should lead back to the document, authority and version behind it. The platform is designed to distinguish verified law from material that still needs checking.</p></div>
+          <div class="trust-points"><div class="trust-point"><span>01</span><div><strong>Source first</strong><p>Prioritise official government and legislative sources.</p></div></div><div class="trust-point"><span>02</span><div><strong>Version aware</strong><p>Keep dates, amendments and historical versions visible.</p></div></div><div class="trust-point"><span>03</span><div><strong>Clear about certainty</strong><p>Show what is verified, what is pending and what is unavailable.</p></div></div></div>
+        </section>
+      </section>
+
+      <section class="page inner-page" id="page-constitutions" data-page-view="constitutions">
+        <div class="page-intro"><div class="eyebrow">THE FOUNDATIONS OF GOVERNMENT</div><h1>Constitution <em>library.</em></h1><p>Explore constitutional systems by country and jurisdiction. The directory is ready to grow; verified legal texts will appear as they are collected and checked.</p></div>
+        <div class="directory-toolbar"><div class="directory-search"><span>⌕</span><input id="countryFilter" type="search" placeholder="Find a country or jurisdiction..." aria-label="Filter countries"></div><div class="select-wrap"><select id="continentFilter" aria-label="Filter by continent"><option value="all">All regions</option><option>Africa</option><option>Asia</option><option>Europe</option><option>Americas</option><option>Oceania</option></select></div></div>
+        <div class="coverage-notice"><span class="notice-icon">i</span><div><strong>Directory preview</strong><p>Country names below are navigation examples, not claims that their constitutional documents have already been ingested or verified.</p></div></div>
+        <div class="country-grid" id="countryGrid"></div>
+        <div class="empty-state hidden" id="countryEmpty">No matching countries in this directory preview.</div>
+      </section>
+
+      <section class="page inner-page" id="page-laws" data-page-view="laws">
+        <div class="page-intro"><div class="eyebrow">BEYOND THE CONSTITUTION</div><h1>Laws, rules <em>&amp; guidance.</em></h1><p>Search the wider legal landscape, from Acts and regulations to court decisions and local rules.</p></div>
+        <div class="topic-search-panel"><div class="topic-search-icon">⌕</div><div><strong>What legal topic are you researching?</strong><p>Search by subject, country, authority or the words you remember.</p></div><button class="outline-button" data-page="ai">Ask legal AI ↗</button></div>
+        <div class="section-heading compact-heading"><div><div class="eyebrow">EXPLORE BY SUBJECT</div><h2>Legal topic collections</h2></div><span class="muted-small">Topic directory preview</span></div>
+        <div class="topic-grid" id="topicGrid"></div>
+        <div class="coverage-notice bottom-notice"><span class="notice-icon">i</span><div><strong>Legal coverage is being established</strong><p>These are research categories. No individual statute or regulation is represented as available until its source and status are verified.</p></div></div>
+      </section>
+
+      <section class="page inner-page ai-page" id="page-ai" data-page-view="ai">
+        <div class="ai-page-header"><div><div class="eyebrow">GLOBAL LEGAL DISCOVERY</div><h1>Ask the world <em>of law.</em></h1><p>Ask about any constitution, law or legal system. You choose the place; the question can go anywhere.</p></div><div class="ai-header-symbol">✳</div></div>
+        <div class="ai-workspace">
+          <aside class="ai-sidebar"><div class="sidebar-label">RESEARCH TOOLS</div><button class="sidebar-action active" data-ai-mode="question"><span>✳</span> Ask a question</button><button class="sidebar-action" data-ai-mode="existence"><span>⌕</span> Does this law exist?</button><button class="sidebar-action" data-ai-mode="compare"><span>⇄</span> Compare jurisdictions</button><button class="sidebar-action" data-ai-mode="destination"><span>⌖</span> Destination research</button><div class="sidebar-divider"></div><div class="sidebar-label">YOUR RESEARCH</div><div class="history-placeholder"><span>◷</span><p>Your research history will appear here after accounts and secure sync are connected.</p></div></aside>
+          <div class="chat-panel">
+            <div class="chat-topline"><div class="chat-status"><span class="ai-live-dot"></span><strong>World Legal Research</strong><span class="beta-label">PREVIEW</span></div><button class="clear-chat" id="clearChat">Clear ↺</button></div>
+            <div class="chat-messages" id="chatMessages">
+              <div class="assistant-message"><div class="assistant-avatar">✳</div><div class="message-content"><div class="message-author">ATLAS INTELLIGENCE <span>• PREVIEW</span></div><div class="message-bubble"><h3>What would you like to find out?</h3><p>Ask whether a country or state has a particular law, explore a constitutional provision, or compare how different places approach an issue.</p><p class="message-small">For reliable answers, the live research engine must be connected to verified legal documents. This preview will not invent legal answers.</p></div><div class="prompt-chips"><button data-prompt="Does Nigeria have a constitutional right to freedom of expression?">Constitutional rights</button><button data-prompt="Does a state in the United States have its own constitution?">State constitutions</button><button data-prompt="Which countries have data protection laws?">Find a type of law</button></div></div></div>
+            </div>
+            <form class="chat-composer" id="chatForm"><div class="composer-context"><label for="jurisdictionInput">PLACE OR JURISDICTION <span>OPTIONAL</span></label><input id="jurisdictionInput" placeholder="Any country, state, region or place"></div><div class="composer-entry"><textarea id="chatInput" rows="2" required placeholder="Ask any question about a constitution, law or legal system..."></textarea><button type="submit" aria-label="Send question">↑</button></div><div class="composer-foot"><span>Use clear questions. Include a date when the timing matters.</span><span>AI answers require source verification.</span></div></form>
+          </div>
+        </div>
+        <div class="ai-disclaimer"><span>ⓘ</span><p><strong>Research preview, not legal advice.</strong> This interface is ready for a source-grounded AI service, but live legal retrieval is not connected yet. It will not present placeholder responses as legal facts.</p></div>
+      </section>
+
+      <section class="page inner-page" id="page-compare" data-page-view="compare">
+        <div class="page-intro"><div class="eyebrow">SEE THE DIFFERENCES</div><h1>Compare legal <em>systems.</em></h1><p>Explore how different jurisdictions approach the same constitutional or legal topic.</p></div>
+        <div class="compare-builder"><div class="compare-select"><label for="compareA">JURISDICTION A</label><select id="compareA"><option>Nigeria</option><option>Ghana</option><option>South Africa</option><option>United States</option><option>India</option></select></div><div class="compare-versus">VS</div><div class="compare-select"><label for="compareB">JURISDICTION B</label><select id="compareB"><option>South Africa</option><option>Nigeria</option><option>Ghana</option><option>United States</option><option>India</option></select></div><div class="compare-topic"><label for="compareTopic">WHAT WOULD YOU LIKE TO COMPARE?</label><input id="compareTopic" placeholder="e.g. Freedom of expression, citizenship, privacy..."></div><button class="primary-button" id="startCompare">Prepare comparison <span>→</span></button></div>
+        <div class="compare-empty"><div class="compare-empty-icon">⇄</div><h2>Good comparisons start with good sources.</h2><p>Once verified constitutional texts and legislation are connected, this space will show the original provisions side by side, explain differences and link to each source.</p><span class="coming-label">COMPARISON ENGINE — NOT CONNECTED YET</span></div>
+      </section>
+
+      <section class="page inner-page" id="page-account" data-page-view="account">
+        <div class="page-intro"><div class="eyebrow">YOUR SPACE</div><h1>Make research <em>your own.</em></h1><p>Accounts, saved documents and synchronised research history will be connected in a later foundation update.</p></div>
+        <div class="account-preview"><div class="account-avatar-large">H</div><h2>Your research, in one place.</h2><p>When secure accounts are connected, you will be able to save legal documents, keep AI conversations and continue research across devices.</p><span class="coming-label">ACCOUNT SERVICES NOT CONNECTED YET</span></div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><a class="footer-brand" href="#" data-page="home">WORLD LAW <span>ATLAS</span></a><span>Know the law. Explore the world.</span><span class="footer-right">A legal information and research platform · <span id="footerYear"></span></span></footer>
+  </div>
+
+  <nav class="mobile-bottom-nav" aria-label="Quick navigation"><button class="active" data-page="home"><span>⌂</span>Home</button><button data-page="constitutions"><span>§</span>Constitutions</button><button data-page="laws"><span>⚖</span>Laws</button><button data-page="ai"><span>✳</span>AI Guide</button></nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
