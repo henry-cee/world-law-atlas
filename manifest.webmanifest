@@ -1,0 +1,12 @@
+{
+  "name": "World Law Atlas",
+  "short_name": "Law Atlas",
+  "description": "Explore constitutions, discover laws and research legal systems around the world.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f7f8fa",
+  "theme_color": "#101d2b",
+  "icons": [{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
