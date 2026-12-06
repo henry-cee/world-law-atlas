@@ -71,6 +71,13 @@ def main() -> None:
         "native": "東京",
         "translations": {},
     })
+
+    shards, counts, native_records = MODULE.build_search_shards([], [], [city], "test")
+    assert isinstance(native_records, int)
+    assert native_records == 1
+    assert counts == {"states": 0, "counties": 0, "cities": 1}
+    native_bucket = MODULE.search_bucket("بلدة")
+    assert any(row["id"] == 30 for row in shards[native_bucket])
     print("PASS: state, county, city joins, source tags, count keys and translated native-script search")
 
 
