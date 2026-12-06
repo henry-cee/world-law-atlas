@@ -13,7 +13,10 @@ The deployed first interface is organised around **two bottom tabs only: Home an
 - Country profile pages with national constitution, national laws, subnational jurisdictions and local-place entry points.
 - Nigeria hierarchy: country → 36 states plus FCT → state capital / populated place / LGA → ward.
 - Country-specific worldwide state / province / region lists and place packs, loaded on demand.
-- Global gazetteer pipeline built from GeoNames `allCountries.zip`, including more than five million populated-place records when the source snapshot is refreshed.
+- Global gazetteer pipeline built from GeoNames `allCountries.zip`, including more than five million populated-place records in the current snapshot.
+- Supplementary geoBoundaries administrative units and Countries States Cities records, loaded by country after a validated refresh.
+- Multilingual GeoNames alternate names and primary native-script names, searched through Unicode-aware prefix shards.
+- Nigeria's separate 929-record cities500 extract is loaded into the initial location search index.
 - Back navigation and breadcrumbs on location pages.
 - Country, state and city / local-area dropdown selection.
 
@@ -80,7 +83,7 @@ World Law Atlas is a legal-information and research product, not a substitute fo
 
 ## Worldwide gazetteer refresh
 
-The initial full GeoNames `allCountries.zip` import is being run through GitHub Actions. It generates country-specific compressed packs and two-character search shards. The app loads country packs and search shards on demand. GeoNames is broad but not guaranteed exhaustive; see [DATA_SOURCES.md](DATA_SOURCES.md).
+The full GeoNames `allCountries.zip` import is published through GitHub Actions. Each successful multi-source refresh also publishes country-specific geoBoundaries and CSC packs, multilingual alternate-name shards, and search manifests. The app loads country packs and matching search shards on demand. These sources are broad but do not guarantee that every settlement is represented; see [DATA_SOURCES.md](DATA_SOURCES.md).
 
 
 Initial worldwide gazetteer refresh trigger: `[refresh-places]`.

@@ -54,7 +54,7 @@ jobs:
         run: python scripts/refresh-geonames-aliases.py
       - name: Validate generated place data
         id: validate
-        if: steps.ingest.outcome == 'success' && steps.boundaries.outcome == 'success' && steps.csc.outcome == 'success' && steps.aliases.outcome == 'success' && steps.aliases.outcome == 'success'
+        if: steps.ingest.outcome == 'success' && steps.boundaries.outcome == 'success' && steps.csc.outcome == 'success' && steps.aliases.outcome == 'success'
         run: |
           python - <<'PY'
           import json
@@ -82,6 +82,8 @@ jobs:
           aliases = json.loads(alias_path.read_text(encoding="utf-8"))
           assert aliases["license"] == "CC-BY-4.0"
           assert aliases["matchedAlternateNames"] >= 500_000
+          assert aliases["searchRecords"] >= aliases["matchedAlternateNames"]
+          assert isinstance(aliases.get("primaryNativeScriptNames"), int)
           assert aliases["matchedPlaceIDs"] >= 250_000
           assert aliases["languageCount"] >= 20
           assert aliases["searchShardCount"] >= 50
@@ -89,6 +91,8 @@ jobs:
           assert len(alias_shards) == aliases["searchShardCount"]
           print("Validated GeoNames alternate names: " + json.dumps({
               "aliases": aliases["matchedAlternateNames"],
+              "primaryNativeNames": aliases["primaryNativeScriptNames"],
+              "searchRecords": aliases["searchRecords"],
               "places": aliases["matchedPlaceIDs"],
               "languages": aliases["languageCount"],
               "shards": aliases["searchShardCount"]
@@ -110,8 +114,11 @@ jobs:
           print("Validated CSC counts: " + json.dumps(csc["counts"], sort_keys=True))
           shard_files = list(Path("data/place-search").glob("*.json.gz"))
           assert len(shard_files) >= 20
-          assert all(len(p.name.split(".")[0]) == 3 for p in shard_files)
+          assert all(p.name.endswith(".json.gz") and p.stem for p in shard_files)
           assert len(data["searchShards"]) == len(shard_files)
+          nigeria_places = json.loads(Path("data/nigeria-populated-places.json").read_text(encoding="utf-8"))
+          assert len(nigeria_places["records"]) == nigeria_places["count"] >= 900
+          assert all(row.get("state") for row in nigeria_places["records"])
           print(f"Validated {data['populatedPlaces']:,} populated places across {data['countryCodes']} country codes and {len(shard_files)} shards")
           PY
       - name: Commit updated data for every user

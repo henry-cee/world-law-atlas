@@ -140,18 +140,29 @@ def normalized(value: str) -> str:
 
 def search_bucket(value: str) -> str:
     key = normalized(value)
-    return key[:3].ljust(3, "_") if key else "___"
+    if key:
+        return key[:3].ljust(3, "_")
+    native = unicodedata.normalize("NFKC", str(value or "")).casefold()
+    chars = [char for char in native if char.isalnum()]
+    return "u-" + "-".join(f"{ord(char):x}" for char in chars[:2]) if chars else "___"
 
 
-def needs_native_search_shard(row: dict) -> bool:
-    """Index non-Latin native names and translations in the shared native-script shard."""
-    if search_bucket(row.get("name") or "") == "___":
-        return False
+def native_search_buckets(row: dict) -> set[str]:
+    """Return additional buckets for supplied native names and translations."""
+    primary_bucket = search_bucket(row.get("name") or "")
     candidates = [row.get("native")]
     translations = row.get("translations") or {}
     if isinstance(translations, dict):
         candidates.extend(translations.values())
-    return any(value and not ascii_name(str(value)) for value in candidates)
+    return {
+        search_bucket(str(value))
+        for value in candidates
+        if value and search_bucket(str(value)) != primary_bucket
+    }
+
+
+def needs_native_search_shard(row: dict) -> bool:
+    return bool(native_search_buckets(row))
 
 
 def clean_translations(value) -> dict:
@@ -386,7 +397,7 @@ def main() -> None:
             city_by_country[row["countryCode"]].append(row)
 
     search_shards = defaultdict(list)
-    native_shard_records = []
+    native_shard_records = 0
     index_counts = {"states": 0, "counties": 0, "cities": 0}
     for record_type, rows in (
         ("state", normalized_states),
@@ -395,13 +406,14 @@ def main() -> None:
     ):
         for row in rows:
             record = make_search_record(row, record_type, release_version)
-            search_shards[search_bucket(row["name"])].append(record)
-            if needs_native_search_shard(row):
-                native_shard_records.append(record)
+            primary_bucket = search_bucket(row["name"])
+            buckets = {primary_bucket} | native_search_buckets(row)
+            for bucket in buckets:
+                search_shards[bucket].append(record)
+            if buckets - {primary_bucket}:
+                native_shard_records += 1
             index_counts[INDEX_COUNT_KEYS[record_type]] += 1
 
-    if native_shard_records:
-        search_shards["___"].extend(native_shard_records)
     search_shards.setdefault("___", [])
 
     for code in sorted(country_codes):

@@ -7,7 +7,9 @@ This repository builds geographic navigation data separately from legal document
 - The country and territory directory is maintained in `data/world-jurisdictions.json`.
 - The worldwide location gazetteer is generated from the GeoNames daily `allCountries.zip` export and its administrative-code tables.
 - Country packs are written to `data/places/{ISO2}.json.gz`.
-- Search shards are written to `data/place-search/{prefix}.json.gz`.
+- GeoNames search shards are written to `data/place-search/{prefix}.json.gz`; native-script primary names and alternate names use Unicode-aware shards in `data/place-alias-search/{prefix}.json.gz`.
+- Supplementary administrative units are written to `data/admin-boundaries/{ISO2}.json.gz` and `data/admin-search/{prefix}.json.gz`.
+- Supplementary country/state/county/city records are written to `data/csc/{ISO2}.json.gz` and `data/csc-search/{prefix}.json.gz`, with their ODbL notices kept separately.
 - Packs retain populated places, named localities, and available administrative divisions through level 5.
 - The importer validates the source volume, country coverage, file counts, schema and attribution before generated data can be committed.
 - The deployment workflow publishes the generated files centrally so all users receive the same dataset without reinstalling the app.
@@ -32,9 +34,9 @@ A 6 December 2026 refresh attempt generated 5,235,142 populated-place records ac
 ### Confirmed gaps
 
 - Not every village, hamlet, neighbourhood, locality, ward, municipal boundary or locally used name is guaranteed to exist in the worldwide gazetteer.
-- The checked-in snapshot does not yet contain the generated admin-boundaries, admin-search, csc, csc-search or place-alias-search indexes. These remain pending publication by a successful refresh.
+- Supplementary indexes are published together only when every source importer and the validation gate succeeds. A failed importer preserves the last fully validated snapshot instead of publishing partial source data.
 - Geographic presence does not prove a legal jurisdiction. Local laws, council by-laws, territorial rules and municipal regulations require separate official-source research.
 - Administrative tiers differ by country. A global count must not imply that every country has the same state, county, LGA or ward structure.
 
 
-The optional supplementary data refresh has been requested again after lowering the source-record threshold to the observed 230-country coverage; publishing remains conditional on the complete refresh and validation checks passing.
+The refresh workflow also validates the separate Nigeria cities500 file, source attribution, generated shard counts, country-pack counts and minimum record volumes before publishing.

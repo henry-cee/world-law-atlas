@@ -56,6 +56,15 @@ def ascii_key(value: str) -> str:
     return value
 
 
+def search_bucket(value: str) -> str:
+    key = ascii_key(value)
+    if key:
+        return key[:3].ljust(3, "_")
+    native = unicodedata.normalize("NFKC", value or "").casefold()
+    chars = [char for char in native if char.isalnum()]
+    return "u-" + "-".join(f"{ord(char):x}" for char in chars[:2]) if chars else "___"
+
+
 def read_admin_table(path: Path, level: int) -> dict[tuple[str, ...], dict[str, str]]:
     result: dict[tuple[str, ...], dict[str, str]] = {}
     with path.open("r", encoding="utf-8") as source:
@@ -210,8 +219,7 @@ def main() -> None:
                         raise RuntimeError(
                             f"Decoded GeoNames row has {len(item) + 1} columns; expected {GEO_COLUMN_COUNT}"
                         )
-                    key = item[17]
-                    bucket = key[:3].ljust(3, "_") if key else "___"
+                    bucket = search_bucket(item[3] or item[2])
                     batch.append((*item, bucket))
                     if len(batch) >= BATCH:
                         db.executemany(GEO_INSERT_SQL, batch)

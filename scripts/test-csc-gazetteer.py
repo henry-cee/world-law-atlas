@@ -55,8 +55,13 @@ def main() -> None:
     assert indexed["stateName"] == "Abia"
     assert "بلدة" in indexed["keys"]
     assert MODULE.search_bucket("Abia") == "abi"
-    assert MODULE.search_bucket("東京") == "___"
+    assert MODULE.search_bucket("東京") == "u-6771-4eac"
     assert MODULE.needs_native_search_shard({
+        "name": "Example Town",
+        "native": None,
+        "translations": {"zh": "东京"},
+    })
+    assert MODULE.search_bucket("东京") in MODULE.native_search_buckets({
         "name": "Example Town",
         "native": None,
         "translations": {"zh": "东京"},

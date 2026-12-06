@@ -63,7 +63,11 @@ def ascii_name(value: str) -> str:
 def search_bucket(value: str) -> str:
     ascii_value = ascii_name(value).lower()
     key = re.sub(r"[^a-z0-9]+", " ", ascii_value).strip()
-    return key[:3].ljust(3, "_") if key else "___"
+    if key:
+        return key[:3].ljust(3, "_")
+    native = unicodedata.normalize("NFKC", value or "").casefold()
+    chars = [char for char in native if char.isalnum()]
+    return "u-" + "-".join(f"{ord(char):x}" for char in chars[:2]) if chars else "___"
 
 
 def extract_units(geojson: dict, level: int) -> list[dict]:

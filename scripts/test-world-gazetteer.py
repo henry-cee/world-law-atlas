@@ -37,6 +37,9 @@ def main() -> None:
 
     assert GAZETTEER.full_admin_code("01", "002") == "01.002"
     assert GAZETTEER.full_admin_code("01.002", "003") == "01.002.003"
+    assert GAZETTEER.search_bucket("São Paulo") == "sao"
+    assert GAZETTEER.search_bucket("東京") == "u-6771-4eac"
+    assert GAZETTEER.search_bucket("Москва") == "u-43c-43e"
 
     # GeoNames admin2 rows are keyed as (country, parent ADM1, child ADM2).
     # Verify the child component, not the parent component, becomes the suffix.

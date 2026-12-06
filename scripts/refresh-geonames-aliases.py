@@ -46,7 +46,22 @@ def normalized(value: str) -> str:
 
 def search_bucket(value: str) -> str:
     key = normalized(value)
-    return key[:3].ljust(3, "_") if key else "___"
+    if key:
+        return key[:3].ljust(3, "_")
+    import unicodedata
+    native = unicodedata.normalize("NFKC", str(value or "")).casefold()
+    chars = [char for char in native if char.isalnum()]
+    return "u-" + "-".join(f"{ord(char):x}" for char in chars[:2]) if chars else "___"
+
+
+def numeric_float(value):
+    """Convert JSON/ijson numeric values, including Decimal, to SQLite-safe floats."""
+    if value is None or value == "":
+        return None
+    try:
+        return float(value)
+    except (TypeError, ValueError, OverflowError):
+        return None
 
 
 def valid_language(language: str) -> bool:
@@ -124,7 +139,7 @@ def load_primary_places(db: sqlite3.Connection) -> int:
                     record.get("featureClass") or "", record.get("featureCode") or "",
                     record.get("admin1Code") or "", record.get("admin1Name") or "",
                     record.get("admin2Name") or "", record.get("population") or 0,
-                    record.get("lat"), record.get("lon"), int(bool(record.get("historical"))),
+                    numeric_float(record.get("lat")), numeric_float(record.get("lon")), int(bool(record.get("historical"))),
                 ))
                 if len(batch) >= BATCH_SIZE:
                     db.executemany("INSERT OR REPLACE INTO places VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)", batch)
@@ -200,6 +215,38 @@ def load_alternate_names(db: sqlite3.Connection, archive: Path) -> tuple[int, in
     return names, matched
 
 
+def index_primary_native_names(db: sqlite3.Connection) -> int:
+    """Index a place's own local-script name when its ASCII transliteration differs."""
+    cursor = db.execute(
+        "SELECT geoid,name,ascii_name,cc,fc,fcode,a1,a1name,a2name,population,lat,lon "
+        "FROM places WHERE name IS NOT NULL AND trim(name)<>''"
+    )
+    batch = []
+    inserted = 0
+    for row in cursor:
+        geoid, name, ascii_value = row[0], row[1], row[2] or ""
+        bucket = search_bucket(name)
+        if not bucket.startswith("u-") or bucket == search_bucket(ascii_value):
+            continue
+        batch.append((
+            bucket, "primary:" + str(geoid), str(geoid), "und", name,
+            1, 0, 0, 0, None, None, name, ascii_value,
+            row[3], row[4], row[5], row[6], row[7], row[8],
+            row[9] or 0, numeric_float(row[10]), numeric_float(row[11]),
+        ))
+        if len(batch) >= BATCH_SIZE:
+            before = db.total_changes
+            db.executemany("INSERT OR IGNORE INTO aliases VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", batch)
+            inserted += db.total_changes - before
+            batch.clear()
+    if batch:
+        before = db.total_changes
+        db.executemany("INSERT OR IGNORE INTO aliases VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", batch)
+        inserted += db.total_changes - before
+    db.commit()
+    return inserted
+
+
 def write_shards(db: sqlite3.Connection) -> tuple[int, int, int]:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     for old_file in OUT_DIR.glob("*.json.gz"):
@@ -261,8 +308,9 @@ def write_shards(db: sqlite3.Connection) -> tuple[int, int, int]:
             text_output.close()
         if raw_output and not raw_output.closed:
             raw_output.close()
-    languages = db.execute("SELECT COUNT(DISTINCT language) FROM aliases").fetchone()[0]
-    geonames = db.execute("SELECT COUNT(DISTINCT geoid) FROM aliases").fetchone()[0]
+    languages = db.execute(
+        "SELECT COUNT(DISTINCT language) FROM aliases WHERE language<>'und'"
+    ).fetchone()[0]
     return record_count, shard_count, languages
 
 
@@ -280,8 +328,9 @@ def main() -> None:
             source_rows, matched_rows = load_alternate_names(db, archive)
             if matched_rows < 500_000:
                 raise RuntimeError(f"Alternate-name coverage too small: {matched_rows:,} matched names")
-            aliases, shards, language_count = write_shards(db)
-            if aliases != matched_rows or shards < 50 or language_count < 20:
+            primary_native_names = index_primary_native_names(db)
+            search_records, shards, language_count = write_shards(db)
+            if search_records < matched_rows or shards < 50 or language_count < 20:
                 raise RuntimeError("Alternate-name shard validation failed")
             manifest = {
                 "source": "GeoNames alternateNamesV2",
@@ -294,6 +343,8 @@ def main() -> None:
                 "primaryGeoNamesRecordsIndexed": primary_count,
                 "languageTaggedSourceRows": source_rows,
                 "matchedAlternateNames": matched_rows,
+                "primaryNativeScriptNames": primary_native_names,
+                "searchRecords": search_records,
                 "matchedPlaceIDs": db.execute("SELECT COUNT(DISTINCT geoid) FROM aliases").fetchone()[0],
                 "languageCount": language_count,
                 "searchShardCount": shards,
@@ -303,8 +354,8 @@ def main() -> None:
             OUT_DIR.mkdir(parents=True, exist_ok=True)
             (OUT_DIR / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
             print(
-                f"Generated {aliases:,} alternate-name search records across {shards:,} shards "
-                f"and {language_count:,} languages."
+                f"Generated {search_records:,} alternate-name/native-name search records across {shards:,} shards "
+                f"and {language_count:,} languages; added {primary_native_names:,} primary native-script names."
             )
         finally:
             db.close()

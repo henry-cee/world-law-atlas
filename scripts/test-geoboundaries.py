@@ -37,7 +37,7 @@ def main() -> None:
     assert units[0]["iso"] == "US-CA"
     assert units[0]["level"] == 1
     assert MODULE.search_bucket("New York") == "new"
-    assert MODULE.search_bucket("Москва") == "___"
+    assert MODULE.search_bucket("Москва") == "u-43c-43e"
     assert MODULE.ascii_name("São Paulo") == "Sao Paulo"
     print("PASS: GeoJSON feature extraction, unit IDs, names, native-script shard, and search buckets")
 

@@ -1,6 +1,6 @@
 
 const $ = id => document.getElementById(id);
-const S = { countries: [], ng: null, places: [], worldManifest: null, index: [], searchShards: {}, boundarySearchShards: {}, cscSearchShards: {}, searchCandidates: [], countryPacks: {}, loadingCountryPacks: {}, legalRegistry: {schemaVersion:1,jurisdictions:[]}, page: "home", stack: [], chats: [], activeChat: null, theme: "system" };
+const S = { countries: [], ng: null, places: [], worldManifest: null, index: [], searchShards: {}, boundarySearchShards: {}, cscSearchShards: {}, aliasSearchShards: {}, searchCandidates: [], countryPacks: {}, loadingCountryPacks: {}, legalRegistry: {schemaVersion:1,jurisdictions:[]}, page: "home", stack: [], chats: [], activeChat: null, theme: "system" };
 const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const country = code => S.countries.find(x => x.alpha2 === code);
 const stateById = id => S.ng && S.ng.states.find(x => x.id === id);
@@ -8,7 +8,17 @@ const folded = value => String(value || "").normalize("NFD").replace(/\p{M}/gu,"
 const searchNormalized = value => folded(value).replace(/[^a-z0-9]+/g," ").trim();
 function searchBucket(query) {
   const key=searchNormalized(query);
-  return key ? key.slice(0,3).padEnd(3,"_") : "___";
+  if(key)return key.slice(0,3).padEnd(3,"_");
+  const native=String(query||"").normalize("NFKC").toLowerCase();
+  const chars=[...native].filter(ch=>/[\p{L}\p{N}]/u.test(ch));
+  return chars.length ? "u-"+chars.slice(0,2).map(ch=>ch.codePointAt(0).toString(16)).join("-") : "___";
+}
+function shouldSearchIndexes(query) {
+  const latin=searchNormalized(query);
+  if(latin.length>=3)return true;
+  const native=String(query||"").normalize("NFKC");
+  const chars=[...native].filter(ch=>/[\p{L}\p{N}]/u.test(ch));
+  return chars.length>=2 && chars.some(ch=>ch.codePointAt(0)>127);
 }
 async function fetchGzipJson(path) {
   const response=await fetch(path,{cache:"force-cache"});
@@ -87,6 +97,24 @@ async function loadCSCSearchShard(query) {
       .finally(()=>{delete S.loadingCSCSearchShards[key];});
   }
   return await S.loadingCSCSearchShards[key];
+}
+
+async function loadAliasSearchShard(query) {
+  const key=searchBucket(query);
+  if(S.aliasSearchShards[key]) return S.aliasSearchShards[key];
+  if(!S.loadingAliasSearchShards) S.loadingAliasSearchShards={};
+  if(!S.loadingAliasSearchShards[key]) {
+    S.loadingAliasSearchShards[key]=(async()=>{
+      const response=await fetch("./data/place-alias-search/"+key+".json.gz",{cache:"force-cache"});
+      if(response.status===404) return [];
+      if(!response.ok) throw new Error("Multilingual place-name index unavailable: "+key);
+      if(!("DecompressionStream" in window)) throw new Error("This browser does not support compressed location indexes.");
+      const stream=response.body.pipeThrough(new DecompressionStream("gzip"));
+      return await new Response(stream).json();
+    })().then(rows=>(S.aliasSearchShards[key]=rows))
+      .finally(()=>{delete S.loadingAliasSearchShards[key];});
+  }
+  return await S.loadingAliasSearchShards[key];
 }
 const toast = message => { const n=$("toast"); n.textContent=message; n.classList.add("show"); clearTimeout(window.atlasToast); window.atlasToast=setTimeout(()=>n.classList.remove("show"),2600); };
 const save = (k,v) => { try { localStorage.setItem(k,JSON.stringify(v)); } catch(e) {} };
@@ -814,7 +842,8 @@ function buildIndex(){
   });
   S.places.forEach(p=>{
     const s=S.ng.states.find(x=>p.state && x.name.toLowerCase().trim()===p.state.toLowerCase().trim());
-    S.index.push({type:"place",id:String(p.id||p.name),name:p.name,sub:"Populated place · "+(p.state||"Nigeria")+(p.lga?", "+p.lga:""),flag:"📍",country:ng,state:s,place:p,keys:[p.asciiName,p.state,p.lga,p.featureCode].filter(Boolean).join(" ")});
+    const place={...p,admin1Name:p.state||null,admin2Name:p.lga||null,source:"GeoNames",featureClass:"P"};
+    S.index.push({type:"world-place",id:String(p.id||p.name),name:p.name,asciiName:p.asciiName||p.name,sub:"Nigeria populated place · "+(p.state||"Nigeria")+(p.lga?", "+p.lga:""),flag:"📍",country:ng,state:s,place,keys:[p.asciiName,p.state,p.lga,p.featureCode].filter(Boolean).join(" ")});
   });
 }
 function scoreSearchItem(x,rawQuery){
@@ -842,6 +871,29 @@ function scoreSearchItem(x,rawQuery){
 function worldRecordCandidate(row){
   const c=country(row.countryCode);
   if(!c)return null;
+  if(row.source==="GeoNames alternateNamesV2"){
+    const primary=worldRecordCandidate({
+      ...row,
+      id:row.geonameId,
+      name:row.primaryName||row.name,
+      asciiName:row.primaryAsciiName||row.primaryName||row.name,
+      source:"GeoNames"
+    });
+    if(!primary)return null;
+    const language=String(row.language||"");
+    const primaryName=row.primaryName||primary.name;
+    const isPrimaryScript=language==="und";
+    return {
+      ...primary,
+      name:row.name,
+      asciiName:row.asciiName||row.name,
+      sub:(isPrimaryScript?"Primary local-script name":"Alternate name · "+language)+
+        " · "+primaryName+" · "+primary.sub,
+      keys:[primary.keys,row.language,row.name,row.primaryName].filter(Boolean).join(" "),
+      aliasLanguage:language,
+      place:primary.place?{...primary.place,aliasName:row.name,aliasLanguage:language}:primary.place
+    };
+  }
   if(row.source==="Countries States Cities Database"){
     const recordType=String(row.recordType||"").toLowerCase();
     const embeddedAdmin=/^adm([1-5])$/i.exec(String(row.type||""));
@@ -888,7 +940,7 @@ function worldRecordCandidate(row){
         type:"world-admin",id:"CSC:"+recordType+":"+row.id,name:row.name,asciiName:row.asciiName||row.name,
         sub:"CSC · ADM"+level+" · "+(row.typeLocal||row.type||"administrative area")+" · "+c.name,
         flag:"⌖",country:c,state,division,
-        keys:[row.native,row.type,row.typeLocal,row.stateName,row.countyName].filter(Boolean).join(" "),population:row.population||0
+        keys:[row.native,row.type,row.typeLocal,row.stateName,row.countyName,row.keys].filter(Boolean).join(" "),population:row.population||0
       };
     }
     const place={
@@ -904,7 +956,7 @@ function worldRecordCandidate(row){
       type:"world-csc-place",id:"CSC:C:"+row.id,name:row.name,asciiName:row.asciiName||row.name,
       sub:"CSC · "+(row.typeLocal||row.type||"populated place")+(row.stateName?" · "+row.stateName:"")+" · "+c.name,
       flag:"📍",country:c,state,place,
-      keys:[row.native,row.type,row.typeLocal,row.stateName,row.countyName].filter(Boolean).join(" "),
+      keys:[row.native,row.type,row.typeLocal,row.stateName,row.countyName,row.keys].filter(Boolean).join(" "),
       population:row.population||0
     };
   }
@@ -969,7 +1021,8 @@ function searchResults(query){
   const global=(S.searchShards[bucket]||[]).map(worldRecordCandidate).filter(Boolean);
   const boundary=(S.boundarySearchShards[bucket]||[]).map(worldRecordCandidate).filter(Boolean);
   const csc=(S.cscSearchShards[bucket]||[]).map(worldRecordCandidate).filter(Boolean);
-  const candidates=S.index.concat(global,boundary,csc);
+  const aliases=(S.aliasSearchShards[bucket]||[]).map(worldRecordCandidate).filter(Boolean);
+  const candidates=S.index.concat(global,boundary,csc,aliases);
   const seen=new Set();
   return candidates.map(x=>({...x,score:scoreSearchItem(x,query)}))
     .filter(x=>x.score>0)
@@ -1005,10 +1058,10 @@ function resultLabel(type){
 function renderSearchBox(query,isLoading=false){
   const box=$("searchResults"),q=folded(query),arr=searchResults(query);
   S.searchCandidates=arr;
-  if(q.length<3 && !arr.length){
-    box.innerHTML='<div class="search-result"><span class="result-title">Search the whole world</span><span class="result-sub">Type at least 3 characters to search millions of locations.</span></div>';
+  if(!shouldSearchIndexes(query) && !arr.length){
+    box.innerHTML='<div class="search-result"><span class="result-title">Search the whole world</span><span class="result-sub">Type at least 3 letters or 2 native-script characters to search the location indexes.</span></div>';
   }else if(arr.length){
-    box.innerHTML=arr.map((x,i)=>'<button class="search-result" data-result-index="'+i+'"><span><span class="result-title">'+esc(x.flag||"")+' '+esc(x.name)+'</span><span class="result-sub">'+esc(x.sub)+'</span></span><span class="result-tag">'+resultLabel(x.type)+'</span></button>').join("");
+    box.innerHTML=arr.map((x,i)=>'<button class="search-result" data-result-index="'+i+'"><span><span class="result-title">'+esc(x.flag||"")+' '+esc(x.name)+'</span><span class="result-sub">'+esc(x.sub)+'</span></span><span class="result-tag">'+(x.aliasLanguage?(x.aliasLanguage==="und"?"Primary name":"Alternate name"):resultLabel(x.type))+'</span></button>').join("");
   }else if(isLoading){
     box.innerHTML='<div class="search-result"><span class="result-title">Searching worldwide locations…</span><span class="result-sub">Matches will appear as each place index loads.</span></div>';
   }else{
@@ -1025,13 +1078,14 @@ function setupSearch(){
     return Promise.allSettled([
       loadSearchShard(q).then(showMatches).catch(error=>console.info("Global place index unavailable for this prefix",error)),
       loadBoundarySearchShard(q).then(showMatches).catch(error=>console.info("Administrative index unavailable for this prefix",error)),
-      loadCSCSearchShard(q).then(showMatches).catch(error=>console.info("Supplementary city index unavailable for this prefix",error))
+      loadCSCSearchShard(q).then(showMatches).catch(error=>console.info("Supplementary city index unavailable for this prefix",error)),
+      loadAliasSearchShard(q).then(showMatches).catch(error=>console.info("Multilingual name index unavailable for this prefix",error))
     ]);
   }
   async function updateResults(){
     const q=input.value.trim(),ticket=++sequence;
     if(!q){box.classList.remove("open");return;}
-    const needsIndexes=q.length>=3||searchBucket(q)==="___";
+    const needsIndexes=shouldSearchIndexes(q);
     renderSearchBox(q,needsIndexes&&searchResults(q).length===0);
     if(needsIndexes){await loadIndexes(q,ticket);if(isCurrent(ticket,q))renderSearchBox(q,false);}
   }
@@ -1040,7 +1094,7 @@ function setupSearch(){
     const q=input.value.trim();if(!q){input.focus();return;}
     let results=searchResults(q);
     if(results.length&&results[0].score>=120){chooseResult(results[0]);return;}
-    if(q.length>=3||searchBucket(q)==="___"){
+    if(shouldSearchIndexes(q)){
       const ticket=sequence;
       box.innerHTML='<div class="search-result"><span class="result-title">Finding the best match…</span><span class="result-sub">Checking place and administrative indexes.</span></div>';
       box.classList.add("open");
@@ -1123,9 +1177,11 @@ async function init(){
     const loaded=await Promise.all([
       fetch("./data/world-jurisdictions.json").then(r=>{if(!r.ok)throw Error("World data unavailable");return r.json();}),
       fetch("./data/nigeria-administrative-divisions.json").then(r=>{if(!r.ok)throw Error("Nigeria data unavailable");return r.json();}),
-      fetch("./data/legal/registry.json").then(r=>r.ok?r.json():{schemaVersion:1,jurisdictions:[]}).catch(()=>({schemaVersion:1,jurisdictions:[]}))
+      fetch("./data/legal/registry.json").then(r=>r.ok?r.json():{schemaVersion:1,jurisdictions:[]}).catch(()=>({schemaVersion:1,jurisdictions:[]})),
+      fetch("./data/nigeria-populated-places.json").then(r=>r.ok?r.json():null).catch(()=>null)
     ]);
     S.countries=loaded[0];S.ng=loaded[1];S.legalRegistry=loaded[2]||{schemaVersion:1,jurisdictions:[]};
+    S.places=Array.isArray(loaded[3]?.records)?loaded[3].records:[];
     try{
       const manifestResponse=await fetch("./data/place-search/manifest.json");
       if(manifestResponse.ok)S.worldManifest=await manifestResponse.json();
