@@ -278,7 +278,7 @@ async function fillCities(id){
     if(code==="NG"){
       division=stateById(id);
       const key=folded(division?.name||"").replace(/\\s+state$/,"");
-      rows=(pack.records||[]).filter(r=>r.featureClass==="P"&&!r.historical&&r.admin1Name&&folded(r.admin1Name).replace(/\\s+state$/,"")===key);
+      rows=(pack.records||[]).filter(r=>(r.featureClass==="P" || (r.featureClass==="L"&&r.featureCode==="LCTY"))&&!r.historical&&r.admin1Name&&folded(r.admin1Name).replace(/\\s+state$/,"")===key);
     }else{
       division=getAdmin1Divisions(pack).find(d=>d.code===id);
       rows=(pack.records||[]).filter(r=>(r.featureClass==="P" || (r.featureClass==="L"&&r.featureCode==="LCTY"))&&!r.historical&&r.admin1Code===id);
