@@ -59,7 +59,8 @@ jobs:
             exit 0
           fi
           git commit -m "Refresh GeoNames Nigeria populated places [skip place refresh]"
-          git push
+          git pull --rebase origin main
+          git push origin HEAD:main
       - name: Record source refresh result
         if: always()
         run: |
