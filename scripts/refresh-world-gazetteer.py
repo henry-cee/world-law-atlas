@@ -180,7 +180,7 @@ def main() -> None:
                     if not item:
                         continue
                     key = item[16]
-                    bucket = key[:2].ljust(2, "_") if key else "__"
+                    bucket = key[:3].ljust(3, "_") if key else "___"
                     batch.append((*item, bucket))
                     if len(batch) >= BATCH:
                         db.executemany("INSERT OR REPLACE INTO geo VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", batch)
@@ -250,7 +250,10 @@ def main() -> None:
             write_json_gzip(PACK_DIR / f"{cc}.json.gz", pack_writer)
 
         shard_counts = {}
-        for bucket in list("abcdefghijklmnopqrstuvwxyz0123456789") + ["_"]:
+        # Iterate the real prefixes present in the database.
+        # The previous one-character loop generated zero files for 2-char buckets.
+        buckets = [row[0] for row in db.execute("SELECT DISTINCT bucket FROM geo ORDER BY bucket")]
+        for bucket in buckets:
             count = db.execute("SELECT COUNT(*) FROM geo WHERE bucket=?", (bucket,)).fetchone()[0]
             if not count:
                 continue
