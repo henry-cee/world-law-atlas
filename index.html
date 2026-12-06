@@ -5,14 +5,14 @@
 <title>World Law Atlas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css?v=3"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
 </head><body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
  <a class="brand" href="#home" id="brandHome"><span class="brand-mark"><svg viewBox="0 0 42 42" fill="none"><path d="M21 3.8 36 12.4v17.2L21 38.2 6 29.6V12.4L21 3.8Z" stroke="currentColor" stroke-width="1.7"/><path d="M21 4v34M6.2 12.5 35.8 29.5M35.8 12.5 6.2 29.5" stroke="currentColor" stroke-width="1.15"/><circle cx="21" cy="21" r="5.1" fill="currentColor"/></svg></span><span class="brand-copy"><strong>WORLD LAW <span>ATLAS</span></strong><small>KNOW THE LAW. EXPLORE THE WORLD.</small></span></a>
  <div class="header-actions"><span class="header-tag">GLOBAL LEGAL EXPLORER</span><button class="icon-button" id="themeButton" aria-label="Change appearance">◐</button></div>
 </header>
-<div class="global-finder"><div class="global-finder-inner"><span class="finder-icon">⌕</span><input id="globalSearch" type="search" autocomplete="off" placeholder="Search any country, state, city, local area or continent…" aria-label="Search any location"><kbd>↵</kbd><div class="search-results" id="searchResults" role="listbox"></div></div></div>
+<div class="global-finder" id="globalFinder"><div class="global-finder-inner"><span class="finder-icon">⌕</span><div class="finder-content"><span class="finder-caption">SEARCH ANYWHERE</span><input id="globalSearch" type="search" autocomplete="off" placeholder="Country, state, city, town or place…" aria-label="Search any location"></div><button type="button" class="finder-submit" id="globalSearchButton">FIND <span>→</span></button><kbd>↵</kbd><div class="search-results" id="searchResults" role="listbox"></div></div></div>
 <main id="main">
 <section class="page active home-page" id="page-home" data-page-view="home"><div class="home-wrap">
  <div class="home-eyebrow"><span class="eyebrow-line"></span> WORLDWIDE LOCATION DIRECTORY</div>
@@ -45,5 +45,5 @@
 </main>
 <nav class="bottom-nav" aria-label="Main navigation"><button class="bottom-tab active" data-tab="home" aria-current="page"><span class="tab-icon">⌂</span><span>Home</span></button><button class="bottom-tab" data-tab="ai"><span class="tab-icon">✳</span><span>AI</span></button></nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="app.js"></script>
+<script src="app.js?v=3"></script>
 </body></html>
