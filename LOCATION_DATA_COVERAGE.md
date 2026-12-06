@@ -41,3 +41,5 @@ A 6 December 2026 refresh attempt generated 5,235,142 populated-place records ac
 
 
 The refresh workflow also validates the separate Nigeria cities500 file, source attribution, generated shard counts, country-pack counts and minimum record volumes before publishing.
+
+The application loads the compact first-level index before full country gazetteer data. Detailed place records and supplementary administrative/city sources are fetched independently, so the state/province selector does not wait for those larger datasets.
