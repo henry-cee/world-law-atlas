@@ -826,7 +826,33 @@ function fillCountries(region){
   if(items.some(c=>c.alpha2===old))$("countrySelect").value=old;
   fillStates($("countrySelect").value);
 }
+function renderForeignStateOptions(code,index,requestId){
+  if($("countrySelect").value!==code||requestId!==S.stateLookupSequence)return "";
+  const sel=$("stateSelect"),previous=sel.value;
+  const divisions=getCountryAdminDivisions(code,index);
+  const placeCount=Number(index.populatedPlaces||0)+Number(index.localities||0);
+  if(!divisions.length){
+    sel.innerHTML='<option value="">No first-level division supplied</option>';
+    if(placeCount){
+      sel.add(new Option("All available locations (country-wide)","__all__"));
+      sel.disabled=false;
+      $("pickerHint").textContent="No first-level division is supplied; "+placeCount.toLocaleString()+" populated places and localities are available country-wide.";
+    }else{
+      sel.disabled=true;
+      $("pickerHint").textContent="No first-level divisions or populated places are supplied in this snapshot. Try the global search.";
+    }
+    return "";
+  }
+  sel.innerHTML='<option value="">Select a state / province / region</option>';
+  divisions.forEach(d=>sel.add(new Option(d.name,d.code)));
+  if(previous&&divisions.some(d=>d.code===previous))sel.value=previous;
+  sel.disabled=false;
+  $("pickerHint").textContent=divisions.length+" first-level administrative divisions available.";
+  return sel.value;
+}
 async function fillStates(code){
+  const requestId=(S.stateLookupSequence||0)+1;
+  S.stateLookupSequence=requestId;
   const sel=$("stateSelect"),city=$("citySelect");
   sel.innerHTML='<option value="">'+(code==="NG"?"Select a state / FCT":code?"Loading states / provinces…":"Choose a country first")+'</option>';
   city.innerHTML='<option value="">Choose a state first</option>';sel.disabled=true;city.disabled=true;
@@ -838,31 +864,21 @@ async function fillStates(code){
     return;
   }
   try{
-    const pack=await loadCountryPack(code);
-    if($("countrySelect").value!==code)return;
-    const divisions=getAdmin1Divisions(pack);
-    if(!divisions.length){
-      const geoCount=(pack.records||[]).filter(row=>!row.historical&&
-        (row.featureClass==="P"||(row.featureClass==="L"&&row.featureCode==="LCTY"))).length;
-      const cscCount=(pack.csc?.cities||[]).filter(row=>!/^adm[1-5]$/i.test(String(row.type||""))).length;
-      sel.innerHTML='<option value="">No first-level division supplied</option>';
-      if(geoCount+cscCount){
-        sel.add(new Option("All available locations (country-wide)","__all__"));
-        sel.disabled=false;
-        $("pickerHint").textContent="This country has no first-level division in the current sources, but "+(geoCount+cscCount).toLocaleString()+" city and locality records can still be browsed country-wide.";
-      }else{
-        sel.disabled=true;
-        $("pickerHint").textContent="No first-level divisions or populated places were supplied for this country in the current snapshot. Try the global search.";
-      }
-      return;
-    }
-    sel.innerHTML='<option value="">Select a state / province / region</option>';
-    divisions.forEach(d=>sel.add(new Option(d.name,d.code)));
-    sel.disabled=false;
-    $("pickerHint").textContent=divisions.length+" administrative divisions available. Select one to browse its populated places.";
+    // The small ADM1 pack is sufficient for this selector; the large place pack stays unloaded.
+    const index=await loadCountryAdminIndex(code);
+    if($("countrySelect").value!==code||requestId!==S.stateLookupSequence)return;
+    const selected=renderForeignStateOptions(code,index,requestId);
+    // Enrich the list from geoBoundaries and CSC after the fast first-level response.
+    loadCountrySupplemental(code).then(()=>{
+      if($("countrySelect").value!==code||requestId!==S.stateLookupSequence)return;
+      const current=sel.value||selected;
+      renderForeignStateOptions(code,index,requestId);
+      if(current&&sel.value===current)fillCities(current);
+    }).catch(error=>console.info("Supplementary administrative sources remain unavailable",error));
   }catch(error){
+    if($("countrySelect").value!==code||requestId!==S.stateLookupSequence)return;
     sel.innerHTML='<option value="">Location data unavailable</option>';
-    $("pickerHint").textContent="This country pack could not be loaded. The global search may still find places.";
+    $("pickerHint").textContent="This country's administrative index could not be loaded. The global search may still find places.";
     console.warn(error);
   }
 }
