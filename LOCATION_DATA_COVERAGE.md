@@ -19,3 +19,19 @@ GeoNames is a broad community-maintained gazetteer, not a guarantee that every v
 ## Attribution
 
 GeoNames geographical database (www.geonames.org), used under CC BY 4.0.
+
+
+## Checked-in snapshot audit — 6 December 2026
+
+The current repository snapshot contains **250 country/area directory entries** and **250 GeoNames country packs**. The global place-search directory contains **10,284 tracked paths**.
+
+Nigeria's separately checked-in administrative file contains **37 state-level entries (the 36 states and the Federal Capital Territory), 774 LGAs and 8,799 ward records**. Its separate populated-place file contains **929 records**. These structured records do not prove that every settlement or locally used place name is present.
+
+A 6 December 2026 refresh attempt generated 5,235,142 populated-place records across 250 GeoNames country packs and 951,512 named units across 482 geoBoundaries layers. That run did **not** publish its newly generated supplemental outputs: the optional Countries States Cities source had 230 country codes, while the importer incorrectly required 240. The importer threshold has now been aligned to 220. A successful subsequent workflow is still needed before those additional boundary, city and multilingual alias indexes can be counted as published.
+
+### Confirmed gaps
+
+- Not every village, hamlet, neighbourhood, locality, ward, municipal boundary or locally used name is guaranteed to exist in the worldwide gazetteer.
+- The checked-in snapshot does not yet contain the generated admin-boundaries, admin-search, csc, csc-search or place-alias-search indexes. These remain pending publication by a successful refresh.
+- Geographic presence does not prove a legal jurisdiction. Local laws, council by-laws, territorial rules and municipal regulations require separate official-source research.
+- Administrative tiers differ by country. A global count must not imply that every country has the same state, county, LGA or ward structure.
