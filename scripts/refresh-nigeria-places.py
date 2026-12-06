@@ -77,7 +77,13 @@ def main() -> None:
             admin1_key = "NG." + admin1_code if admin1_code else ""
             admin2_key = admin1_key + "." + admin2_code if admin1_key and admin2_code else ""
             raw_state = admin1.get(admin1_key, "")
-            state_name = state_lookup.get(norm(raw_state), raw_state or None)
+            # GeoNames often appends "State"; use the canonical app label.
+            stripped_state = re.sub(" +State$", "", raw_state, flags=re.IGNORECASE).strip()
+            state_name = state_lookup.get(norm(stripped_state)) or state_lookup.get(norm(raw_state))
+            if not state_name and norm(raw_state) in {"fct", "federal capital territory"}:
+                state_name = "Federal Capital Territory"
+            if not state_name:
+                state_name = raw_state or None
             raw_lga = admin2.get(admin2_key, "") if admin2_key else ""
             if state_name and raw_lga:
                 state_record = next((s for s in states if s["name"] == state_name), None)
