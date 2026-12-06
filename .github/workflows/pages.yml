@@ -34,15 +34,20 @@ jobs:
         run: python scripts/test-world-gazetteer.py
       - name: Test geoBoundaries administrative importer
         run: python scripts/test-geoboundaries.py
+      - name: Test Countries States Cities Database importer
+        run: python scripts/test-csc-gazetteer.py
       - name: Download and partition full worldwide GeoNames gazetteer
         id: ingest
         run: python scripts/refresh-world-gazetteer.py
       - name: Download administrative boundaries and division names
         id: boundaries
         run: python scripts/refresh-geoboundaries.py
+      - name: Download supplementary country, state, county and city records
+        id: csc
+        run: python scripts/refresh-csc-gazetteer.py
       - name: Validate generated place data
         id: validate
-        if: steps.ingest.outcome == 'success'
+        if: steps.ingest.outcome == 'success' && steps.boundaries.outcome == 'success' && steps.csc.outcome == 'success'
         run: |
           python - <<'PY'
           import json
@@ -66,6 +71,21 @@ jobs:
           assert data["license"] == "CC-BY-4.0"
           assert len(list(Path("data/places").glob("*.json.gz"))) >= 240
           assert data["administrativeDivisionsByLevel"]["1"] > 100
+          csc_path = Path("data/csc-search/manifest.json")
+          csc = json.loads(csc_path.read_text(encoding="utf-8"))
+          assert csc["license"] == "ODbL-1.0"
+          assert csc["counts"]["states"] >= 5000
+          assert csc["counts"]["counties"] >= 13000
+          assert csc["counts"]["cities"] >= 160000
+          assert csc["counts"]["countries"] >= 240
+          assert csc["countryPacks"] >= 240
+          assert csc["searchShardCount"] >= 20
+          assert len(list(Path("data/csc").glob("*.json.gz"))) >= 240
+          csc_shards = list(Path("data/csc-search").glob("*.json.gz"))
+          assert len(csc_shards) == csc["searchShardCount"]
+          assert (Path("data/csc/notices/NOTICE-SOURCES.txt")).exists()
+          assert (Path("data/csc/notices/LICENSE-ODbL-1.0.txt")).exists()
+          print("Validated CSC counts: " + json.dumps(csc["counts"], sort_keys=True))
           shard_files = list(Path("data/place-search").glob("*.json.gz"))
           assert len(shard_files) >= 20
           assert all(len(p.name.split(".")[0]) == 3 for p in shard_files)
@@ -77,21 +97,22 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/places data/place-search data/admin-boundaries data/admin-search
+          git add data/places data/place-search data/admin-boundaries data/admin-search data/csc data/csc-search
           if git diff --cached --quiet; then
             echo "No populated-place changes"
             exit 0
           fi
-          git commit -m "Refresh worldwide GeoNames populated places [skip place refresh]"
+          git commit -m "Refresh worldwide geographic sources [skip place refresh]"
           git pull --rebase origin main
           git push origin HEAD:main
       - name: Record source refresh result
         if: always()
         run: |
           if [ "${{ steps.validate.outcome }}" = "success" ]; then
-            echo "Worldwide GeoNames data was generated, validated and queued for publication." >> "$GITHUB_STEP_SUMMARY"
+            echo "GeoNames, geoBoundaries, and the ODbL Countries States Cities Database were generated and validated." >> "$GITHUB_STEP_SUMMARY"
+            cat data/csc-search/manifest.json >> "$GITHUB_STEP_SUMMARY"
           else
-            echo "Worldwide GeoNames refresh or validation did not complete. Existing published data was preserved; the app will continue using the previous snapshot." >> "$GITHUB_STEP_SUMMARY"
+            echo "One or more worldwide geographic refreshes or validations did not complete. Existing published data was preserved; the app will continue using the previous snapshot." >> "$GITHUB_STEP_SUMMARY"
           fi
 
   deploy:

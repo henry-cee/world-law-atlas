@@ -84,3 +84,10 @@ The initial full GeoNames `allCountries.zip` import is being run through GitHub 
 
 
 Initial worldwide gazetteer refresh trigger: `[refresh-places]`.
+
+
+## Geographic data and attribution
+
+World Law Atlas combines separate source collections. GeoNames records are attributed under CC BY 4.0; geoBoundaries records retain the source licence attached to each boundary layer. The supplementary Countries States Cities Database collection is separately stored under ODbL 1.0. Its licence and original notices are available in `data/csc/notices/`, and its data packs/search indexes are available under `data/csc/` and `data/csc-search/`.
+
+See [DATA_SOURCES.md](DATA_SOURCES.md) and [LOCATION_DATA_COVERAGE.md](LOCATION_DATA_COVERAGE.md) for source details and coverage limits.

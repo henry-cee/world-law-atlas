@@ -62,3 +62,15 @@ World Law Atlas separates geographic navigation datasets from legal documents. A
 - **Per-layer licensing:** each layer retains its own `boundaryLicense`, `licenseDetail`, `licenseSource`, `boundarySource`, and source URL. Licences are not collapsed into a single blanket licence. Users should check the displayed source licence before reusing data outside the application.
 - **Attribution:** geoBoundaries (William & Mary geoLab); primary data providers are recorded separately for each layer. The API documents the boundary metadata fields and download URLs.
 - **Important distinction:** geoBoundaries ADM levels are administrative classifications, not a universal statement that an area is legally a state, province or city. The application presents the source's administrative level and local canonical name without assuming identical legal powers across countries.
+
+
+## Countries States Cities Database (supplementary ODbL collection)
+
+- **Source project:** [dr5hn/countries-states-cities-database](https://github.com/dr5hn/countries-states-cities-database).
+- **Release policy:** the importer discovers the newest non-prerelease upstream export release that contains the required city and county assets; it currently falls back to the pinned `v6.3.0-export.1` snapshot. The associated state list is fetched from the matching source tag.
+- **Data files:** `data/csc/{ISO2}.json.gz` and `data/csc-search/{prefix}.json.gz`; the generated source manifest is `data/csc-search/manifest.json`.
+- **Coverage:** source records for countries, state/subnational divisions, county-level or intermediate administrative units, cities, towns, localities and other place types. The source's own `level`, `type`, `parent_id`, `state_id`, and `county_id` values are retained where supplied.
+- **Licence:** Open Database License 1.0 (ODbL 1.0). The CSC packs and search indexes are kept as a separate ODbL dataset, not silently merged into GeoNames or geoBoundaries. The exact licence and accompanying source notices are preserved in `data/csc/notices/`; review them before reusing individual data.
+- **Attribution:** Contains information from Countries States Cities Database, made available under the Open Database License (ODbL). https://github.com/dr5hn/countries-states-cities-database
+- **Changes:** records are normalised, partitioned by ISO alpha-2 country, and indexed for search. Original upstream IDs, local names, supplied translations and parent IDs are retained where available.
+- **Coverage caution:** record totals do not prove that every village, neighbourhood or municipality is included. Classification and depth differ by country; the data is a supplementary source and individual links are not inferred when the source does not provide them.

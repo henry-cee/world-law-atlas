@@ -27,11 +27,13 @@ jobs:
         with:
           python-version: "3.12"
       - name: Check worldwide gazetteer importer syntax
-        run: python -m py_compile scripts/refresh-world-gazetteer.py scripts/refresh-geoboundaries.py
+        run: python -m py_compile scripts/refresh-world-gazetteer.py scripts/refresh-geoboundaries.py scripts/refresh-csc-gazetteer.py
       - name: Test worldwide gazetteer importer regression cases
         run: python scripts/test-world-gazetteer.py
       - name: Test geoBoundaries importer regression cases
         run: python scripts/test-geoboundaries.py
+      - name: Test CSC geographic-source importer regression cases
+        run: python scripts/test-csc-gazetteer.py
       - name: Check required application files
         run: |
           test -s index.html
@@ -42,3 +44,5 @@ jobs:
           test -s scripts/refresh-world-gazetteer.py
           test -s scripts/refresh-geoboundaries.py
           test -s scripts/test-geoboundaries.py
+          test -s scripts/refresh-csc-gazetteer.py
+          test -s scripts/test-csc-gazetteer.py
