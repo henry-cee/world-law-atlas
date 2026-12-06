@@ -35,3 +35,6 @@ A 6 December 2026 refresh attempt generated 5,235,142 populated-place records ac
 - The checked-in snapshot does not yet contain the generated admin-boundaries, admin-search, csc, csc-search or place-alias-search indexes. These remain pending publication by a successful refresh.
 - Geographic presence does not prove a legal jurisdiction. Local laws, council by-laws, territorial rules and municipal regulations require separate official-source research.
 - Administrative tiers differ by country. A global count must not imply that every country has the same state, county, LGA or ward structure.
+
+
+The optional supplementary data refresh has been requested again after lowering the source-record threshold to the observed 230-country coverage; publishing remains conditional on the complete refresh and validation checks passing.
