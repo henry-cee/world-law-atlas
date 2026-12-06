@@ -205,7 +205,7 @@ function mountForeignAdminPanel(c,pack){
     return;
   }
   panel.innerHTML='<h2 class="section-title">Choose a state, province or region</h2><p class="section-description">'+divisions.length+' first-level administrative divisions · '+count.toLocaleString()+' populated-place records in this country</p><div class="selector-panel"><label><span>STATE / PROVINCE / REGION</span><select id="foreignStateSelect"><option value="">Select a division</option>'+divisions.map(d=>'<option value="'+esc(d.code)+'">'+esc(d.name)+'</option>').join("")+'</select></label><button class="primary-button" id="openForeignState">Open division →</button></div><div class="subdivision-grid">'+divisions.map(d=>'<button class="subdivision-card" data-foreign-state="'+esc(d.code)+'"><strong>'+esc(d.name)+'</strong><small>First-level administrative division</small><span class="sub-meta">Explore cities and local places →</span></button>').join("")+'</div>';
-  const open=code=>{const d=divisions.find(x=>x.code===code);if(d)openState(c,{id:d.code,code:d.code,name:d.name,geonameId:d.geonameId||null,cscId:d.cscId||null,cscStateCode:d.cscStateCode||d.shortCode||null,iso3166_2:d.iso3166_2||null,externalSource:d.externalSource||null});};
+  const open=code=>{const d=divisions.find(x=>x.code===code);if(d)openState(c,{id:d.code,code:d.code,name:d.name,geonameId:d.geonameId||null,cscId:d.cscId||null,cscStateCode:d.cscStateCode||null,iso3166_2:d.iso3166_2||null,externalSource:d.externalSource||null});};
   panel.querySelector("#openForeignState").addEventListener("click",()=>{const select=panel.querySelector("#foreignStateSelect");if(select.value)open(select.value);else toast("Select a state or province first.");});
   panel.querySelectorAll("[data-foreign-state]").forEach(b=>b.addEventListener("click",()=>open(b.dataset.foreignState)));
 }
@@ -256,14 +256,14 @@ function mountBoundaryLevelExplorer(c,pack){
     draw();
   });
 }
-function makeCSCPlace(c,row){
+function makeCSCPlace(c,row,version){
   return {
-    id:"CSC:"+String(row.id),name:row.name,asciiName:row.name,
+    id:"CSC:"+String(row.id),sourceId:row.id,name:row.name,asciiName:row.name,
     featureClass:"P",featureCode:row.type||"settlement",
     admin1Name:row.stateName||null,admin2Name:row.countyName||null,
     population:row.population||0,lat:row.latitude,lon:row.longitude,
     historical:false,native:row.native||null,timezone:row.timezone||null,
-    source:"Countries States Cities Database",sourceVersion:packSourceVersion(row),
+    source:"Countries States Cities Database",sourceVersion:version||row.sourceVersion||packSourceVersion(row),
     wikiDataId:row.wikiDataId||null
   };
 }
@@ -317,7 +317,8 @@ function mountCSCCountryExplorer(c,pack){
       if(!button)return;
       const row=group.rows.find(item=>String(item.id)===button.dataset.cscOpen);
       if(!row)return;
-      const state=row.stateId?(csc.states||[]).find(item=>Number(item.id)===Number(row.stateId)):null;
+      const parentId=group.type==="state"?row.parentId:row.stateId;
+      const state=parentId?(csc.states||[]).find(item=>Number(item.id)===Number(parentId)):null;
       const selectedState=state?{id:"CSC:"+state.id,code:"CSC:"+state.id,name:state.name,cscId:state.id,cscStateCode:state.stateCode}:null;
       openAdminDivision(c,selectedState,cscDivision(row,group.type));
     });
@@ -327,13 +328,13 @@ function mountCSCCountryExplorer(c,pack){
 function mountCSCStatePlaces(c,s,pack){
   const panel=$("cscStatePlaces");if(!panel)return;
   const csc=pack.csc||{},stateId=s.cscId||null,stateCode=s.cscStateCode||s.code||s.stateCode||null;
-  const nameKey=folded(s.name).replace(/\\s+state$/,"");
+  const nameKey=folded(s.name).replace(/\s+state$/,"");
   const rows=(csc.cities||[]).filter(row=>{
     const type=String(row.type||"").toLowerCase();
     if(/^adm[1-5]$/.test(type))return false;
     const byId=stateId&&Number(row.stateId)===Number(stateId);
     const byCode=stateCode&&String(row.stateCode||"").toUpperCase()===String(stateCode).toUpperCase();
-    const byName=row.stateName&&folded(row.stateName).replace(/\\s+state$/,"")===nameKey;
+    const byName=row.stateName&&folded(row.stateName).replace(/\s+state$/,"")===nameKey;
     return Boolean(byId||byCode||byName);
   }).sort((a,b)=>(b.population||0)-(a.population||0)||a.name.localeCompare(b.name));
   if(!rows.length){
@@ -353,7 +354,7 @@ function mountCSCStatePlaces(c,s,pack){
     panel.querySelector("#cscLoadMore")?.addEventListener("click",()=>{limit+=80;draw();});
     panel.querySelectorAll("[data-csc-place]").forEach(button=>button.addEventListener("click",()=>{
       const row=rows.find(item=>String(item.id)===button.dataset.cscPlace);
-      if(row)openPlace(c,{id:stateId?"CSC:"+stateId:s.id,code:stateCode,name:s.name,cscId:stateId,cscStateCode:stateCode},makeCSCPlace(c,row));
+      if(row)openPlace(c,{id:stateId?"CSC:"+stateId:s.id,code:stateCode,name:s.name,cscId:stateId,cscStateCode:stateCode},makeCSCPlace(c,row,csc.sourceVersion));
     }));
   }
   draw();
@@ -383,7 +384,7 @@ function mountCSCAdminDivision(c,s,d,pack){
     const kind=button.dataset.cscChildKind,rowId=Number(button.dataset.cscChildId);
     if(kind==="city"){
       const row=cities.find(item=>Number(item.id)===rowId);
-      if(row)openPlace(c,s,makeCSCPlace(c,row));
+      if(row)openPlace(c,s,makeCSCPlace(c,row,csc.sourceVersion));
       return;
     }
     const row=(kind==="state"?states:counties).find(item=>Number(item.id)===rowId);
@@ -521,8 +522,11 @@ function renderLocation(){
     const s=p.state, place=p.place;
     if(s) bc.push({name:s.name,action:"open-state",id:s.id});
     bc.push({name:place.name});
-    h=hero(place.featureClass==="A"?"ADMINISTRATIVE AREA":place.featureClass==="L"?"LOCALITY":"POPULATED PLACE",place.name,"A geographic record in "+(s?s.name+", ":"")+c.name+". Source: the GeoNames full worldwide gazetteer.",c.flag,[s?s.name:(place.admin1Name||"Administrative area"),place.featureCode||"Geographic record"]);
-    body='<h2 class="section-title">Location record</h2><div class="detail-list"><div class="detail-row"><span>Country</span><span>'+esc(c.name)+'</span></div><div class="detail-row"><span>State / region</span><span>'+esc(s?s.name:(place.admin1Name||"Not matched"))+'</span></div><div class="detail-row"><span>Local administrative area</span><span>'+esc(place.admin2Name||place.lga||"Not supplied")+'</span></div><div class="detail-row"><span>Feature type</span><span>'+esc(place.featureCode||"Not supplied")+'</span></div><div class="detail-row"><span>Population</span><span>'+(place.population?Number(place.population).toLocaleString():"Not stated")+'</span></div><div class="detail-row"><span>Coordinates</span><span>'+(place.lat&&place.lon?esc(place.lat+", "+place.lon):"Not supplied")+'</span></div><div class="detail-row"><span>GeoNames ID</span><span>'+esc(place.id||"Not supplied")+'</span></div><div class="detail-row"><span>Record status</span><span>'+(place.historical?"Historical / inactive record":"Current gazetteer record")+'</span></div></div>'+notice("Geographic records help identify places. They do not prove a location's legal boundaries or which local laws apply.","Geographic record note");
+    const placeSource=place.source||"GeoNames";
+    const placeSourceIdLabel=placeSource==="Countries States Cities Database"?"Source record ID":"GeoNames ID";
+    const placeSourceId=place.sourceId||place.id||"Not supplied";
+    h=hero(place.featureClass==="A"?"ADMINISTRATIVE AREA":place.featureClass==="L"?"LOCALITY":"POPULATED PLACE",place.name,"A geographic record in "+(s?s.name+", ":"")+c.name+". Source: "+placeSource+".",c.flag,[s?s.name:(place.admin1Name||"Administrative area"),place.featureCode||"Geographic record"]);
+    body='<h2 class="section-title">Location record</h2><div class="detail-list"><div class="detail-row"><span>Country</span><span>'+esc(c.name)+'</span></div><div class="detail-row"><span>State / region</span><span>'+esc(s?s.name:(place.admin1Name||"Not matched"))+'</span></div><div class="detail-row"><span>Local administrative area</span><span>'+esc(place.admin2Name||place.lga||"Not supplied")+'</span></div><div class="detail-row"><span>Feature type</span><span>'+esc(place.featureCode||"Not supplied")+'</span></div><div class="detail-row"><span>Population</span><span>'+(place.population?Number(place.population).toLocaleString():"Not stated")+'</span></div><div class="detail-row"><span>Coordinates</span><span>'+(place.lat&&place.lon?esc(place.lat+", "+place.lon):"Not supplied")+'</span></div><div class="detail-row"><span>'+esc(placeSourceIdLabel)+'</span><span>'+esc(placeSourceId)+'</span></div>'+(place.sourceVersion?'<div class="detail-row"><span>Source version</span><span>'+esc(place.sourceVersion)+'</span></div>':"")+'<div class="detail-row"><span>Record status</span><span>'+(place.historical?"Historical / inactive record":"Current gazetteer record")+'</span></div></div>'+notice("Geographic records help identify places. They do not prove a location's legal boundaries or which local laws apply.","Geographic record note");
   } else if(p.type==="lga"){
     const s=p.state,l=p.lga, wards=l.wards||[]; bc.push({name:s.name,action:"open-state",id:s.id},{name:l.name});
     h=hero("LOCAL GOVERNMENT AREA",l.name,"A Local Government Area in "+s.name+", "+c.name+". Explore the ward-level areas recorded under this LGA.",c.flag,[s.name,wards.length+" wards"]);
@@ -752,7 +756,7 @@ function worldRecordCandidate(row){
     const recordType=String(row.recordType||"").toLowerCase();
     const embeddedAdmin=/^adm([1-5])$/i.exec(String(row.type||""));
     const level=Number(row.level)||Number(embeddedAdmin&&embeddedAdmin[1])||(recordType==="state"?1:2);
-    const state=row.stateName?{
+    const fallbackState=row.stateName?{
       id:"CSC:"+String(row.stateId||""),
       code:String(row.stateCode||("CSC:"+String(row.stateId||""))),
       name:row.stateName,
@@ -760,6 +764,9 @@ function worldRecordCandidate(row){
       cscStateCode:row.stateCode||null,
       externalSource:"Countries States Cities Database"
     }:null;
+    const state=fallbackState && c.alpha2==="NG" && S.ng
+      ? (S.ng.states.find(item=>folded(item.name).replace(/\s+state$/,"")===folded(row.stateName).replace(/\s+state$/,"")) || fallbackState)
+      : fallbackState;
     if(recordType==="state" && level===1){
       const selectedState={
         id:"CSC:"+String(row.id),
@@ -896,7 +903,7 @@ function chooseResult(x){
     }else{
       loadCountryPack(x.country.alpha2).then(pack=>{
         const d=getAdmin1Divisions(pack).find(v=>v.code===x.state?.code||folded(v.name)===folded(x.name));
-        if(d)openState(x.country,{id:d.code,code:d.code,name:d.name,geonameId:d.geonameId||null,cscId:d.cscId||null,cscStateCode:d.cscStateCode||d.shortCode||null,iso3166_2:d.iso3166_2||null,externalSource:d.externalSource||null});
+        if(d)openState(x.country,{id:d.code,code:d.code,name:d.name,geonameId:d.geonameId||null,cscId:d.cscId||null,cscStateCode:d.cscStateCode||null,iso3166_2:d.iso3166_2||null,externalSource:d.externalSource||null});
         else openState(x.country,x.state);
       }).catch(()=>openState(x.country,x.state));
     }

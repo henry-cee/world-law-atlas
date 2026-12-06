@@ -385,9 +385,10 @@ def main() -> None:
             record = make_search_record(row, record_type, release_version)
             search_shards[search_bucket(row["name"])].append(record)
             native = row.get("native")
-            if native and not ascii_name(native) and native != row["name"]:
+            if native and not ascii_name(native) and native != row["name"] and search_bucket(row["name"]) != "___":
                 native_shard_records.append(record)
-            index_counts[record_type + "s"] += 1
+            count_key = {"state": "states", "county": "counties", "city": "cities"}[record_type]
+            index_counts[count_key] += 1
 
     if native_shard_records:
         search_shards["___"].extend(native_shard_records)
