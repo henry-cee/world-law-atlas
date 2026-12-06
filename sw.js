@@ -3,8 +3,8 @@ const CACHE_NAME = CACHE_PREFIX + "v4";
 const APP_FILES = [
   "./",
   "./index.html",
-  "./styles.css?v=3",
-  "./app.js?v=3",
+  "./styles.css?v=4",
+  "./app.js?v=4",
   "./manifest.webmanifest",
   "./icon.svg",
   "./data/world-jurisdictions.json",
