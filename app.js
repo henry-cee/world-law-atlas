@@ -138,6 +138,45 @@ function mountForeignStatePlaces(c,s,pack){
   }
   draw();
 }
+function mountForeignAdminDivision(c,s,d,pack){
+  const panel=$("foreignAdminDivisionContents");if(!panel)return;
+  const children=(pack.divisions||[]).filter(x=>x.level===d.level+1 && x.parentCode===d.code);
+  const prefix=d.code+".";
+  const rows=(pack.records||[]).filter(r=>{
+    if(r.historical || !((r.featureClass==="P") || (r.featureClass==="L"&&r.featureCode==="LCTY")))return false;
+    const path=[r.admin1Code,r.admin2Code,r.admin3Code,r.admin4Code].filter(Boolean).join(".");
+    return path===d.code || path.startsWith(prefix);
+  }).sort((a,b)=>(b.population||0)-(a.population||0)||a.name.localeCompare(b.name));
+  let limit=80,query="";
+  function draw(){
+    const q=folded(query);
+    const filtered=q?rows.filter(r=>folded(r.name).includes(q)||folded(r.asciiName).includes(q)||folded(r.admin2Name).includes(q)):rows;
+    const shown=filtered.slice(0,limit);
+    panel.innerHTML=
+      '<h2 class="section-title">Lower administrative divisions</h2>'+
+      (children.length?'<p class="section-description">'+children.length.toLocaleString()+' child administrative divisions are recorded at level '+(d.level+1)+'.</p><div class="subdivision-grid">'+
+        children.map(x=>'<button class="subdivision-card" data-admin-child="'+esc(x.code)+'"><strong>'+esc(x.name)+'</strong><small>Administrative level '+x.level+'</small><span class="sub-meta">Open area →</span></button>').join("")+
+      '</div>':'<div class="notice-panel"><p>No deeper administrative division layer is supplied for this area in the current source snapshot.</p></div>')+
+      '<h2 class="section-title">Cities, towns and localities</h2>'+
+      '<p class="section-description">'+rows.length.toLocaleString()+' populated-place and locality records within '+esc(d.name)+'.</p>'+
+      '<div class="directory-search" style="margin:12px 0"><span>⌕</span><input id="adminPlaceFilter" type="search" placeholder="Filter locations in '+esc(d.name)+'…" value="'+esc(query)+'"></div>'+
+      '<div class="continent-title"><span class="step-kicker">LOCATIONS</span><span class="muted-small">Showing '+shown.length.toLocaleString()+' of '+filtered.length.toLocaleString()+'</span></div>'+
+      (shown.length?'<div class="subdivision-grid">'+shown.map(r=>'<button class="subdivision-card" data-admin-place="'+esc(r.id)+'"><strong>'+esc(r.name)+'</strong><small>'+esc(r.featureCode||"Locality")+'</small><span class="sub-meta">'+(r.population?'Population: '+Number(r.population).toLocaleString():'Population not stated')+'</span></button>').join("")+'</div>':'<div class="empty-panel"><strong>No locations matched this filter</strong><p>Try a different name or search from the global finder.</p></div>')+
+      (shown.length<filtered.length?'<div style="text-align:center;margin:18px 0"><button class="outline-button" id="adminLoadMore">Load more locations</button></div>':'');
+    panel.querySelector("#adminPlaceFilter")?.addEventListener("input",e=>{
+      query=e.target.value;limit=80;draw();
+      const input=panel.querySelector("#adminPlaceFilter");input.focus();input.setSelectionRange(input.value.length,input.value.length);
+    });
+    panel.querySelector("#adminLoadMore")?.addEventListener("click",()=>{limit+=80;draw();});
+    panel.querySelectorAll("[data-admin-child]").forEach(b=>b.addEventListener("click",()=>{
+      const child=children.find(x=>x.code===b.dataset.adminChild);if(child)openAdminDivision(c,s,child);
+    }));
+    panel.querySelectorAll("[data-admin-place]").forEach(b=>b.addEventListener("click",()=>{
+      const place=rows.find(x=>String(x.id)===b.dataset.adminPlace);if(place)openPlace(c,s,place);
+    }));
+  }
+  draw();
+}
 function renderLocation(){
   const p=S.pageData, c=p.country || country("NG"), root=$("page-location");
   if(!c){home();return;}
@@ -171,6 +210,12 @@ function renderLocation(){
     const s=p.state; bc.push({name:s.name,action:"open-state",id:s.id},{name:p.name});
     h=hero("CITY / STATE CAPITAL",p.name,"Recorded state capital for "+s.name+". Detailed municipal boundaries and city-specific legal records can be added as verified sources become available.",c.flag,["State capital",s.name]);
     body='<h2 class="section-title">Explore the wider jurisdiction</h2><div class="option-grid">'+card("⌂","State legal framework","Explore the laws and legal collections of the wider state.","state-laws")+card("⌖","Local government areas","Browse local administrative areas within this state.","back-state")+'</div>'+notice("This page identifies the state capital; it is not yet a complete gazetteer of settlements or city-specific bylaws.","City legal data not loaded");
+  } else if(p.type==="admin-division"){
+    const s=p.state,d=p.division;
+    if(s)bc.push({name:s.name,action:"open-state",id:s.id});
+    bc.push({name:d.name});
+    h=hero("ADMINISTRATIVE DIVISION · LEVEL "+d.level,d.name,"Explore lower administrative divisions and populated places within this area.",c.flag,[c.name,s?s.name:"",d.level+" administrative level"].filter(Boolean));
+    body='<div id="foreignAdminDivisionContents"><div class="empty-panel"><strong>Loading administrative area…</strong><p>Loading child divisions and locations for '+esc(d.name)+'.</p></div></div>';
   } else if(p.type==="place"){
     const s=p.state, place=p.place;
     if(s) bc.push({name:s.name,action:"open-state",id:s.id});
@@ -206,6 +251,11 @@ function renderLocation(){
   if(p.type==="state" && c.alpha2==="NG"){
     loadCountryPack("NG").then(pack=>mountForeignStatePlaces(c,p.state,pack)).catch(error=>{
       const panel=$("countryGazetteerPlaces");if(panel)panel.innerHTML='<div class="empty-panel"><strong>Global Nigeria place data unavailable</strong><p>'+esc(error.message)+'</p></div>';
+    });
+  }
+  if(p.type==="admin-division"){
+    loadCountryPack(c.alpha2).then(pack=>mountForeignAdminDivision(c,p.state,p.division,pack)).catch(error=>{
+      const panel=$("foreignAdminDivisionContents");if(panel)panel.innerHTML='<div class="empty-panel"><strong>Area data unavailable</strong><p>'+esc(error.message)+'</p></div>';
     });
   }
 }
