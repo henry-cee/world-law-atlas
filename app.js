@@ -874,7 +874,7 @@ function locationAction(action,id){
         panel.scrollIntoView({behavior:"smooth",block:"start"});
         if(panel.dataset.loaded!=="true"){
           panel.innerHTML='<div class="empty-panel"><strong>Loading country-wide cities and localities…</strong><p>The list is built only when you open this section.</p></div>';
-          loadCountryPack(c.alpha2).then(pack=>mountForeignCountryPlaces(c,pack)).catch(error=>{
+          Promise.all([loadCountryPack(c.alpha2),loadCountrySupplemental(c.alpha2)]).then(([pack])=>{attachCountrySupplemental(c.alpha2);mountForeignCountryPlaces(c,pack);}).catch(error=>{
             panel.innerHTML='<div class="empty-panel"><strong>Country locations unavailable</strong><p>'+esc(error.message)+'</p></div>';
           });
         }
@@ -1046,12 +1046,12 @@ function setupPicker(){
       if(selected.startsWith("CAP:")){openCapital(c,s);return;}
       if(selected.startsWith("LGA:")){const l=s.lgas.find(x=>x.id===selected.slice(4));if(l)openLga(c,s,l);return;}
       if(selected.startsWith("PLACE:")){
-        try{const pack=await loadCountryPack("NG"),place=pack.records.find(x=>String(x.id)===selected.slice(6));if(place)openPlace(c,s,place);else toast("That populated-place record is not in the current snapshot.");}
+        try{const pack=await loadCountryPack("NG"),place=(pack.activePlaceRecords||pack.records).find(x=>String(x.id)===selected.slice(6));if(place)openPlace(c,s,place);else toast("That populated-place record is not in the current snapshot.");}
         catch(error){toast("Nigeria place data could not be loaded.");}
         return;
       }
       if(selected.startsWith("CSCPLACE:")){
-        try{const pack=await loadCountryPack("NG"),row=(pack.csc?.cities||[]).find(x=>String(x.id)===selected.slice(9));if(row)openPlace(c,s,makeCSCPlace(c,row,pack.csc.sourceVersion));else toast("Supplementary place record not found.");}
+        try{const pack=await loadCountryPack("NG"),row=(pack.activeCSCPlaceRecords||pack.csc?.cities||[]).find(x=>String(x.id)===selected.slice(9));if(row)openPlace(c,s,makeCSCPlace(c,row,pack.csc.sourceVersion));else toast("Supplementary place record not found.");}
         catch(error){toast("Supplementary Nigeria places could not be loaded.");}
         return;
       }
@@ -1062,10 +1062,10 @@ function setupPicker(){
       const pack=await loadCountryPack(c.alpha2);
       if(stateId==="__all__"){
         if(selected.startsWith("PLACE:")){
-          const place=(pack.records||[]).find(row=>String(row.id)===selected.slice(6));
+          const place=(pack.activePlaceRecords||pack.records||[]).find(row=>String(row.id)===selected.slice(6));
           if(place)openPlace(c,null,place);else toast("Place record not found in the current gazetteer.");
         }else if(selected.startsWith("CSCPLACE:")){
-          const row=(pack.csc?.cities||[]).find(item=>String(item.id)===selected.slice(9));
+          const row=(pack.activeCSCPlaceRecords||pack.csc?.cities||[]).find(item=>String(item.id)===selected.slice(9));
           if(row)openPlace(c,null,makeCSCPlace(c,row,pack.csc.sourceVersion));else toast("Supplementary place record not found.");
         }else openCountry(c);
         return;
@@ -1074,10 +1074,10 @@ function setupPicker(){
       if(!d){openCountry(c);return;}
       const s={id:d.code,code:d.code,name:d.name,geonameId:d.geonameId||null};
       if(selected.startsWith("PLACE:")){
-        const place=pack.records.find(x=>String(x.id)===selected.slice(6));
+        const place=(pack.activePlaceRecords||pack.records).find(x=>String(x.id)===selected.slice(6));
         if(place)openPlace(c,s,place);else toast("Place record not found in the current gazetteer.");
       }else if(selected.startsWith("CSCPLACE:")){
-        const row=(pack.csc?.cities||[]).find(x=>String(x.id)===selected.slice(9));
+        const row=(pack.activeCSCPlaceRecords||pack.csc?.cities||[]).find(x=>String(x.id)===selected.slice(9));
         if(row)openPlace(c,s,makeCSCPlace(c,row,pack.csc.sourceVersion));else toast("Supplementary place record not found.");
       }else if(selected.startsWith("CSCCOUNTY:")){
         const row=(pack.csc?.counties||[]).find(x=>String(x.id)===selected.slice(9));
