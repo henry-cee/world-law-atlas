@@ -259,7 +259,7 @@ def main() -> None:
             ):
                 divisions.append({"level": 1, "code": code, "name": name, "asciiName": ascii_name, "geonameId": geoid})
             for code, name, ascii_name, geoid, parent in sorted(
-                [(k[1], v["name"], v["asciiName"], v["geonameId"], v["parentCode"])
+                [(k[2], v["name"], v["asciiName"], v["geonameId"], v["parentCode"])
                  for k, v in admin2.items() if k[0] == cc],
                 key=lambda x: x[1].casefold()
             ):
