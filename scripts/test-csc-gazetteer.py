@@ -49,7 +49,7 @@ def main() -> None:
     assert city["population"] == 1000
 
     indexed = MODULE.make_search_record(city, "city", "v6.3.0-export.1")
-    assert {"states": 1, "counties": 1, "cities": 1}["states"] == 1
+    assert MODULE.INDEX_COUNT_KEYS == {"state": "states", "county": "counties", "city": "cities"}
     assert indexed["source"] == "Countries States Cities Database"
     assert indexed["recordType"] == "city"
     assert indexed["stateName"] == "Abia"
