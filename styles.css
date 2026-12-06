@@ -178,3 +178,13 @@ body.ai-open .bottom-nav{z-index:55}
   body.ai-open .chat-scroll{padding:18px 12px 16px}
   body.ai-open .composer-area{padding:9px 9px max(8px,env(safe-area-inset-bottom))}
 }
+
+
+.boundary-layer-group{border:1px solid var(--line,#d7dce2);border-radius:14px;padding:12px 14px;margin:10px 0;background:var(--surface,#fff)}
+.boundary-layer-group summary{display:flex;flex-direction:column;gap:4px;cursor:pointer;list-style:none}
+.boundary-layer-group summary::-webkit-details-marker{display:none}
+.boundary-layer-group summary strong{font-size:.98rem}
+.boundary-layer-group summary span{font-size:.8rem;color:var(--muted,#687385)}
+.boundary-layer-group[open] summary{margin-bottom:12px}
+.boundary-layer-group .directory-search{margin:10px 0}
+.boundary-more-wrap{text-align:center;margin:12px 0}

@@ -54,6 +54,8 @@ jobs:
           assert admin["countryPacks"] >= 240
           assert admin["layersByLevel"]["1"] >= 100
           assert admin["unitsByLevel"]["1"] >= 1000
+          assert admin["unitsByLevel"]["2"] >= 1000
+          assert sum(int(value) for value in admin["unitsByLevel"].values()) >= 5000
           assert len(list(Path("data/admin-boundaries").glob("*.json.gz"))) >= 240
           admin_shards = list(Path("data/admin-search").glob("*.json.gz"))
           assert len(admin_shards) == admin["searchShardCount"]

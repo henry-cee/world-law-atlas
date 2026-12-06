@@ -229,24 +229,27 @@ def main() -> None:
             layer_counts[str(level)] += 1
             unit_counts[str(level)] += len(layer["units"])
             country_counts[str(level)].add(alpha2)
-            if level == 1:
-                for unit in layer["units"]:
-                    search_shards[search_bucket(unit["name"])].append({
-                        "id": unit["id"],
-                        "name": unit["name"],
-                        "asciiName": unit["asciiName"],
-                        "countryCode": alpha2,
-                        "featureClass": "A",
-                        "featureCode": "ADM1",
-                        "admin1Code": unit["iso"] or f"GB:{unit['id']}",
-                        "admin1Name": unit["name"],
-                        "population": 0,
-                        "source": "geoBoundaries gbOpen",
-                        "boundaryID": layer["boundaryID"],
-                        "boundaryLicense": layer["boundaryLicense"],
-                        "boundarySource": layer["boundarySource"],
-                        "boundaryYearRepresented": layer["boundaryYearRepresented"],
-                    })
+            for unit in layer["units"]:
+                search_shards[search_bucket(unit["name"])].append({
+                    "id": unit["id"],
+                    "name": unit["name"],
+                    "asciiName": unit["asciiName"],
+                    "countryCode": alpha2,
+                    "featureClass": "A",
+                    "featureCode": f"ADM{level}",
+                    "adminLevel": level,
+                    "admin1Code": (unit["iso"] or f"GB:{unit['id']}") if level == 1 else None,
+                    "admin1Name": unit["name"] if level == 1 else None,
+                    "population": 0,
+                    "source": "geoBoundaries gbOpen",
+                    "boundaryID": layer["boundaryID"],
+                    "boundaryCanonical": layer["boundaryCanonical"],
+                    "boundaryLicense": layer["boundaryLicense"],
+                    "boundarySource": layer["boundarySource"],
+                    "boundarySourceURL": layer["boundarySourceURL"],
+                    "boundaryYearRepresented": layer["boundaryYearRepresented"],
+                    "boundaryType": layer["boundaryType"],
+                })
             if completed % 25 == 0:
                 print(f"Processed {completed:,}/{len(futures):,} boundary layers...")
 

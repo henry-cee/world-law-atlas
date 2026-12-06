@@ -164,6 +164,53 @@ function mountForeignAdminPanel(c,pack){
   panel.querySelector("#openForeignState").addEventListener("click",()=>{const select=panel.querySelector("#foreignStateSelect");if(select.value)open(select.value);else toast("Select a state or province first.");});
   panel.querySelectorAll("[data-foreign-state]").forEach(b=>b.addEventListener("click",()=>open(b.dataset.foreignState)));
 }
+function mountBoundaryLevelExplorer(c,pack){
+  const panel=$("foreignBoundaryLevels");if(!panel)return;
+  const layers=(pack.adminBoundaryLayers||[]).filter(layer=>Number(layer.level)>=2 && (layer.units||[]).length);
+  if(!layers.length){
+    panel.innerHTML='<div class="empty-panel"><strong>No additional boundary layers are available for this country.</strong><p>Where the source supplies deeper administrative divisions, they will appear here.</p></div>';
+    return;
+  }
+  panel.innerHTML='<h2 class="section-title">More administrative levels</h2><p class="section-description">Additional districts, counties and lower administrative units from geoBoundaries. These records are kept separate when the source does not provide a reliable parent link to a state or province.</p>'+
+    layers.map((layer,i)=>'<details class="boundary-layer-group" data-boundary-group="'+i+'"><summary><strong>ADM'+layer.level+' · '+esc(layer.boundaryCanonical||"Administrative division")+'</strong><span>'+Number(layer.units.length).toLocaleString()+' named units · '+esc(layer.boundaryYearRepresented||"Year not stated")+'</span></summary><div class="directory-search"><span>⌕</span><input type="search" data-boundary-filter="'+i+'" placeholder="Filter '+esc(layer.boundaryCanonical||"administrative areas")+'…"></div><div class="subdivision-grid" data-boundary-results="'+i+'"></div><div class="boundary-more-wrap"><button class="outline-button" data-boundary-more="'+i+'">Load more</button></div></details>').join("");
+  layers.forEach((layer,i)=>{
+    let query="",limit=60;
+    const list=panel.querySelector('[data-boundary-results="'+i+'"]');
+    const input=panel.querySelector('[data-boundary-filter="'+i+'"]');
+    const more=panel.querySelector('[data-boundary-more="'+i+'"]');
+    function draw(){
+      const q=folded(query);
+      const filtered=(layer.units||[]).filter(unit=>!q || folded(unit.name).includes(q) || folded(unit.asciiName).includes(q) || folded(unit.iso).includes(q));
+      const shown=filtered.slice(0,limit);
+      list.innerHTML=shown.map(unit=>'<button class="subdivision-card" data-boundary-unit="'+esc(unit.id)+'"><strong>'+esc(unit.name)+'</strong><small>ADM'+layer.level+' · '+esc(layer.boundaryCanonical||"Administrative area")+'</small><span class="sub-meta">View source record →</span></button>').join("")+
+        (shown.length?'<p class="muted-small">Showing '+shown.length.toLocaleString()+' of '+filtered.length.toLocaleString()+'</p>':'<div class="empty-panel">No matching administrative units.</div>');
+      more.hidden=shown.length>=filtered.length;
+    }
+    input?.addEventListener("input",()=>{query=input.value;limit=60;draw();});
+    more?.addEventListener("click",()=>{limit+=60;draw();});
+    list?.addEventListener("click",event=>{
+      const button=event.target.closest("[data-boundary-unit]");
+      if(!button)return;
+      const unit=(layer.units||[]).find(item=>item.id===button.dataset.boundaryUnit);
+      if(!unit)return;
+      openAdminDivision(c,null,{
+        level:Number(layer.level),
+        code:"GB:"+unit.id,
+        name:unit.name,
+        asciiName:unit.asciiName||unit.name,
+        externalSource:"geoBoundaries gbOpen",
+        boundaryID:layer.boundaryID,
+        boundaryCanonical:layer.boundaryCanonical,
+        boundaryType:layer.boundaryType,
+        boundarySource:layer.boundarySource,
+        boundarySourceURL:layer.boundarySourceURL,
+        boundaryLicense:layer.boundaryLicense,
+        boundaryYearRepresented:layer.boundaryYearRepresented
+      });
+    });
+    draw();
+  });
+}
 function mountForeignStatePlaces(c,s,pack){
   const panel=$("foreignStatePlaces")||$("countryGazetteerPlaces");if(!panel)return;
   const code=s.code||s.id;
@@ -198,6 +245,17 @@ function mountForeignStatePlaces(c,s,pack){
 }
 function mountForeignAdminDivision(c,s,d,pack){
   const panel=$("foreignAdminDivisionContents");if(!panel)return;
+  if(d.externalSource==="geoBoundaries gbOpen"){
+    const match=(pack.divisions||[]).find(item=>item.level===d.level && folded(item.name)===folded(d.name));
+    if(!match){
+      const sourceHref=d.boundarySourceURL&&/^https?:\\/\\//i.test(d.boundarySourceURL)?d.boundarySourceURL:(d.boundarySourceURL?"https://"+d.boundarySourceURL:"");
+      panel.innerHTML='<div class="detail-list"><div class="detail-row"><span>Administrative level</span><span>ADM'+d.level+'</span></div><div class="detail-row"><span>Local designation</span><span>'+esc(d.boundaryCanonical||d.boundaryType||"Administrative area")+'</span></div><div class="detail-row"><span>Source</span><span>'+esc(d.boundarySource||"geoBoundaries gbOpen")+'</span></div><div class="detail-row"><span>Reference year</span><span>'+esc(d.boundaryYearRepresented||"Not stated")+'</span></div><div class="detail-row"><span>Licence</span><span>'+esc(d.boundaryLicense||"Not stated by source")+'</span></div></div>'+
+        (sourceHref?'<p class="section-description"><a href="'+esc(sourceHref)+'" target="_blank" rel="noopener">Open original boundary source</a></p>':'')+
+        notice("This administrative unit is recorded in geoBoundaries. It has not been assigned to a GeoNames parent or city list because a reliable parent match was not supplied.","Cross-source link not verified");
+      return;
+    }
+    d={...match,...d,code:match.code,parentCode:match.parentCode};
+  }
   const children=(pack.divisions||[]).filter(x=>x.level===d.level+1 && x.parentCode===d.code);
   const prefix=d.code+".";
   const rows=(pack.records||[]).filter(r=>{
@@ -248,6 +306,7 @@ function renderLocation(){
       card("⌑","States, provinces & regions",c.alpha2==="NG"?"Browse Nigeria's 36 states and the Federal Capital Territory.":"Subnational data will be added as each jurisdiction dataset is verified.","subdivisions",c.alpha2==="NG"?"37 state-level entities":"Not loaded")+
       card("⌖","Cities & local areas","Explore recorded capitals and local administrative geography.","local-places")+
       '</div>'+(c.alpha2==="NG"?renderStateList(c):'<div id="foreignAdminPanel"><div class="empty-panel"><strong>Loading worldwide state and province records…</strong><p>Only this country\'s location pack is being loaded.</p></div></div>')+
+      '<div id="foreignBoundaryLevels"></div>'+
       notice("Constitutional documents and national legislation have not yet been imported and verified.","Legal documents not loaded");
   } else if(p.type==="state" && c.alpha2!=="NG"){
     const s=p.state;
@@ -296,9 +355,12 @@ function renderLocation(){
   }
   root.innerHTML=breadcrumbs(bc)+h+body;
   root.querySelectorAll("[data-action]").forEach(b=>b.addEventListener("click",()=>locationAction(b.dataset.action,b.dataset.id)));
-  if(p.type==="country" && c.alpha2!=="NG"){
-    loadCountryPack(c.alpha2).then(pack=>mountForeignAdminPanel(c,pack)).catch(error=>{
-      const panel=$("foreignAdminPanel");if(panel)panel.innerHTML='<div class="empty-panel"><strong>Country location pack unavailable</strong><p>'+esc(error.message)+'</p></div>';
+  if(p.type==="country"){
+    loadCountryPack(c.alpha2).then(pack=>{
+      if(c.alpha2!=="NG")mountForeignAdminPanel(c,pack);
+      mountBoundaryLevelExplorer(c,pack);
+    }).catch(error=>{
+      const panel=$("foreignAdminPanel")||$("foreignBoundaryLevels");if(panel)panel.innerHTML='<div class="empty-panel"><strong>Country location pack unavailable</strong><p>'+esc(error.message)+'</p></div>';
     });
   }
   if(p.type==="state" && c.alpha2!=="NG"){
@@ -499,6 +561,36 @@ function worldRecordCandidate(row){
   const c=country(row.countryCode);
   if(!c)return null;
   const match=/^ADM([1-5])$/.exec(row.featureCode||"");
+  if(row.source==="geoBoundaries gbOpen" && match && Number(match[1])>1){
+    const level=Number(match[1]);
+    return {
+      type:"world-admin",
+      id:String(row.id),
+      name:row.name,
+      asciiName:row.asciiName||row.name,
+      sub:"geoBoundaries · ADM"+level+" · "+c.name,
+      flag:"⌖",
+      country:c,
+      state:null,
+      division:{
+        level,
+        code:"GB:"+String(row.id),
+        name:row.name,
+        asciiName:row.asciiName||row.name,
+        geonameId:null,
+        externalSource:"geoBoundaries gbOpen",
+        boundaryID:row.boundaryID,
+        boundaryCanonical:row.boundaryCanonical,
+        boundaryType:row.boundaryType,
+        boundarySource:row.boundarySource,
+        boundarySourceURL:row.boundarySourceURL,
+        boundaryLicense:row.boundaryLicense,
+        boundaryYearRepresented:row.boundaryYearRepresented
+      },
+      keys:[row.asciiName,row.boundaryCanonical,row.boundaryType].filter(Boolean).join(" "),
+      population:0
+    };
+  }
   const adminLevel=row.featureClass==="A"&&match?Number(match[1]):0;
   const isAdmin1=adminLevel===1;
   const codes=[row.admin1Code||"",row.admin2Code||"",row.admin3Code||"",row.admin4Code||"",row.admin5Code||""];
