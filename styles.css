@@ -71,3 +71,110 @@ body{
   .home-wrap{padding-left:13px;padding-right:13px}
   .location-picker{padding:17px 12px 14px}
 }
+
+/* World Law Atlas v3: high-visibility finder, fixed AI composer and mobile layout. */
+.global-finder{
+  position:sticky;top:70px;z-index:30;
+  padding:12px clamp(14px,4vw,60px);
+  background:color-mix(in srgb,var(--paper) 96%,transparent);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(16px);
+}
+.global-finder-inner{
+  min-height:62px;height:auto;max-width:1080px;margin:0 auto;
+  display:flex;align-items:center;gap:13px;padding:8px 12px 8px 17px;
+  border:2px solid #bd8d4c;border-radius:14px;background:var(--surface);
+  box-shadow:0 7px 24px rgba(16,29,43,.10),0 0 0 4px rgba(232,185,108,.12);
+}
+.finder-icon{font-size:30px;color:#b88748;flex:0 0 auto}
+.finder-content{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.finder-caption{font-size:8px;letter-spacing:.17em;font-weight:800;color:#ad8046}
+.global-finder-inner input{display:block;width:100%;min-width:0;flex:1;border:0;outline:0;background:transparent;color:var(--ink);font-size:13px;font-weight:600;padding:0}
+.global-finder-inner input::placeholder{color:var(--muted);font-weight:400}
+.finder-submit{height:42px;flex:0 0 auto;border:0;border-radius:9px;padding:0 17px;background:var(--navy);color:#fff;font-size:10px;font-weight:800;letter-spacing:.08em}
+.finder-submit span{color:var(--gold);font-size:16px;margin-left:8px}
+.global-finder-inner kbd{display:none}
+.search-results{top:73px;z-index:60}
+.site-header{height:70px;min-width:0;gap:10px}
+.brand{min-width:0;flex:0 1 auto;max-width:calc(100% - 50px)}
+.brand-copy{min-width:0;overflow:hidden}
+.brand-copy strong,.brand-copy small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.header-actions{flex:0 0 auto}
+@media(max-width:780px){
+  .site-header{height:62px;padding:0 13px;gap:8px}
+  .brand{max-width:calc(100% - 45px);gap:8px}
+  .brand-mark{width:34px;height:34px;flex:0 0 34px}
+  .brand-copy strong{font-size:9px;letter-spacing:.075em}
+  .brand-copy small{font-size:6px;letter-spacing:.075em}
+  .header-tag{display:none!important}
+  .global-finder{top:62px;padding:9px 12px}
+  .global-finder-inner{min-height:58px;padding:7px 8px 7px 12px;gap:9px;border-radius:12px}
+  .finder-icon{font-size:26px}
+  .finder-caption{font-size:7px}
+  .global-finder-inner input{font-size:11px}
+  .finder-submit{height:40px;padding:0 12px;font-size:9px}
+  .picker-grid{grid-template-columns:minmax(0,1fr)!important}
+  .picker-field{min-width:0;width:100%}
+  .picker-field select{display:block;width:100%;max-width:100%;min-width:0}
+  .picker-foot{align-items:stretch;flex-direction:column}
+  .picker-foot .primary-button{width:100%}
+}
+@media(max-width:390px){
+  .site-header{padding:0 10px}
+  .brand-copy strong{font-size:8px}
+  .brand-copy small{font-size:5px;letter-spacing:.06em}
+  .global-finder{padding-left:9px;padding-right:9px}
+  .global-finder-inner{gap:7px;padding-left:9px}
+  .finder-submit{padding:0 9px}
+}
+
+/* ChatGPT-style AI screen: only the conversation list scrolls; composer stays docked. */
+body.ai-open .global-finder{display:none!important}
+body.ai-open main{
+  height:calc(100dvh - 70px - 66px);
+  min-height:0;
+  padding:0;
+  overflow:hidden;
+}
+body.ai-open .ai-page{
+  display:block;
+  height:100%;
+  min-height:0;
+  overflow:hidden;
+}
+body.ai-open .chat-app{
+  height:100%;
+  min-height:0;
+  overflow:hidden;
+}
+body.ai-open .chat-main{
+  height:100%;
+  min-height:0;
+  max-height:100%;
+  overflow:hidden;
+}
+body.ai-open .chat-scroll{
+  min-height:0;
+  flex:1 1 auto;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+}
+body.ai-open .composer-area{
+  position:relative;
+  z-index:3;
+  flex:0 0 auto;
+  padding-bottom:max(12px,env(safe-area-inset-bottom));
+  background:var(--surface);
+  box-shadow:0 -8px 24px rgba(12,25,38,.06);
+}
+body.ai-open .chat-composer{max-width:850px}
+body.ai-open .bottom-nav{z-index:55}
+@media(max-width:780px){
+  body.ai-open main{height:calc(100dvh - 62px - 60px)}
+  body.ai-open .ai-page{height:100%}
+  body.ai-open .chat-app{height:100%;min-height:0}
+  body.ai-open .chat-main{height:100%;min-height:0}
+  body.ai-open .chat-scroll{padding:18px 12px 16px}
+  body.ai-open .composer-area{padding:9px 9px max(8px,env(safe-area-inset-bottom))}
+}
