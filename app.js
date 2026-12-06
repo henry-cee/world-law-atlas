@@ -264,7 +264,7 @@ function locationAction(action,id){
   if(action==="back")back();
   else if(action==="home")home();
   else if(action==="country")openCountry(country(id));
-  else if(action==="open-state"){const x=stateById(id);if(x)openState(c,x);}
+  else if(action==="open-state"){const x=c.alpha2==="NG"?stateById(id):(s&&(s.id===id||s.code===id)?s:null);if(x)openState(c,x);}
   else if(action==="capital")openCapital(c,s);
   else if(action==="open-lga"){const x=s && s.lgas.find(v=>v.id===id);if(x)openLga(c,s,x);}
   else if(action==="open-place"){const x=S.places.find(v=>String(v.id)===String(id));if(x)openPlace(c,s,x);}
