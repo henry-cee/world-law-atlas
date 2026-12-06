@@ -106,7 +106,7 @@ function mountForeignAdminPanel(c,pack){
   panel.querySelectorAll("[data-foreign-state]").forEach(b=>b.addEventListener("click",()=>open(b.dataset.foreignState)));
 }
 function mountForeignStatePlaces(c,s,pack){
-  const panel=$("foreignStatePlaces");if(!panel)return;
+  const panel=$("foreignStatePlaces")||$("countryGazetteerPlaces");if(!panel)return;
   const code=s.code||s.id;
   const stateNameKey=folded(s.name).replace(/\s+state$/,"");
   const rows=(pack.records||[]).filter(r=>r.featureClass==="P" && !r.historical && ((s.code && r.admin1Code===code) || (r.admin1Name && folded(r.admin1Name).replace(/\s+state$/,"")===stateNameKey)))
@@ -374,8 +374,8 @@ function scoreSearchItem(x,q){
 function worldRecordCandidate(row){
   const c=country(row.countryCode);
   if(!c)return null;
-  const state=row.admin1Name?{id:row.admin1Code||row.id,name:row.admin1Name,code:row.admin1Code||"",countryCode:row.countryCode}:null;
   const isAdmin1=row.featureClass==="A" && row.featureCode==="ADM1";
+  const state=row.admin1Name?{id:row.admin1Code||row.id,name:row.admin1Name,code:row.admin1Code||"",countryCode:row.countryCode}:isAdmin1?{id:row.id,name:row.name,code:"",countryCode:row.countryCode}:null;
   const type=isAdmin1?"world-state":"world-place";
   const sub=[row.featureCode||"Geographic record",row.admin1Name,c.name].filter(Boolean).join(" · ");
   return {
@@ -406,7 +406,7 @@ function chooseResult(x){
   else if(x.type==="lga")openLga(x.country,x.state,x.lga);
   else if(x.type==="ward")openWard(x.country,x.state,x.lga,x.ward);
   else if(x.type==="place")openPlace(x.country,x.state,x.place);
-  else if(x.type==="world-state")openState(x.country,x.state);
+  else if(x.type==="world-state"){loadCountryPack(x.country.alpha2).then(pack=>{const d=getAdmin1Divisions(pack).find(v=>v.code===x.state.code||folded(v.name)===folded(x.name));if(d)openState(x.country,{id:d.code,code:d.code,name:d.name,geonameId:d.geonameId||null});else openPlace(x.country,null,x.place||{id:x.id,name:x.name,featureClass:"A",featureCode:"ADM1"});}).catch(()=>openPlace(x.country,null,x.place||{id:x.id,name:x.name,featureClass:"A",featureCode:"ADM1"}));}
   else if(x.type==="world-place")openPlace(x.country,x.state,x.place);
 }
 function resultLabel(type){
