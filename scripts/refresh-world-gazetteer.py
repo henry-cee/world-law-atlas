@@ -33,6 +33,7 @@ URLS = {
 ROOT = Path("data")
 PACK_DIR = ROOT / "places"
 SEARCH_DIR = ROOT / "place-search"
+ADMIN1_DIR = ROOT / "admin1"
 ATTRIBUTION = "GeoNames geographical database (www.geonames.org), used under CC BY 4.0."
 LICENSE = "CC-BY-4.0"
 BATCH = 25000
@@ -178,6 +179,7 @@ def main() -> None:
     ROOT.mkdir(exist_ok=True)
     PACK_DIR.mkdir(parents=True, exist_ok=True)
     SEARCH_DIR.mkdir(parents=True, exist_ok=True)
+    ADMIN1_DIR.mkdir(parents=True, exist_ok=True)
 
     with tempfile.TemporaryDirectory(prefix="atlas-geonames-") as temp_name:
         temp = Path(temp_name)
@@ -252,7 +254,7 @@ def main() -> None:
             )
 
         # Rebuild generated assets only after source download and row-count validation pass.
-        for directory in (PACK_DIR, SEARCH_DIR):
+        for directory in (PACK_DIR, SEARCH_DIR, ADMIN1_DIR):
             for old_file in directory.glob("*.json.gz"):
                 old_file.unlink()
 
@@ -339,6 +341,28 @@ def main() -> None:
                 if level_count:
                     countries_with_divisions[str(level)] += 1
 
+            admin1_counts = db.execute(
+                "SELECT SUM(CASE WHEN fc='P' AND historical=0 THEN 1 ELSE 0 END), "
+                "SUM(CASE WHEN fc='L' AND fcode='LCTY' AND historical=0 THEN 1 ELSE 0 END), "
+                "COUNT(*) FROM geo WHERE cc=?",
+                (cc,)
+            ).fetchone()
+            admin1_payload = {
+                "countryCode": cc,
+                "source": "GeoNames administrative level 1 index",
+                "license": LICENSE,
+                "attribution": ATTRIBUTION,
+                "retrievedAt": started.isoformat(),
+                "divisionCount": sum(1 for d in divisions if d["level"] == 1),
+                "populatedPlaces": admin1_counts[0] or 0,
+                "localities": admin1_counts[1] or 0,
+                "recordCount": admin1_counts[2] or 0,
+                "divisions": [d for d in divisions if d["level"] == 1],
+            }
+            def admin1_writer(out, payload=admin1_payload):
+                out.write(json.dumps(payload, ensure_ascii=False, separators=(",", ":")))
+            write_json_gzip(ADMIN1_DIR / f"{cc}.json.gz", admin1_writer)
+
             def pack_writer(out, cc=cc, divisions=divisions):
                 header = {
                     "countryCode": cc, "source": "GeoNames full gazetteer",
@@ -403,6 +427,19 @@ def main() -> None:
                 out.write("]")
             write_json_gzip(SEARCH_DIR / f"{bucket}.json.gz", shard_writer)
 
+        admin1_manifest = {
+            "source": "GeoNames administrative level 1 index",
+            "license": LICENSE,
+            "attribution": ATTRIBUTION,
+            "retrievedAt": started.isoformat(),
+            "countryPacks": len(countries),
+            "countriesWithFirstLevelDivisions": countries_with_divisions["1"],
+            "divisionCount": division_totals["1"],
+        }
+        (ADMIN1_DIR / "manifest.json").write_text(
+            json.dumps(admin1_manifest, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+
         manifest = {
             "source": "GeoNames allCountries.zip",
             "sourceUrl": "https://download.geonames.org/export/dump/",
@@ -415,6 +452,7 @@ def main() -> None:
             "populatedPlaces": place_count,
             "countryCodes": len(geo_countries),
             "countryPacks": len(countries),
+            "admin1IndexCountryPacks": len(countries),
             "directoryCountries": len(jurisdiction_codes),
             "administrativeDivisionsByLevel": division_totals,
             "countriesWithAdministrativeLevel": countries_with_divisions,
