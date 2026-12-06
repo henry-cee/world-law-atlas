@@ -43,7 +43,7 @@ def main() -> None:
     import tempfile
     with tempfile.TemporaryDirectory() as temp_dir:
         admin2_file = Path(temp_dir) / "admin2Codes.txt"
-        admin2_file.write_text("US.CA.001\\tLos Angeles County\\tLos Angeles County\\t12345\\n", encoding="utf-8")
+        admin2_file.write_text("US.CA.001\tLos Angeles County\tLos Angeles County\t12345\n", encoding="utf-8")
         admin2 = GAZETTEER.read_admin_table(admin2_file, level=2)
         row = admin2[("US", "CA", "001")]
         assert GAZETTEER.full_admin_code(row["parentCode"], row["code"]) == "CA.001"
