@@ -128,4 +128,4 @@ def main() -> None:
 if __name__ == "__main__":
     main()
 
-# GeoNames refresh runner: enabled on main branch changes.
+# GeoNames refresh runner: enabled on main branch changes. Retry uses rebase before push.
