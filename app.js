@@ -1,225 +1,269 @@
-const countryData = [
-  {name:"Nigeria",region:"Africa",flag:"🇳🇬"},{name:"Ghana",region:"Africa",flag:"🇬🇭"},{name:"South Africa",region:"Africa",flag:"🇿🇦"},{name:"Kenya",region:"Africa",flag:"🇰🇪"},{name:"Uganda",region:"Africa",flag:"🇺🇬"},{name:"Rwanda",region:"Africa",flag:"🇷🇼"},{name:"Senegal",region:"Africa",flag:"🇸🇳"},{name:"Egypt",region:"Africa",flag:"🇪🇬"},{name:"Morocco",region:"Africa",flag:"🇲🇦"},{name:"Ethiopia",region:"Africa",flag:"🇪🇹"},
-  {name:"India",region:"Asia",flag:"🇮🇳"},{name:"Japan",region:"Asia",flag:"🇯🇵"},{name:"South Korea",region:"Asia",flag:"🇰🇷"},{name:"Indonesia",region:"Asia",flag:"🇮🇩"},{name:"Singapore",region:"Asia",flag:"🇸🇬"},{name:"Malaysia",region:"Asia",flag:"🇲🇾"},{name:"Philippines",region:"Asia",flag:"🇵🇭"},{name:"Pakistan",region:"Asia",flag:"🇵🇰"},{name:"Nepal",region:"Asia",flag:"🇳🇵"},
-  {name:"United Kingdom",region:"Europe",flag:"🇬🇧"},{name:"France",region:"Europe",flag:"🇫🇷"},{name:"Germany",region:"Europe",flag:"🇩🇪"},{name:"Italy",region:"Europe",flag:"🇮🇹"},{name:"Spain",region:"Europe",flag:"🇪🇸"},{name:"Ireland",region:"Europe",flag:"🇮🇪"},{name:"Sweden",region:"Europe",flag:"🇸🇪"},{name:"Norway",region:"Europe",flag:"🇳🇴"},{name:"Netherlands",region:"Europe",flag:"🇳🇱"},
-  {name:"United States",region:"Americas",flag:"🇺🇸"},{name:"Canada",region:"Americas",flag:"🇨🇦"},{name:"Mexico",region:"Americas",flag:"🇲🇽"},{name:"Brazil",region:"Americas",flag:"🇧🇷"},{name:"Argentina",region:"Americas",flag:"🇦🇷"},{name:"Chile",region:"Americas",flag:"🇨🇱"},{name:"Colombia",region:"Americas",flag:"🇨🇴"},{name:"Jamaica",region:"Americas",flag:"🇯🇲"},
-  {name:"Australia",region:"Oceania",flag:"🇦🇺"},{name:"New Zealand",region:"Oceania",flag:"🇳🇿"},{name:"Fiji",region:"Oceania",flag:"🇫🇯"},{name:"Papua New Guinea",region:"Oceania",flag:"🇵🇬"}
-];
 
-const topicData = [
-  ["⚖","Fundamental rights","Rights, liberties and constitutional protections"],
-  ["◈","Citizenship & nationality","Citizenship, residence and nationality rules"],
-  ["▤","Education","Education rights, duties and institutions"],
-  ["⌂","Property & land","Ownership, leases and land administration"],
-  ["◎","Privacy & digital rights","Data protection and online rights"],
-  ["♙","Employment","Workplace rights and labour standards"],
-  ["◇","Elections & democracy","Voting, representation and public office"],
-  ["⌁","Business & commerce","Companies, trade and consumer rules"],
-  ["▧","Taxation","Tax legislation and public revenue"],
-  ["♧","Environment","Environmental duties and protections"],
-  ["⇢","Transport","Road use, mobility and transport rules"],
-  ["✚","Public safety","Public order and safety legislation"]
-];
+const $ = id => document.getElementById(id);
+const S = { countries: [], ng: null, index: [], page: "home", stack: [], chats: [], activeChat: null, theme: "system" };
+const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const country = code => S.countries.find(x => x.alpha2 === code);
+const stateById = id => S.ng && S.ng.states.find(x => x.id === id);
+const toast = message => { const n=$("toast"); n.textContent=message; n.classList.add("show"); clearTimeout(window.atlasToast); window.atlasToast=setTimeout(()=>n.classList.remove("show"),2600); };
+const save = (k,v) => { try { localStorage.setItem(k,JSON.stringify(v)); } catch(e) {} };
+const load = (k,d) => { try { const v=localStorage.getItem(k); return v?JSON.parse(v):d; } catch(e) { return d; } };
 
-const byId = (id) => document.getElementById(id);
-const toast = (message) => {
-  const node = byId("toast");
-  if (!node) return;
-  node.textContent = message;
-  node.classList.add("show");
-  clearTimeout(window.__atlasToastTimer);
-  window.__atlasToastTimer = setTimeout(() => node.classList.remove("show"), 2800);
-};
-
-function showPage(page) {
-  const allowed = ["home","constitutions","laws","ai","compare","account"];
-  if (!allowed.includes(page)) page = "home";
-  document.querySelectorAll("[data-page-view]").forEach((el) => el.classList.toggle("active", el.dataset.pageView === page));
-  document.querySelectorAll("[data-page]").forEach((el) => el.classList.toggle("active", el.dataset.page === page));
-  byId("mobileNav")?.classList.remove("open");
-  byId("mobileMenuButton")?.setAttribute("aria-expanded","false");
+function switchView(name) {
+  S.page=name;
+  $("page-home").classList.toggle("active",name==="home");
+  $("page-location").classList.toggle("active",name==="location");
+  $("page-ai").classList.toggle("active",name==="ai");
+  document.querySelectorAll("[data-tab]").forEach(b=>{ b.classList.toggle("active",b.dataset.tab===name); if(b.dataset.tab===name)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current"); });
   window.scrollTo({top:0,behavior:"smooth"});
-  if (page === "ai") setTimeout(() => byId("chatInput")?.focus({preventScroll:true}), 160);
-  history.replaceState(null,"",page === "home" ? location.pathname : "#" + page);
 }
-
-function renderCountries(query = "", region = "all") {
-  const grid = byId("countryGrid");
-  if (!grid) return;
-  const q = query.trim().toLowerCase();
-  const matches = countryData.filter((c) => (region === "all" || c.region === region) && (!q || c.name.toLowerCase().includes(q) || c.region.toLowerCase().includes(q)));
-  grid.innerHTML = matches.map((c) => `
-    <button class="country-card" type="button" data-country="${c.name}">
-      <div class="country-card-top"><span class="country-flag">${c.flag}</span><span class="country-arrow">↗</span></div>
-      <strong>${c.name}</strong><small>${c.region} · Jurisdiction directory</small>
-    </button>`).join("");
-  byId("countryEmpty")?.classList.toggle("hidden", matches.length > 0);
+function home(){ S.stack=[]; S.pageData={type:"home"}; switchView("home"); history.replaceState({},"","#home"); }
+function ai(){ switchView("ai"); history.replaceState({},"","#ai"); renderHistory(); }
+function navigate(pageData){
+  if(S.page!=="ai") S.stack.push(S.pageData || {type:"home"});
+  S.pageData=pageData; renderLocation(); switchView("location");
+  history.replaceState({},"","#"+pageData.type+"/"+(pageData.id||""));
 }
-
-function renderTopics() {
-  const grid = byId("topicGrid");
-  if (!grid) return;
-  grid.innerHTML = topicData.map(([icon,title,desc]) => `
-    <button class="topic-card" type="button" data-topic="${title}">
-      <span>${icon}</span><strong>${title}</strong><small>${desc}</small>
-    </button>`).join("");
+function back(){
+  const previous=S.stack.pop();
+  if(!previous || previous.type==="home"){home();return;}
+  S.pageData=previous;renderLocation();switchView("location");
 }
+function openCountry(c){ if(c)navigate({type:"country",country:c,id:c.alpha2}); }
+function openState(c,s){ navigate({type:"state",country:c,state:s,id:s.id}); }
+function openCapital(c,s){ navigate({type:"city",country:c,state:s,name:s.capital,id:s.id+"-capital"}); }
+function openLga(c,s,l){ navigate({type:"lga",country:c,state:s,lga:l,id:l.id}); }
+function openWard(c,s,l,w){ navigate({type:"ward",country:c,state:s,lga:l,ward:w,id:w.id}); }
 
-function submitQuestion(question, place = "") {
-  const clean = question.trim();
-  if (!clean) return;
-  showPage("ai");
-  const messages = byId("chatMessages");
-  const user = document.createElement("div");
-  user.className = "user-message";
-  const bubble = document.createElement("span");
-  bubble.textContent = place.trim() ? clean + "  ·  Place: " + place.trim() : clean;
-  user.appendChild(bubble);
-  messages.appendChild(user);
-
-  const response = document.createElement("div");
-  response.className = "assistant-message";
-  const avatar = document.createElement("div");
-  avatar.className = "assistant-avatar";
-  avatar.textContent = "✳";
-  const content = document.createElement("div");
-  content.className = "message-content";
-  const author = document.createElement("div");
-  author.className = "message-author";
-  author.textContent = "ATLAS INTELLIGENCE · PREVIEW";
-  const box = document.createElement("div");
-  box.className = "message-bubble";
-  const title = document.createElement("h3");
-  title.textContent = "Your question is ready for legal research.";
-  const p = document.createElement("p");
-  p.textContent = "The live AI research service and verified legal-document index have not been connected yet. I have not generated a legal conclusion from placeholder content.";
-  const p2 = document.createElement("p");
-  p2.className = "message-small";
-  p2.textContent = "When connected, this research flow will identify the jurisdiction, search official constitutional and legislative sources, check the document's current status, and return cited provisions. For now, no claim is being made about whether the requested law exists.";
-  box.append(title,p,p2);
-  content.append(author,box);
-  response.append(avatar,content);
-  messages.append(response);
-  byId("chatInput").value = "";
-  byId("jurisdictionInput").value = "";
-  messages.scrollTop = messages.scrollHeight;
-  setTimeout(() => response.scrollIntoView({behavior:"smooth",block:"nearest"}),60);
+function breadcrumbs(items){
+  let html='<div class="back-row"><button class="back-button" data-action="back" aria-label="Go back">←</button><div class="breadcrumbs">';
+  items.forEach((x,i)=>{ if(i===items.length-1)html+='<span>'+esc(x.name)+'</span>';else html+='<button data-action="'+esc(x.action)+'" data-id="'+esc(x.id||"")+'">'+esc(x.name)+'</button><span>›</span>'; });
+  return html+'</div></div>';
 }
-
-function runSearch(query) {
-  const q = query.trim();
-  if (!q) { toast("Enter a country, law or legal topic to search."); return; }
-  const found = countryData.find((c) => c.name.toLowerCase() === q.toLowerCase());
-  if (found) {
-    showPage("constitutions");
-    byId("countryFilter").value = found.name;
-    renderCountries(found.name, "all");
-    toast(found.name + " found in the jurisdiction directory preview.");
-    return;
+function hero(kicker,title,description,flag,meta){
+  return '<div class="location-hero"><div class="location-kicker">'+esc(kicker)+'</div><div class="location-title-row">'+(flag?'<span class="location-flag">'+esc(flag)+'</span>':"")+'<h1>'+esc(title)+'</h1></div><p>'+esc(description)+'</p><div class="location-meta">'+(meta||[]).map(x=>'<span class="meta-pill">'+esc(x)+'</span>').join("")+'</div></div>';
+}
+function card(icon,title,desc,action,extra){
+  return '<button class="option-card" data-action="'+action+'"><span class="option-icon">'+icon+'</span><span class="option-body"><strong>'+esc(title)+'</strong><p>'+esc(desc)+'</p>'+(extra?'<span class="sub-meta">'+esc(extra)+'</span>':"")+'</span><span class="option-arrow">→</span></button>';
+}
+function notice(message,title){
+  return '<div class="notice-panel"><span class="notice-icon">i</span><p><strong>'+esc(title||"Coverage note")+'.</strong> '+esc(message)+'</p></div>';
+}
+function renderStateList(c){
+  return '<h2 class="section-title">Choose a state or territory</h2><div class="selector-panel"><label><span>STATE / FCT</span><select id="countryStateSelect"><option value="">Select a state</option>'+S.ng.states.map(s=>'<option value="'+esc(s.id)+'">'+esc(s.name)+'</option>').join("")+'</select></label><button class="primary-button" data-action="selected-state">Open state →</button></div><div class="subdivision-grid">'+S.ng.states.map(s=>'<button class="subdivision-card" data-action="open-state" data-id="'+esc(s.id)+'"><strong>'+esc(s.name)+'</strong><small>'+(s.name==="Federal Capital Territory"?"Federal Capital Territory":"State")+' · Capital: '+esc(s.capital)+'</small><span class="sub-meta">'+s.lgas.length+' LGAs</span></button>').join("")+'</div>';
+}
+function renderLocation(){
+  const p=S.pageData, c=p.country || country("NG"), root=$("page-location");
+  if(!c){home();return;}
+  let bc=[{name:"Home",action:"home"},{name:c.name,action:"country",id:c.alpha2}], h="", body="";
+  if(p.type==="country"){
+    bc=[{name:"Home",action:"home"},{name:c.name}];
+    h=hero("COUNTRY / AREA",c.name,"Explore this country's constitution, national laws and available state, regional and local jurisdictions.",c.flag,[c.region||"Region unclassified",c.unMember?"UN member state":c.independent?"Independent state":"Country / area",c.capital?"Capital: "+c.capital:"Capital not recorded"]);
+    body='<h2 class="section-title">Explore this legal system</h2><div class="option-grid">'+
+      card("§","National constitution","Open the constitutional text, versions and amendments when verified.","constitution")+
+      card("⚖","National laws & regulations","Browse Acts, legislation and official legal instruments.","national-laws")+
+      card("⌑","States, provinces & regions",c.alpha2==="NG"?"Browse Nigeria's 36 states and the Federal Capital Territory.":"Subnational data will be added as each jurisdiction dataset is verified.","subdivisions",c.alpha2==="NG"?"37 state-level entities":"Not loaded")+
+      card("⌖","Cities & local areas","Explore recorded capitals and local administrative geography.","local-places")+
+      '</div>'+(c.alpha2==="NG"?renderStateList(c):notice("This country is in the worldwide directory, but its subnational data has not yet been loaded. That does not mean those subdivisions do not exist.","Subnational data not loaded"))+
+      notice("Constitutional documents and national legislation have not yet been imported and verified.","Legal documents not loaded");
+  } else if(p.type==="state"){
+    const s=p.state, lgas=s.lgas||[];
+    bc.push({name:s.name});
+    h=hero(s.name==="Federal Capital Territory"?"FEDERAL TERRITORY":"STATE / PROVINCE",s.name,"Explore this jurisdiction, its capital city and local administrative areas.",c.flag,["Capital: "+s.capital,lgas.length+" local government areas"]);
+    body='<h2 class="section-title">Legal collections</h2><div class="option-grid">'+card("§","State constitution","Check for a distinct state constitution where applicable.","state-constitution")+card("⚖","State laws & regulations","Explore state legislation and official regulations.","state-laws")+'</div>'+
+      '<h2 class="section-title">Cities & local areas</h2><p class="section-description">The capital is shown separately. The directory lists LGAs; LGAs are local administrative areas, not a complete city gazetteer.</p>'+
+      '<button class="subdivision-card capital-card" data-action="capital"><strong>⌖ '+esc(s.capital)+'</strong><small>State capital · city record</small><span class="sub-meta">Open city page →</span></button>'+
+      '<div class="selector-panel"><label><span>SELECT AN LGA</span><select id="lgaSelect"><option value="">Choose a local government area</option>'+lgas.map(l=>'<option value="'+esc(l.id)+'">'+esc(l.name)+'</option>').join("")+'</select></label><button class="primary-button" data-action="selected-lga">Open local area →</button></div>'+
+      '<div class="subdivision-grid">'+lgas.map(l=>'<button class="subdivision-card" data-action="open-lga" data-id="'+esc(l.id)+'"><strong>'+esc(l.name)+'</strong><small>Local Government Area</small><span class="sub-meta">'+(l.wards||[]).length+' wards / local communities</span></button>').join("")+'</div>'+
+      notice("This dataset provides LGAs and wards, not every settlement, town, village or neighbourhood. A populated-place gazetteer will be a separate layer.","Geographic data note");
+  } else if(p.type==="city"){
+    const s=p.state; bc.push({name:s.name,action:"open-state",id:s.id},{name:p.name});
+    h=hero("CITY / STATE CAPITAL",p.name,"Recorded state capital for "+s.name+". Detailed municipal boundaries and city-specific legal records can be added as verified sources become available.",c.flag,["State capital",s.name]);
+    body='<h2 class="section-title">Explore the wider jurisdiction</h2><div class="option-grid">'+card("⌂","State legal framework","Explore the laws and legal collections of the wider state.","state-laws")+card("⌖","Local government areas","Browse local administrative areas within this state.","back-state")+'</div>'+notice("This page identifies the state capital; it is not yet a complete gazetteer of settlements or city-specific bylaws.","City legal data not loaded");
+  } else if(p.type==="lga"){
+    const s=p.state,l=p.lga, wards=l.wards||[]; bc.push({name:s.name,action:"open-state",id:s.id},{name:l.name});
+    h=hero("LOCAL GOVERNMENT AREA",l.name,"A Local Government Area in "+s.name+", "+c.name+". Explore the ward-level areas recorded under this LGA.",c.flag,[s.name,wards.length+" wards"]);
+    body='<h2 class="section-title">Wards & local communities</h2><p class="section-description">Ward records are an administrative tier; they are not a complete list of cities, towns or villages.</p><div class="subdivision-grid">'+wards.map(w=>'<button class="subdivision-card" data-action="open-ward" data-id="'+esc(w.id)+'"><strong>'+esc(w.name)+'</strong><small>Ward / local community record</small>'+(w.lat&&w.lon?'<span class="sub-meta">'+Number(w.lat).toFixed(3)+', '+Number(w.lon).toFixed(3)+'</span>':"")+'</button>').join("")+'</div>'+notice("A ward should not be treated as a city or as proof of a particular local law.","Administrative level note");
+  } else if(p.type==="ward"){
+    const s=p.state,l=p.lga,w=p.ward; bc.push({name:s.name,action:"open-state",id:s.id},{name:l.name,action:"open-lga",id:l.id},{name:w.name});
+    h=hero("WARD / LOCAL COMMUNITY",w.name,"A ward-level administrative record within "+l.name+", "+s.name+", "+c.name+".",c.flag,[s.name,l.name]);
+    body='<h2 class="section-title">Location record</h2><div class="detail-list"><div class="detail-row"><span>Country</span><span>'+esc(c.name)+'</span></div><div class="detail-row"><span>State</span><span>'+esc(s.name)+'</span></div><div class="detail-row"><span>Local Government Area</span><span>'+esc(l.name)+'</span></div><div class="detail-row"><span>Coordinates</span><span>'+(w.lat&&w.lon?esc(w.lat+", "+w.lon):"Not supplied")+'</span></div></div>'+notice("Ward-specific regulations and municipal legal instruments are not yet part of the legal collection.","Local legal data not loaded");
+  } else {
+    const names={"constitution":"National constitution","national-laws":"National laws & regulations","state-constitution":"State constitution","state-laws":"State laws & regulations","local-places":"Cities & local areas","subdivisions":"States, provinces & regions"};
+    const title=names[p.type]||"Legal collection"; bc.push({name:title});
+    h=hero("LEGAL COLLECTION",title,"This collection belongs to "+(p.state?p.state.name:c.name)+", "+c.name+". Documents will appear after authoritative sources have been collected and verified.",c.flag,[]);
+    body='<div class="empty-panel"><strong>Legal documents are not loaded yet</strong><p>No document for this selection has been imported and verified. Placeholder text will not be displayed as law.</p></div>'+notice("Production entries will include official source, effective date, legal status, language, version and amendment history.","Source verification required");
   }
-  byId("chatInput").value = q;
-  byId("jurisdictionInput").value = "";
-  submitQuestion(q);
+  root.innerHTML=breadcrumbs(bc)+h+body;
+  root.querySelectorAll("[data-action]").forEach(b=>b.addEventListener("click",()=>locationAction(b.dataset.action,b.dataset.id)));
 }
-
-document.addEventListener("click", (event) => {
-  const nav = event.target.closest("[data-page]");
-  if (nav) { event.preventDefault(); showPage(nav.dataset.page); }
-  const country = event.target.closest("[data-country]");
-  if (country) {
-    toast(country.dataset.country + " is in the directory preview. Verified legal documents are not loaded yet.");
-  }
-  const continent = event.target.closest("[data-continent]");
-  if (continent) {
-    showPage("constitutions");
-    byId("continentFilter").value = continent.dataset.continent;
-    renderCountries("",continent.dataset.continent);
-  }
-  const topic = event.target.closest("[data-topic]");
-  if (topic) {
-    byId("chatInput").value = "Find and explain laws about " + topic.dataset.topic + " across relevant countries.";
-    showPage("ai");
-    byId("chatInput").focus();
-  }
-  const prompt = event.target.closest("[data-prompt]");
-  if (prompt) {
-    const input = byId("quickQuestion");
-    if (input && prompt.closest(".quick-suggestions")) {
-      input.value = prompt.dataset.prompt;
-      input.focus();
-    } else {
-      showPage("ai");
-      byId("chatInput").value = prompt.dataset.prompt;
-      byId("chatInput").focus();
-    }
-  }
-  if (!event.target.closest(".hero-search-wrap")) byId("searchResults")?.classList.remove("open");
-});
-
-byId("mobileMenuButton")?.addEventListener("click", () => {
-  const nav = byId("mobileNav");
-  const open = nav.classList.toggle("open");
-  byId("mobileMenuButton").setAttribute("aria-expanded",String(open));
-});
-byId("countryFilter")?.addEventListener("input", (e) => renderCountries(e.target.value,byId("continentFilter").value));
-byId("continentFilter")?.addEventListener("change", (e) => renderCountries(byId("countryFilter").value,e.target.value));
-
-const globalSearch = byId("globalSearch");
-const searchResults = byId("searchResults");
-function updateSuggestions() {
-  const q = globalSearch.value.trim().toLowerCase();
-  if (!q) { searchResults.classList.remove("open"); return; }
-  const countries = countryData.filter((c) => c.name.toLowerCase().includes(q)).slice(0,5);
-  const staticTopics = ["Constitutional rights","Freedom of expression","Data protection","Citizenship and nationality","State constitutions","Right to education"];
-  const topics = staticTopics.filter((t) => t.toLowerCase().includes(q)).slice(0,4);
-  const items = [
-    ...countries.map((c) => ({title:c.name,sub:c.region + " · jurisdiction directory"})),
-    ...topics.map((t) => ({title:t,sub:"Legal topic research"}))
-  ].slice(0,7);
-  searchResults.innerHTML = items.length ? items.map((item) => `<button class="search-result" type="button" data-search-choice="${item.title}"><span>${item.title}<small>${item.sub}</small></span><span>↗</span></button>`).join("") : '<div class="search-result">No directory match. Press Search to ask the AI research assistant.</div>';
-  searchResults.classList.add("open");
+function locationAction(action,id){
+  const p=S.pageData,c=p.country||country("NG"),s=p.state;
+  if(action==="back")back();
+  else if(action==="home")home();
+  else if(action==="country")openCountry(country(id));
+  else if(action==="open-state"){const x=stateById(id);if(x)openState(c,x);}
+  else if(action==="capital")openCapital(c,s);
+  else if(action==="open-lga"){const x=s && s.lgas.find(v=>v.id===id);if(x)openLga(c,s,x);}
+  else if(action==="open-ward"){const l=p.lga,w=l && l.wards.find(v=>v.id===id);if(w)openWard(c,s,l,w);}
+  else if(action==="selected-state"){const x=stateById($("countryStateSelect").value);if(x)openState(c,x);else toast("Select a state first.");}
+  else if(action==="selected-lga"){const x=s && s.lgas.find(v=>v.id===$("lgaSelect").value);if(x)openLga(c,s,x);else toast("Select an LGA first.");}
+  else if(["constitution","national-laws","state-constitution","state-laws","subdivisions","local-places"].includes(action)){
+    if(action==="subdivisions"&&c.alpha2==="NG"){toast("Choose one of the Nigerian states shown below.");return;}
+    if(action==="local-places"&&c.alpha2==="NG"){toast("Choose a state to browse its capital and local areas.");return;}
+    navigate({type:action,country:c,state:s});
+  } else if(action==="back-state")openState(c,s);
 }
-globalSearch?.addEventListener("input",updateSuggestions);
-globalSearch?.addEventListener("keydown",(e)=>{if(e.key==="Enter"){e.preventDefault();runSearch(globalSearch.value);searchResults.classList.remove("open");}});
-byId("searchButton")?.addEventListener("click",()=>{runSearch(globalSearch.value);searchResults.classList.remove("open");});
-searchResults?.addEventListener("click",(e)=>{const item=e.target.closest("[data-search-choice]");if(item)runSearch(item.dataset.searchChoice);searchResults.classList.remove("open");});
-byId("quickAskForm")?.addEventListener("submit",(e)=>{e.preventDefault();submitQuestion(byId("quickQuestion").value);byId("quickQuestion").value="";});
-byId("chatForm")?.addEventListener("submit",(e)=>{e.preventDefault();submitQuestion(byId("chatInput").value,byId("jurisdictionInput").value);});
-byId("clearChat")?.addEventListener("click",()=>{
-  byId("chatMessages").innerHTML = '<div class="assistant-message"><div class="assistant-avatar">✳</div><div class="message-content"><div class="message-author">ATLAS INTELLIGENCE · PREVIEW</div><div class="message-bubble"><h3>What would you like to find out?</h3><p>Ask about any country, state, constitution, law or legal system.</p><p class="message-small">Live legal research is not connected yet. No placeholder legal answers will be generated.</p></div></div></div>';
-  toast("Research conversation cleared.");
-});
-byId("startCompare")?.addEventListener("click",()=>{
-  const a=byId("compareA").value,b=byId("compareB").value,topic=byId("compareTopic").value.trim();
-  if(a===b){toast("Choose two different jurisdictions to compare.");return;}
-  if(!topic){toast("Enter a legal topic for the comparison.");return;}
-  toast("Comparison setup saved in this preview. Verified legal texts are not connected yet.");
-});
-byId("accountButton")?.addEventListener("click",()=>showPage("account"));
-
-const themeButton=byId("themeButton");
-function applyTheme(theme){
-  const resolved=theme==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):theme;
-  document.documentElement.dataset.theme=resolved;
-  document.documentElement.dataset.themeChoice=theme;
-  themeButton?.setAttribute("aria-label","Appearance: "+theme+". Click to change.");
-  themeButton?.setAttribute("title","Appearance: "+theme+" (click to change)");
-  themeButton.querySelector(".theme-glyph").textContent=theme==="dark"?"☾":theme==="light"?"☀":"◐";
+function renderRegion(region){
+  const items=S.countries.filter(c=>c.region===region),root=$("page-location");
+  root.innerHTML=breadcrumbs([{name:"Home",action:"home"},{name:region}])+hero("CONTINENT / REGION",region,"Browse "+items.length+" country and area records in "+region+". Select any entry to explore its available legal jurisdiction structure.","🌐",[items.length+" countries & areas"])+'<div class="subdivision-grid">'+items.map(c=>'<button class="subdivision-card" data-country="'+c.alpha2+'"><strong>'+esc(c.flag)+' '+esc(c.name)+'</strong><small>'+esc(c.subregion||c.region)+'</small><span class="sub-meta">'+(c.independent?"Independent state":c.unMember?"UN member state":"Country / area")+'</span></button>').join("")+'</div>';
+  root.querySelectorAll("[data-country]").forEach(b=>b.addEventListener("click",()=>openCountry(country(b.dataset.country))));
 }
-let themeChoice="system";
-try{themeChoice=localStorage.getItem("atlas-theme")||"system";}catch{}
-applyTheme(themeChoice);
-themeButton?.addEventListener("click",()=>{
-  themeChoice=themeChoice==="system"?"dark":themeChoice==="dark"?"light":"system";
-  try{localStorage.setItem("atlas-theme",themeChoice);}catch{}
-  applyTheme(themeChoice);
-  toast("Appearance: "+themeChoice+".");
-});
-matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",()=>{if(themeChoice==="system")applyTheme("system");});
-byId("footerYear").textContent=new Date().getFullYear();
-renderCountries();
-renderTopics();
-
-if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-  window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+function openRegion(region){S.stack.push({type:"home"});S.pageData={type:"continent",region,country:country("NG")};renderRegion(region);switchView("location");}
+function fillCountries(region){
+  const old=$("countrySelect").value,items=region?S.countries.filter(c=>c.region===region):S.countries;
+  $("countrySelect").innerHTML='<option value="">Select a country or area</option>'+items.map(c=>'<option value="'+c.alpha2+'">'+esc(c.flag)+' '+esc(c.name)+'</option>').join("");
+  if(items.some(c=>c.alpha2===old))$("countrySelect").value=old;
+  fillStates($("countrySelect").value);
 }
+function fillStates(code){
+  const sel=$("stateSelect"),city=$("citySelect");
+  sel.innerHTML='<option value="">'+(code==="NG"?"Select a state / FCT":"Subnational data not yet loaded")+'</option>';
+  city.innerHTML='<option value="">Choose a state first</option>'; sel.disabled=true; city.disabled=true;
+  if(code==="NG"){sel.disabled=false;S.ng.states.forEach(s=>sel.add(new Option(s.name,s.id)));}
+  $("pickerHint").textContent=code==="NG"?"Nigeria's 36 states and the FCT are available.":"Choose a country. Subnational data is being added by jurisdiction.";
+  $("exploreSelection").disabled=!code;
+}
+function fillCities(id){
+  const s=stateById(id),sel=$("citySelect");sel.innerHTML='<option value="">Choose a city or local area</option>';
+  if(!s){sel.disabled=true;return;}
+  sel.disabled=false;if(s.capital)sel.add(new Option(s.capital+" — State capital","CAP:"+s.id));
+  s.lgas.forEach(l=>sel.add(new Option(l.name+" — LGA",l.id)));
+  $("pickerHint").textContent=s.name+": "+s.lgas.length+" LGAs. Capital: "+s.capital+". Wards appear inside each LGA.";
+}
+function setupPicker(){
+  const regions=[...new Set(S.countries.map(c=>c.region).filter(Boolean))].sort();
+  $("continentSelect").innerHTML='<option value="">All continents and regions</option>'+regions.map(r=>'<option>'+esc(r)+'</option>').join("");
+  fillCountries("");
+  $("coverageCount").textContent=S.countries.length+" country / area entries";
+  $("continentChips").innerHTML=regions.map((r,i)=>'<button class="continent-chip" data-region="'+esc(r)+'"><span class="continent-mark">'+["◎","◈","◇","◉","✧","◌"][i%6]+'</span><strong>'+esc(r)+'</strong></button>').join("");
+  $("continentChips").querySelectorAll("[data-region]").forEach(b=>b.addEventListener("click",()=>openRegion(b.dataset.region)));
+  $("continentSelect").addEventListener("change",()=>fillCountries($("continentSelect").value));
+  $("countrySelect").addEventListener("change",()=>fillStates($("countrySelect").value));
+  $("stateSelect").addEventListener("change",()=>fillCities($("stateSelect").value));
+  $("exploreSelection").addEventListener("click",()=>{
+    const c=country($("countrySelect").value);if(!c){toast("Choose a country or area first.");return;}
+    if(c.alpha2==="NG"){const s=stateById($("stateSelect").value),v=$("citySelect").value;if(s&&v){if(v.startsWith("CAP:"))openCapital(c,s);else{const l=s.lgas.find(x=>x.id===v);if(l)openLga(c,s,l);else openState(c,s);}}else if(s)openState(c,s);else openCountry(c);}
+    else openCountry(c);
+  });
+}
+function buildIndex(){
+  S.index=[];
+  S.countries.forEach(c=>S.index.push({type:"country",id:c.alpha2,name:c.name,sub:(c.region||"Region unassigned")+" · "+(c.unMember?"UN member state":c.independent?"Independent state":"Country / area"),flag:c.flag,country:c,keys:[c.official,...(c.aliases||[])].filter(Boolean).join(" ")}));
+  [...new Set(S.countries.map(c=>c.region).filter(Boolean))].forEach(r=>S.index.push({type:"continent",id:r,name:r,sub:"Continent / geographic region",flag:"🌐",keys:"continent region"}));
+  const ng=country("NG");
+  S.ng.states.forEach(s=>{
+    S.index.push({type:"state",id:s.id,name:s.name,sub:s.capital+" · Nigeria",flag:"🇳🇬",country:ng,state:s,keys:s.name+" "+s.capital+" Nigeria state"});
+    if(s.capital)S.index.push({type:"city",id:s.id+"-capital",name:s.capital,sub:"State capital · "+s.name+", Nigeria",flag:"📍",country:ng,state:s,keys:s.capital+" city capital "+s.name+" Nigeria"});
+    s.lgas.forEach(l=>{
+      S.index.push({type:"lga",id:l.id,name:l.name,sub:"Local Government Area · "+s.name+", Nigeria",flag:"⌖",country:ng,state:s,lga:l,keys:l.name+" "+s.name+" Nigeria LGA"});
+      (l.wards||[]).forEach(w=>S.index.push({type:"ward",id:w.id,name:w.name,sub:"Ward / community · "+l.name+", "+s.name,flag:"•",country:ng,state:s,lga:l,ward:w,keys:w.name+" "+l.name+" "+s.name+" Nigeria ward"}));
+    });
+  });
+}
+function searchResults(query){
+  const q=query.trim().toLowerCase();if(!q)return [];
+  return S.index.map(x=>{const n=x.name.toLowerCase(),k=(x.keys||"").toLowerCase();return {...x,score:n===q?100:n.startsWith(q)?80:n.includes(q)?65:k.includes(q)?45:x.sub.toLowerCase().includes(q)?30:0};}).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name)).slice(0,16);
+}
+function chooseResult(x){
+  $("searchResults").classList.remove("open");$("globalSearch").value="";
+  if(x.type==="country")openCountry(x.country);
+  else if(x.type==="continent")openRegion(x.name);
+  else if(x.type==="state")openState(x.country,x.state);
+  else if(x.type==="city")openCapital(x.country,x.state);
+  else if(x.type==="lga")openLga(x.country,x.state,x.lga);
+  else if(x.type==="ward")openWard(x.country,x.state,x.lga,x.ward);
+}
+function setupSearch(){
+  const input=$("globalSearch"),box=$("searchResults");
+  input.addEventListener("input",()=>{
+    const q=input.value,arr=searchResults(q);if(!q.trim()){box.classList.remove("open");return;}
+    box.innerHTML=arr.length?arr.map(x=>'<button class="search-result" data-type="'+x.type+'" data-id="'+esc(x.id)+'"><span><span class="result-title">'+esc(x.flag)+' '+esc(x.name)+'</span><span class="result-sub">'+esc(x.sub)+'</span></span><span class="result-tag">'+({country:"Country / area",continent:"Region",state:"State",city:"City",lga:"LGA",ward:"Ward"}[x.type])+'</span></button>').join(""):'<div class="search-result">No matching location in the current directory.</div>';
+    box.classList.add("open");
+  });
+  input.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();const x=searchResults(input.value)[0];if(x)chooseResult(x);else toast("No matching location found.");}if(e.key==="Escape")box.classList.remove("open");});
+  box.addEventListener("click",e=>{const b=e.target.closest("[data-type]");if(b){const x=S.index.find(i=>i.type===b.dataset.type&&String(i.id)===b.dataset.id);if(x)chooseResult(x);}});
+  document.addEventListener("click",e=>{if(!e.target.closest(".global-finder-inner"))box.classList.remove("open");});
+}
+function renderHistory(){
+  const n=$("historyList");if(!S.chats.length){n.innerHTML='<div class="history-empty">Your conversations will appear here once you start researching.</div>';return;}
+  n.innerHTML=[...S.chats].sort((a,b)=>b.updated-a.updated).map(c=>'<div class="history-row"><button class="history-item '+(c.id===S.activeChat?"active":"")+'" data-open-chat="'+esc(c.id)+'"><span>◷</span><span class="history-title">'+esc(c.title)+'</span></button><button class="history-delete" data-delete-chat="'+esc(c.id)+'" aria-label="Delete conversation">×</button></div>').join("");
+}
+function persistChats(){save("atlas-conversations",S.chats);save("atlas-active-chat",S.activeChat);}
+function activeChat(){return S.chats.find(c=>c.id===S.activeChat);}
+function appendMessage(role,text,scroll=true){
+  const row=document.createElement("div");row.className="chat-message "+role;
+  if(role!=="user"){const av=document.createElement("div");av.className="message-avatar";av.textContent="✳";row.append(av);}
+  const body=document.createElement("div");body.className="message-body";
+  const label=document.createElement("div");label.className="message-label";label.textContent=role==="user"?"YOU":"ATLAS AI · PREVIEW";
+  const bubble=document.createElement("div");bubble.className="message-text";bubble.textContent=text;
+  body.append(label,bubble);row.append(body);$("conversation").append(row);if(scroll)row.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function clearChatView(){$("conversation").innerHTML="";$("chatWelcome").classList.remove("hidden");}
+function closeSidebar(){$("chatSidebar").closest(".chat-app").classList.remove("sidebar-open");}
+function newChat(){S.activeChat=null;persistChats();clearChatView();renderHistory();if(matchMedia("(max-width:780px)").matches)closeSidebar();$("chatInput").focus();}
+function openChat(id){
+  const c=S.chats.find(x=>x.id===id);if(!c)return;S.activeChat=id;persistChats();$("chatWelcome").classList.add("hidden");$("conversation").innerHTML="";
+  c.messages.forEach(m=>appendMessage(m.role,m.text,false));renderHistory();if(matchMedia("(max-width:780px)").matches)closeSidebar();
+}
+function sendChat(question,place){
+  const q=question.trim();if(!q)return;let c=activeChat();
+  if(!c){c={id:"chat-"+Date.now(),title:q.slice(0,48)+(q.length>48?"…":""),updated:Date.now(),messages:[]};S.chats.push(c);S.activeChat=c.id;}
+  const text=place.trim()?q+"\n\nResearch location: "+place.trim():q;c.messages.push({role:"user",text});
+  $("chatWelcome").classList.add("hidden");appendMessage("user",text);
+  const answer="Your question has been added to this research conversation. The live legal research service and verified legal-document index are not connected yet, so I will not guess whether a law exists or invent constitutional wording. Once connected, Atlas AI will identify the jurisdiction, retrieve official legal sources, check effective dates and amendments, and answer with links to the relevant provisions.";
+  c.messages.push({role:"assistant",text:answer});appendMessage("assistant",answer);c.updated=Date.now();persistChats();renderHistory();
+  $("chatInput").value="";$("chatLocation").value="";$("chatInput").style.height="auto";
+}
+function setupAI(){
+  S.chats=load("atlas-conversations",[]);S.activeChat=load("atlas-active-chat",null);renderHistory();
+  $("sidebarOpen").onclick=()=>$("chatSidebar").closest(".chat-app").classList.add("sidebar-open");
+  $("sidebarClose").onclick=closeSidebar;$("sidebarScrim").onclick=closeSidebar;
+  $("newChatButton").onclick=newChat;$("newChatTop").onclick=newChat;
+  $("historyList").onclick=e=>{
+    const open=e.target.closest("[data-open-chat]"),del=e.target.closest("[data-delete-chat]");
+    if(open)openChat(open.dataset.openChat);
+    if(del){S.chats=S.chats.filter(c=>c.id!==del.dataset.deleteChat);if(S.activeChat===del.dataset.deleteChat)S.activeChat=null;persistChats();renderHistory();if(!S.activeChat)clearChatView();}
+  };
+  $("chatForm").onsubmit=e=>{e.preventDefault();sendChat($("chatInput").value,$("chatLocation").value);};
+  $("chatInput").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("chatForm").requestSubmit();}};
+  $("chatInput").oninput=e=>{e.target.style.height="auto";e.target.style.height=Math.min(e.target.scrollHeight,145)+"px";};
+  document.querySelectorAll("[data-prompt]").forEach(b=>b.onclick=()=>{$("chatInput").value=b.dataset.prompt;$("chatInput").focus();});
+}
+function setTheme(t){
+  S.theme=t;const actual=t==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):t;
+  document.documentElement.dataset.theme=actual;$("themeButton").textContent=t==="dark"?"☾":t==="light"?"☀":"◐";$("themeButton").title="Appearance: "+t+" · Click to change";
+}
+function setupTheme(){
+  S.theme=load("atlas-theme","system");setTheme(S.theme);
+  $("themeButton").onclick=()=>{S.theme=S.theme==="system"?"dark":S.theme==="dark"?"light":"system";save("atlas-theme",S.theme);setTheme(S.theme);toast("Appearance set to "+S.theme);};
+  matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",()=>{if(S.theme==="system")setTheme("system");});
+}
+function setupTabs(){
+  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>b.dataset.tab==="home"?home():ai());
+  $("brandHome").onclick=e=>{e.preventDefault();home();};
+  window.addEventListener("popstate",()=>location.hash==="#ai"?ai():home());
+}
+async function init(){
+  setupTabs();setupTheme();setupAI();
+  try{
+    const loaded=await Promise.all([
+      fetch("./data/world-jurisdictions.json").then(r=>{if(!r.ok)throw Error("World data unavailable");return r.json();}),
+      fetch("./data/nigeria-administrative-divisions.json").then(r=>{if(!r.ok)throw Error("Nigeria data unavailable");return r.json();})
+    ]);
+    S.countries=loaded[0];S.ng=loaded[1];buildIndex();setupPicker();setupSearch();
+    $("coverageCount").textContent=S.countries.length+" country / area entries · Nigeria: 37 state-level entities · 774 LGAs";
+    $("pickerHint").textContent="Worldwide directory and Nigeria's local administrative hierarchy are ready.";
+  }catch(e){console.error(e);$("coverageCount").textContent="Location directory unavailable";$("pickerHint").textContent="Refresh the app or check your connection to load location data.";toast("Could not load the location directory.");}
+}
+init();
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
