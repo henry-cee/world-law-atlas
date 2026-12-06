@@ -175,8 +175,11 @@ function getAdmin1Divisions(pack){
   }
   for(const row of (pack.csc?.states||[]).filter(item=>Number(item.level||1)===1)){
     const code="CSC:"+String(row.id);
+    const isoSuffix=String(row.iso3166_2||"").split("-").pop().toUpperCase();
+    const stateCode=String(row.stateCode||"").toUpperCase();
     const existing=rows.find(item=>folded(item.name)===folded(row.name) ||
-      (row.iso3166_2 && item.shortCode && String(item.shortCode).toUpperCase()===String(row.iso3166_2).split("-").pop().toUpperCase()));
+      (isoSuffix && [item.code,item.shortCode].some(value=>String(value||"").toUpperCase()===isoSuffix)) ||
+      (stateCode && [item.code,item.shortCode].some(value=>String(value||"").toUpperCase()===stateCode)));
     if(existing){
       existing.cscId=row.id;
       existing.cscStateCode=row.stateCode||null;
@@ -831,7 +834,7 @@ function worldRecordCandidate(row){
       };
     }
     const place={
-      id:"CSC:"+String(row.id),name:row.name,asciiName:row.asciiName||row.name,
+      id:"CSC:"+String(row.id),sourceId:row.id,name:row.name,asciiName:row.asciiName||row.name,
       featureClass:"P",featureCode:row.type||"settlement",
       admin1Name:row.stateName||null,admin2Name:row.countyName||null,
       population:row.population||0,lat:row.latitude,lon:row.longitude,
