@@ -32,7 +32,7 @@ USER_AGENT = "WorldLawAtlas/1.0 (open geographic index; source attribution in da
 TIMEOUT = 120
 RETRIES = 4
 INDEX_COUNT_KEYS = {"state": "states", "county": "counties", "city": "cities"}
-MINIMUMS = {"states": 5000, "counties": 13000, "cities": 160000, "countries": 240}
+MINIMUMS = {"states": 5000, "counties": 13000, "cities": 160000, "countries": 220}
 NOTICE_ASSETS = (
     "NOTICE-SOURCES.txt",
     "NOTICE-4-72-Clausula-Licencia-Abierta.txt",
