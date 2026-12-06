@@ -31,6 +31,7 @@ NOTICE_DIR = PACK_DIR / "notices"
 USER_AGENT = "WorldLawAtlas/1.0 (open geographic index; source attribution in data/csc/README.md)"
 TIMEOUT = 120
 RETRIES = 4
+INDEX_COUNT_KEYS = {"state": "states", "county": "counties", "city": "cities"}
 MINIMUMS = {"states": 5000, "counties": 13000, "cities": 160000, "countries": 240}
 NOTICE_ASSETS = (
     "NOTICE-SOURCES.txt",
@@ -387,8 +388,7 @@ def main() -> None:
             native = row.get("native")
             if native and not ascii_name(native) and native != row["name"] and search_bucket(row["name"]) != "___":
                 native_shard_records.append(record)
-            count_key = {"state": "states", "county": "counties", "city": "cities"}[record_type]
-            index_counts[count_key] += 1
+            index_counts[INDEX_COUNT_KEYS[record_type]] += 1
 
     if native_shard_records:
         search_shards["___"].extend(native_shard_records)
