@@ -132,8 +132,8 @@ function mountForeignStatePlaces(c,s,pack){
     }));
     panel.querySelectorAll("[data-foreign-admin2]").forEach(b=>b.addEventListener("click",()=>{
       const area=localAreas.find(d=>d.code===b.dataset.foreignAdmin2);if(!area)return;
-      const record={id:area.geonameId||area.code,name:area.name,asciiName:area.asciiName,featureClass:"A",featureCode:"ADM2",admin1Code:code,admin1Name:s.name,admin2Code:area.code,admin2Name:area.name};
-      openPlace(c,{id:code,code,name:s.name},record);
+      const division={...area,level:2,shortCode:area.shortCode||area.code.split(".").pop()};
+      openAdminDivision(c,{id:code,code,name:s.name},division);
     }));
   }
   draw();
@@ -430,9 +430,9 @@ function worldRecordCandidate(row){
   const match=/^ADM([1-4])$/.exec(row.featureCode||"");
   const adminLevel=row.featureClass==="A"&&match?Number(match[1]):0;
   const isAdmin1=adminLevel===1;
-  const codes=[row.admin1Code,row.admin2Code,row.admin3Code,row.admin4Code].filter(Boolean);
-  const divisionCode=codes.slice(0,adminLevel).join(".");
-  const parentCode=codes.slice(0,Math.max(0,adminLevel-1)).join(".");
+  const codes=[row.admin1Code||"",row.admin2Code||"",row.admin3Code||"",row.admin4Code||""];
+  const divisionCode=codes.slice(0,adminLevel).filter(Boolean).join(".");
+  const parentCode=codes.slice(0,Math.max(0,adminLevel-1)).filter(Boolean).join(".");
   const state=row.admin1Name?{id:row.admin1Code||row.id,name:row.admin1Name,code:row.admin1Code||"",countryCode:row.countryCode}:null;
   const division=adminLevel>1?{level:adminLevel,code:divisionCode,shortCode:codes[adminLevel-1]||"",parentCode,name:row.name,asciiName:row.asciiName,geonameId:row.id}:null;
   const type=isAdmin1?"world-state":adminLevel>1?"world-admin":"world-place";
