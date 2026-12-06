@@ -1,6 +1,6 @@
 
 const $ = id => document.getElementById(id);
-const S = { countries: [], ng: null, index: [], page: "home", stack: [], chats: [], activeChat: null, theme: "system" };
+const S = { countries: [], ng: null, places: [], index: [], page: "home", stack: [], chats: [], activeChat: null, theme: "system" };
 const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const country = code => S.countries.find(x => x.alpha2 === code);
 const stateById = id => S.ng && S.ng.states.find(x => x.id === id);
@@ -33,6 +33,7 @@ function openState(c,s){ navigate({type:"state",country:c,state:s,id:s.id}); }
 function openCapital(c,s){ navigate({type:"city",country:c,state:s,name:s.capital,id:s.id+"-capital"}); }
 function openLga(c,s,l){ navigate({type:"lga",country:c,state:s,lga:l,id:l.id}); }
 function openWard(c,s,l,w){ navigate({type:"ward",country:c,state:s,lga:l,ward:w,id:w.id}); }
+function openPlace(c,s,p){ navigate({type:"place",country:c,state:s||null,place:p,id:String(p.id||p.name)}); }
 
 function breadcrumbs(items){
   let html='<div class="back-row"><button class="back-button" data-action="back" aria-label="Go back">←</button><div class="breadcrumbs">';
@@ -50,6 +51,11 @@ function notice(message,title){
 }
 function renderStateList(c){
   return '<h2 class="section-title">Choose a state or territory</h2><div class="selector-panel"><label><span>STATE / FCT</span><select id="countryStateSelect"><option value="">Select a state</option>'+S.ng.states.map(s=>'<option value="'+esc(s.id)+'">'+esc(s.name)+'</option>').join("")+'</select></label><button class="primary-button" data-action="selected-state">Open state →</button></div><div class="subdivision-grid">'+S.ng.states.map(s=>'<button class="subdivision-card" data-action="open-state" data-id="'+esc(s.id)+'"><strong>'+esc(s.name)+'</strong><small>'+(s.name==="Federal Capital Territory"?"Federal Capital Territory":"State")+' · Capital: '+esc(s.capital)+'</small><span class="sub-meta">'+s.lgas.length+' LGAs</span></button>').join("")+'</div>';
+}
+function renderPlacesInState(s,c){
+  const items=S.places.filter(p=>p.state && p.state.toLowerCase().trim()===s.name.toLowerCase().trim()).sort((a,b)=>(b.population||0)-(a.population||0));
+  if(!items.length) return '<h2 class="section-title">Cities & towns</h2><div class="empty-panel"><strong>Populated-place list is not available yet</strong><p>The app will show the licensed populated-place records here after the source refresh succeeds. For now, the state capital and administrative LGAs remain available above.</p></div>';
+  return '<h2 class="section-title">Cities & towns</h2><p class="section-description">Populated-place records are sourced from GeoNames cities500 via GISGeeks. This dataset covers places with population of 500 or more and administrative seats; it is not every settlement.</p><div class="subdivision-grid">'+items.map(p=>'<button class="subdivision-card" data-action="open-place" data-id="'+esc(p.id)+'"><strong>'+esc(p.name)+'</strong><small>Populated place · '+esc(p.featureCode||"GeoNames record")+'</small><span class="sub-meta">'+(p.population?'Population: '+Number(p.population).toLocaleString():'Population not stated')+'</span></button>').join("")+'</div>';
 }
 function renderLocation(){
   const p=S.pageData, c=p.country || country("NG"), root=$("page-location");
@@ -74,11 +80,17 @@ function renderLocation(){
       '<button class="subdivision-card capital-card" data-action="capital"><strong>⌖ '+esc(s.capital)+'</strong><small>State capital · city record</small><span class="sub-meta">Open city page →</span></button>'+
       '<div class="selector-panel"><label><span>SELECT AN LGA</span><select id="lgaSelect"><option value="">Choose a local government area</option>'+lgas.map(l=>'<option value="'+esc(l.id)+'">'+esc(l.name)+'</option>').join("")+'</select></label><button class="primary-button" data-action="selected-lga">Open local area →</button></div>'+
       '<div class="subdivision-grid">'+lgas.map(l=>'<button class="subdivision-card" data-action="open-lga" data-id="'+esc(l.id)+'"><strong>'+esc(l.name)+'</strong><small>Local Government Area</small><span class="sub-meta">'+(l.wards||[]).length+' wards / local communities</span></button>').join("")+'</div>'+
-      notice("This dataset provides LGAs and wards, not every settlement, town, village or neighbourhood. A populated-place gazetteer will be a separate layer.","Geographic data note");
+      renderPlacesInState(s,c)+notice("This dataset provides LGAs and wards, not every settlement, town, village or neighbourhood. Populated places are shown separately when available.","Geographic data note");
   } else if(p.type==="city"){
     const s=p.state; bc.push({name:s.name,action:"open-state",id:s.id},{name:p.name});
     h=hero("CITY / STATE CAPITAL",p.name,"Recorded state capital for "+s.name+". Detailed municipal boundaries and city-specific legal records can be added as verified sources become available.",c.flag,["State capital",s.name]);
     body='<h2 class="section-title">Explore the wider jurisdiction</h2><div class="option-grid">'+card("⌂","State legal framework","Explore the laws and legal collections of the wider state.","state-laws")+card("⌖","Local government areas","Browse local administrative areas within this state.","back-state")+'</div>'+notice("This page identifies the state capital; it is not yet a complete gazetteer of settlements or city-specific bylaws.","City legal data not loaded");
+  } else if(p.type==="place"){
+    const s=p.state, place=p.place;
+    if(s) bc.push({name:s.name,action:"open-state",id:s.id});
+    bc.push({name:place.name});
+    h=hero("POPULATED PLACE",place.name,"A named populated place in "+(s?s.name+", ":"")+c.name+". The record is sourced from the GeoNames populated-places extract.",c.flag,[s?s.name:"Nigeria",place.featureCode||"Populated place"]);
+    body='<h2 class="section-title">Place record</h2><div class="detail-list"><div class="detail-row"><span>Country</span><span>'+esc(c.name)+'</span></div><div class="detail-row"><span>State / region</span><span>'+esc(s?s.name:(place.state||"Not matched"))+'</span></div><div class="detail-row"><span>Local Government Area</span><span>'+esc(place.lga||"Not supplied")+'</span></div><div class="detail-row"><span>Population</span><span>'+(place.population?Number(place.population).toLocaleString():"Not stated")+'</span></div><div class="detail-row"><span>Coordinates</span><span>'+(place.lat&&place.lon?esc(place.lat+", "+place.lon):"Not supplied")+'</span></div><div class="detail-row"><span>GeoNames ID</span><span>'+esc(place.id||"Not supplied")+'</span></div></div>'+notice("Populated-place records describe named settlements and administrative seats. They do not establish local laws or municipal boundaries.","Geographic record note");
   } else if(p.type==="lga"){
     const s=p.state,l=p.lga, wards=l.wards||[]; bc.push({name:s.name,action:"open-state",id:s.id},{name:l.name});
     h=hero("LOCAL GOVERNMENT AREA",l.name,"A Local Government Area in "+s.name+", "+c.name+". Explore the ward-level areas recorded under this LGA.",c.flag,[s.name,wards.length+" wards"]);
@@ -104,6 +116,7 @@ function locationAction(action,id){
   else if(action==="open-state"){const x=stateById(id);if(x)openState(c,x);}
   else if(action==="capital")openCapital(c,s);
   else if(action==="open-lga"){const x=s && s.lgas.find(v=>v.id===id);if(x)openLga(c,s,x);}
+  else if(action==="open-place"){const x=S.places.find(v=>String(v.id)===String(id));if(x)openPlace(c,s,x);}
   else if(action==="open-ward"){const l=p.lga,w=l && l.wards.find(v=>v.id===id);if(w)openWard(c,s,l,w);}
   else if(action==="selected-state"){const x=stateById($("countryStateSelect").value);if(x)openState(c,x);else toast("Select a state first.");}
   else if(action==="selected-lga"){const x=s && s.lgas.find(v=>v.id===$("lgaSelect").value);if(x)openLga(c,s,x);else toast("Select an LGA first.");}
@@ -137,6 +150,7 @@ function fillCities(id){
   const s=stateById(id),sel=$("citySelect");sel.innerHTML='<option value="">Choose a city or local area</option>';
   if(!s){sel.disabled=true;return;}
   sel.disabled=false;if(s.capital)sel.add(new Option(s.capital+" — State capital","CAP:"+s.id));
+  S.places.filter(p=>p.state && p.state.toLowerCase().trim()===s.name.toLowerCase().trim()).forEach(p=>sel.add(new Option(p.name+" — City / populated place","PLACE:"+p.id)));
   s.lgas.forEach(l=>sel.add(new Option(l.name+" — LGA",l.id)));
   $("pickerHint").textContent=s.name+": "+s.lgas.length+" LGAs. Capital: "+s.capital+". Wards appear inside each LGA.";
 }
@@ -152,7 +166,7 @@ function setupPicker(){
   $("stateSelect").addEventListener("change",()=>fillCities($("stateSelect").value));
   $("exploreSelection").addEventListener("click",()=>{
     const c=country($("countrySelect").value);if(!c){toast("Choose a country or area first.");return;}
-    if(c.alpha2==="NG"){const s=stateById($("stateSelect").value),v=$("citySelect").value;if(s&&v){if(v.startsWith("CAP:"))openCapital(c,s);else{const l=s.lgas.find(x=>x.id===v);if(l)openLga(c,s,l);else openState(c,s);}}else if(s)openState(c,s);else openCountry(c);}
+    if(c.alpha2==="NG"){const s=stateById($("stateSelect").value),v=$("citySelect").value;if(s&&v){if(v.startsWith("CAP:"))openCapital(c,s);else if(v.startsWith("PLACE:")){const p=S.places.find(x=>String(x.id)===v.slice(6));if(p)openPlace(c,s,p);}else{const l=s.lgas.find(x=>x.id===v);if(l)openLga(c,s,l);else openState(c,s);}}else if(s)openState(c,s);else openCountry(c);}
     else openCountry(c);
   });
 }
@@ -169,6 +183,11 @@ function buildIndex(){
       (l.wards||[]).forEach(w=>S.index.push({type:"ward",id:w.id,name:w.name,sub:"Ward / community · "+l.name+", "+s.name,flag:"•",country:ng,state:s,lga:l,ward:w,keys:w.name+" "+l.name+" "+s.name+" Nigeria ward"}));
     });
   });
+  const ng=country("NG");
+  S.places.forEach(p=>{
+    const s=S.ng.states.find(x=>p.state && x.name.toLowerCase().trim()===p.state.toLowerCase().trim());
+    S.index.push({type:"place",id:String(p.id||p.name),name:p.name,sub:"Populated place · "+(p.state||"Nigeria")+(p.lga?", "+p.lga:""),flag:"📍",country:ng,state:s,place:p,keys:[p.asciiName,p.state,p.lga,p.featureCode].filter(Boolean).join(" ")});
+  });
 }
 function searchResults(query){
   const q=query.trim().toLowerCase();if(!q)return [];
@@ -182,6 +201,7 @@ function chooseResult(x){
   else if(x.type==="city")openCapital(x.country,x.state);
   else if(x.type==="lga")openLga(x.country,x.state,x.lga);
   else if(x.type==="ward")openWard(x.country,x.state,x.lga,x.ward);
+  else if(x.type==="place")openPlace(x.country,x.state,x.place);
 }
 function setupSearch(){
   const input=$("globalSearch"),box=$("searchResults");
@@ -260,8 +280,10 @@ async function init(){
       fetch("./data/world-jurisdictions.json").then(r=>{if(!r.ok)throw Error("World data unavailable");return r.json();}),
       fetch("./data/nigeria-administrative-divisions.json").then(r=>{if(!r.ok)throw Error("Nigeria data unavailable");return r.json();})
     ]);
-    S.countries=loaded[0];S.ng=loaded[1];buildIndex();setupPicker();setupSearch();
-    $("coverageCount").textContent=S.countries.length+" country / area entries · Nigeria: 37 state-level entities · 774 LGAs";
+    S.countries=loaded[0];S.ng=loaded[1];
+    try{const placeResponse=await fetch("./data/nigeria-populated-places.json");if(placeResponse.ok){const placeData=await placeResponse.json();S.places=Array.isArray(placeData.records)?placeData.records:[];}}catch(placeError){console.warn("Optional populated-place data unavailable",placeError);}
+    buildIndex();setupPicker();setupSearch();
+    $("coverageCount").textContent=S.countries.length+" country / area entries · Nigeria: 37 state-level entities · 774 LGAs"+(S.places.length?" · "+S.places.length+" populated places":"");
     $("pickerHint").textContent="Worldwide directory and Nigeria's local administrative hierarchy are ready.";
   }catch(e){console.error(e);$("coverageCount").textContent="Location directory unavailable";$("pickerHint").textContent="Refresh the app or check your connection to load location data.";toast("Could not load the location directory.");}
 }
