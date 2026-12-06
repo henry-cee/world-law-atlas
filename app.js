@@ -5,8 +5,9 @@ const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp
 const country = code => S.countries.find(x => x.alpha2 === code);
 const stateById = id => S.ng && S.ng.states.find(x => x.id === id);
 const folded = value => String(value || "").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().trim();
+const searchNormalized = value => folded(value).replace(/[^a-z0-9]+/g," ").trim();
 function searchBucket(query) {
-  const key=folded(query).replace(/^[^a-z0-9]+/,"");
+  const key=searchNormalized(query);
   return key ? key.slice(0,3).padEnd(3,"_") : "___";
 }
 async function fetchGzipJson(path) {
@@ -415,22 +416,35 @@ function buildIndex(){
     S.index.push({type:"place",id:String(p.id||p.name),name:p.name,sub:"Populated place · "+(p.state||"Nigeria")+(p.lga?", "+p.lga:""),flag:"📍",country:ng,state:s,place:p,keys:[p.asciiName,p.state,p.lga,p.featureCode].filter(Boolean).join(" ")});
   });
 }
-function scoreSearchItem(x,q){
-  const name=folded(x.name),ascii=folded(x.asciiName||""),keys=folded(x.keys||""),sub=folded(x.sub||"");
-  if(name===q||ascii===q)return 120;
-  if(name.startsWith(q)||ascii.startsWith(q))return 100;
-  if(name.includes(q)||ascii.includes(q))return 78;
-  if(keys.includes(q))return 52;
-  if(sub.includes(q))return 34;
+function scoreSearchItem(x,rawQuery){
+  const q=searchNormalized(rawQuery);
+  if(q){
+    const name=searchNormalized(x.name),ascii=searchNormalized(x.asciiName||""),keys=searchNormalized(x.keys||""),sub=searchNormalized(x.sub||"");
+    if(name===q||ascii===q)return 120;
+    if(name.startsWith(q)||ascii.startsWith(q))return 100;
+    if(name.includes(q)||ascii.includes(q))return 78;
+    if(keys.includes(q))return 52;
+    if(sub.includes(q))return 34;
+    return 0;
+  }
+  // Keep native-script names searchable when they have no ASCII transliteration.
+  const nativeQuery=folded(rawQuery);
+  if(!nativeQuery)return 0;
+  const nativeName=folded(x.name),nativeAscii=folded(x.asciiName||""),nativeKeys=folded(x.keys||""),nativeSub=folded(x.sub||"");
+  if(nativeName===nativeQuery||nativeAscii===nativeQuery)return 120;
+  if(nativeName.startsWith(nativeQuery)||nativeAscii.startsWith(nativeQuery))return 100;
+  if(nativeName.includes(nativeQuery)||nativeAscii.includes(nativeQuery))return 78;
+  if(nativeKeys.includes(nativeQuery))return 52;
+  if(nativeSub.includes(nativeQuery))return 34;
   return 0;
 }
 function worldRecordCandidate(row){
   const c=country(row.countryCode);
   if(!c)return null;
-  const match=/^ADM([1-4])$/.exec(row.featureCode||"");
+  const match=/^ADM([1-5])$/.exec(row.featureCode||"");
   const adminLevel=row.featureClass==="A"&&match?Number(match[1]):0;
   const isAdmin1=adminLevel===1;
-  const codes=[row.admin1Code||"",row.admin2Code||"",row.admin3Code||"",row.admin4Code||""];
+  const codes=[row.admin1Code||"",row.admin2Code||"",row.admin3Code||"",row.admin4Code||"",row.admin5Code||""];
   const divisionCode=codes.slice(0,adminLevel).filter(Boolean).join(".");
   const parentCode=codes.slice(0,Math.max(0,adminLevel-1)).filter(Boolean).join(".");
   let state=null;
@@ -458,7 +472,7 @@ function searchResults(query){
   const global=(S.searchShards[bucket]||[]).map(worldRecordCandidate).filter(Boolean);
   const candidates=S.index.concat(global);
   const seen=new Set();
-  return candidates.map(x=>({...x,score:scoreSearchItem(x,q)}))
+  return candidates.map(x=>({...x,score:scoreSearchItem(x,query)}))
     .filter(x=>x.score>0)
     .sort((a,b)=>b.score-a.score || (b.population||0)-(a.population||0) || a.name.localeCompare(b.name))
     .filter(x=>{const key=x.type+":"+x.id+":"+((x.country&&x.country.alpha2)||"");if(seen.has(key))return false;seen.add(key);return true;})
