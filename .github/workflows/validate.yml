@@ -28,6 +28,8 @@ jobs:
           python-version: "3.12"
       - name: Check worldwide gazetteer importer syntax
         run: python -m py_compile scripts/refresh-world-gazetteer.py
+      - name: Test worldwide gazetteer importer regression cases
+        run: python scripts/test-world-gazetteer.py
       - name: Check required application files
         run: |
           test -s index.html
