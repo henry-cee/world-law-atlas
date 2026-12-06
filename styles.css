@@ -188,3 +188,40 @@ body.ai-open .bottom-nav{z-index:55}
 .boundary-layer-group[open] summary{margin-bottom:12px}
 .boundary-layer-group .directory-search{margin:10px 0}
 .boundary-more-wrap{text-align:center;margin:12px 0}
+
+
+/* Consistent, visible search field for state, city and administrative directories. */
+.directory-search{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;margin:12px 0;padding:0 14px;border:1px solid var(--line);border-radius:11px;background:var(--surface);box-shadow:0 5px 18px rgba(18,31,43,.055);transition:border-color .18s,box-shadow .18s}
+.directory-search>span{flex:0 0 auto;color:#ad824a;font-size:22px;line-height:1}
+.directory-search input{display:block;flex:1 1 auto;width:100%;min-width:0;height:46px;border:0;outline:0;background:transparent;color:var(--ink);font-size:12px}
+.directory-search input::placeholder{color:var(--muted2);opacity:1}
+.directory-search:focus-within{border-color:#bd945e;box-shadow:0 0 0 3px rgba(188,144,83,.14),0 8px 22px rgba(18,31,43,.07)}
+.jurisdiction-tools{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:13px 18px;margin:19px 0 23px;padding:17px 18px;border:1px solid var(--line);border-radius:13px;background:var(--surface);box-shadow:0 8px 25px rgba(18,31,43,.045)}
+.jurisdiction-tools-copy{min-width:0}
+.jurisdiction-tools-copy .step-kicker{display:block;margin-bottom:6px}
+.jurisdiction-tools-copy strong{display:block;color:var(--ink);font-size:13px;line-height:1.4}
+.jurisdiction-tools-copy p{margin:5px 0 0;color:var(--muted);font-size:9px;line-height:1.6}
+.jurisdiction-tools>.primary-button{min-height:43px;white-space:nowrap}
+.jurisdiction-national-links{display:flex;align-items:center;flex-wrap:wrap;gap:8px;grid-column:1/-1;padding-top:12px;border-top:1px solid var(--line)}
+.jurisdiction-national-links>span{margin-right:5px;color:var(--muted);font-size:8px;font-weight:800;letter-spacing:.12em}
+.jurisdiction-national-links .outline-button{min-height:35px;padding:0 11px;font-size:9px}
+.jurisdiction-national-links-page{margin:14px 0 20px;padding-top:0;border-top:0}
+.extra-law-list{display:grid;gap:10px}
+.extra-law-record{padding:15px 16px;border:1px solid var(--line);border-radius:11px;background:var(--surface)}
+.extra-law-record-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.extra-law-record-top strong{font-size:12px;line-height:1.5}
+.extra-law-record-top span{flex:0 0 auto;color:var(--muted);font-size:8px}
+.extra-law-record p{margin:7px 0;color:var(--muted);font-size:9px;line-height:1.65}
+.extra-law-meta{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+.extra-law-meta span{padding:4px 7px;border-radius:6px;background:var(--surface2);color:var(--muted);font-size:8px}
+.extra-law-record>a,.extra-law-sources a{display:inline-block;margin-top:5px;color:#ad824a;font-size:9px;font-weight:700;text-decoration:none}
+.extra-law-sources{display:flex;flex-wrap:wrap;gap:9px 15px}
+@media(max-width:780px){
+ .directory-search{min-height:46px;padding:0 12px}
+ .directory-search input{height:44px;font-size:12px}
+ .jurisdiction-tools{grid-template-columns:1fr;padding:15px;gap:11px}
+ .jurisdiction-tools>.primary-button{width:100%}
+ .jurisdiction-national-links{grid-column:1;gap:7px}
+ .jurisdiction-national-links>span{width:100%;margin-bottom:2px}
+ .extra-law-record-top{flex-direction:column;gap:4px}
+}
