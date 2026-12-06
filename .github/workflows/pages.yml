@@ -14,13 +14,12 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   refresh-places:
     if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[refresh-places]') }}
     runs-on: ubuntu-latest
-    continue-on-error: true
     steps:
       - name: Check out main
         uses: actions/checkout@v4
@@ -30,9 +29,10 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Test worldwide gazetteer parser and database schema
+        run: python scripts/test-world-gazetteer.py
       - name: Download and partition full worldwide GeoNames gazetteer
         id: ingest
-        continue-on-error: true
         run: python scripts/refresh-world-gazetteer.py
       - name: Validate generated place data
         id: validate
@@ -45,8 +45,11 @@ jobs:
           data = json.loads(p.read_text(encoding="utf-8"))
           assert data["populatedPlaces"] >= 4_000_000
           assert data["countryCodes"] >= 180
+          assert data["countryPacks"] >= 240
+          assert data["directoryCountries"] >= 240
           assert data["license"] == "CC-BY-4.0"
-          assert len(list(Path("data/places").glob("*.json.gz"))) >= 180
+          assert len(list(Path("data/places").glob("*.json.gz"))) >= 240
+          assert data["administrativeDivisionsByLevel"]["1"] > 100
           shard_files = list(Path("data/place-search").glob("*.json.gz"))
           assert len(shard_files) >= 20
           assert all(len(p.name.split(".")[0]) == 3 for p in shard_files)
