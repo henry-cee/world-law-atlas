@@ -5,8 +5,7 @@ on:
   schedule:
     - cron: "17 4 * * 1"
   push:
-    paths:
-      - "scripts/refresh-nigeria-places.py"
+    branches: [main]
 
 permissions:
   contents: write
