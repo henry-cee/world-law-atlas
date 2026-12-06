@@ -361,6 +361,54 @@ function mountCSCCountryExplorer(c,pack){
     draw();
   });
 }
+function mountForeignCountryPlaces(c,pack){
+  const panel=$("foreignCountryPlaces");if(!panel)return;
+  const geo=(pack.records||[]).filter(row=>!row.historical&&
+    (row.featureClass==="P"||(row.featureClass==="L"&&row.featureCode==="LCTY")))
+    .map(place=>({place,source:"GeoNames"}));
+  const csc=(pack.csc?.cities||[]).filter(row=>!/^adm[1-5]$/i.test(String(row.type||"")))
+    .map(row=>({place:makeCSCPlace(c,row,pack.csc.sourceVersion),source:"Countries States Cities Database"}));
+  const records=geo.concat(csc);
+  if(!records.length){
+    panel.innerHTML='<div class="empty-panel"><strong>No country-level city or locality records are available in this source snapshot.</strong><p>Use global search to check other indexed sources and spellings.</p></div>';
+    return;
+  }
+  panel.innerHTML='<h2 class="section-title">Cities, towns and localities across '+esc(c.name)+'</h2>'+
+    '<p class="section-description">'+records.length.toLocaleString()+' populated-place and locality records across the available country sources. Source hierarchies are preserved separately.</p>'+
+    '<div class="directory-search"><span>⌕</span><input id="countryPlaceFilter" type="search" placeholder="Search cities, towns and localities in '+esc(c.name)+'…"></div>'+
+    '<div class="subdivision-grid" id="countryPlaceResults"></div>'+
+    '<p class="muted-small" id="countryPlaceCount"></p>'+
+    '<div class="boundary-more-wrap"><button class="outline-button" id="countryPlaceMore">Load more locations</button></div>';
+  const input=panel.querySelector("#countryPlaceFilter");
+  const list=panel.querySelector("#countryPlaceResults");
+  const count=panel.querySelector("#countryPlaceCount");
+  const more=panel.querySelector("#countryPlaceMore");
+  let query="",limit=80,shown=[];
+  function draw(){
+    const q=folded(query);
+    const filtered=q?records.filter(item=>{
+      const p=item.place;
+      return [p.name,p.asciiName,p.admin1Name,p.admin2Name,p.native,p.featureCode].filter(Boolean).some(value=>folded(value).includes(q));
+    }):records;
+    shown=filtered.slice(0,limit);
+    list.innerHTML=shown.map((item,index)=>{
+      const p=item.place;
+      const area=[p.admin1Name,p.admin2Name].filter(Boolean).join(" · ")||"Country-level location";
+      return '<button class="subdivision-card" data-country-place="'+index+'"><strong>'+esc(p.name)+'</strong><small>'+esc(area)+' · '+esc(item.source)+'</small><span class="sub-meta">'+(p.population?"Population: "+Number(p.population).toLocaleString():"Population not stated")+'</span></button>';
+    }).join("")||'<div class="empty-panel">No matching places in this country index.</div>';
+    count.textContent="Showing "+shown.length.toLocaleString()+" of "+filtered.length.toLocaleString()+" matching locations · "+records.length.toLocaleString()+" total source records";
+    more.hidden=shown.length>=filtered.length;
+  }
+  input.addEventListener("input",()=>{query=input.value;limit=80;draw();});
+  more.addEventListener("click",()=>{limit+=80;draw();});
+  list.addEventListener("click",event=>{
+    const button=event.target.closest("[data-country-place]");
+    if(!button)return;
+    const item=shown[Number(button.dataset.countryPlace)];
+    if(item)openPlace(c,null,item.place);
+  });
+  draw();
+}
 function mountCSCStatePlaces(c,s,pack){
   const panel=$("cscStatePlaces");if(!panel)return;
   const csc=pack.csc||{},stateId=s.cscId||null,stateCode=s.cscStateCode||s.code||s.stateCode||null;
@@ -553,6 +601,7 @@ function renderLocation(){
       '</div>'+(c.alpha2==="NG"?renderStateList(c):'<div id="foreignAdminPanel"><div class="empty-panel"><strong>Loading worldwide state and province records…</strong><p>Only this country\'s location pack is being loaded.</p></div></div>')+
       '<div id="foreignBoundaryLevels"></div>'+
       '<div id="foreignCSCLocations"></div>'+
+      '<div id="foreignCountryPlaces"></div>'+
       notice("Constitutional documents and national legislation have not yet been imported and verified.","Legal documents not loaded");
   } else if(p.type==="state" && c.alpha2!=="NG"){
     const s=p.state;
@@ -629,6 +678,7 @@ function renderLocation(){
       if(c.alpha2!=="NG")mountForeignAdminPanel(c,pack);
       mountBoundaryLevelExplorer(c,pack);
       mountCSCCountryExplorer(c,pack);
+      mountForeignCountryPlaces(c,pack);
     }).catch(error=>{
       const panel=$("foreignAdminPanel")||$("foreignBoundaryLevels");if(panel)panel.innerHTML='<div class="empty-panel"><strong>Country location pack unavailable</strong><p>'+esc(error.message)+'</p></div>';
     });
@@ -674,7 +724,10 @@ function locationAction(action,id){
     navigate({type:action,country:c,state:s});
   } else if(action==="subdivisions"||action==="local-places"){
     if(action==="subdivisions"&&c.alpha2==="NG"){toast("Choose one of the Nigerian states shown below.");return;}
-    if(action==="local-places"&&c.alpha2==="NG"){toast("Choose a state to browse its capital and local areas.");return;}
+    if(action==="local-places"){
+      $("foreignCountryPlaces")?.scrollIntoView({behavior:"smooth",block:"start"});
+      return;
+    }
     if(c.alpha2!=="NG"){
       $("foreignAdminPanel")?.scrollIntoView({behavior:"smooth",block:"start"});
       return;
@@ -709,12 +762,25 @@ async function fillStates(code){
     const pack=await loadCountryPack(code);
     if($("countrySelect").value!==code)return;
     const divisions=getAdmin1Divisions(pack);
-    sel.innerHTML='<option value="">'+(divisions.length?"Select a state / province / region":"No first-level divisions in source")+'</option>';
+    if(!divisions.length){
+      const geoCount=(pack.records||[]).filter(row=>!row.historical&&
+        (row.featureClass==="P"||(row.featureClass==="L"&&row.featureCode==="LCTY"))).length;
+      const cscCount=(pack.csc?.cities||[]).filter(row=>!/^adm[1-5]$/i.test(String(row.type||""))).length;
+      sel.innerHTML='<option value="">No first-level division supplied</option>';
+      if(geoCount+cscCount){
+        sel.add(new Option("All available locations (country-wide)","__all__"));
+        sel.disabled=false;
+        $("pickerHint").textContent="This country has no first-level division in the current sources, but "+(geoCount+cscCount).toLocaleString()+" city and locality records can still be browsed country-wide.";
+      }else{
+        sel.disabled=true;
+        $("pickerHint").textContent="No first-level divisions or populated places were supplied for this country in the current snapshot. Try the global search.";
+      }
+      return;
+    }
+    sel.innerHTML='<option value="">Select a state / province / region</option>';
     divisions.forEach(d=>sel.add(new Option(d.name,d.code)));
-    sel.disabled=!divisions.length;
-    $("pickerHint").textContent=divisions.length
-      ? divisions.length+" administrative divisions available. Select one to browse its populated places."
-      : "No first-level divisions were supplied for this area. Use the worldwide search to find cities and local places.";
+    sel.disabled=false;
+    $("pickerHint").textContent=divisions.length+" administrative divisions available. Select one to browse its populated places.";
   }catch(error){
     sel.innerHTML='<option value="">Location data unavailable</option>';
     $("pickerHint").textContent="This country pack could not be loaded. The global search may still find places.";
@@ -728,6 +794,19 @@ async function fillCities(id){
   try{
     const pack=await loadCountryPack(code);
     if($("stateSelect").value!==id||$("countrySelect").value!==code)return;
+    if(id==="__all__"){
+      const rows=(pack.records||[]).filter(r=>!r.historical&&
+        (r.featureClass==="P"||(r.featureClass==="L"&&r.featureCode==="LCTY")))
+        .slice().sort((a,b)=>(b.population||0)-(a.population||0)||a.name.localeCompare(b.name));
+      const cscRows=(pack.csc?.cities||[]).filter(row=>!/^adm[1-5]$/i.test(String(row.type||"")))
+        .slice().sort((a,b)=>(b.population||0)-(a.population||0)||a.name.localeCompare(b.name));
+      sel.innerHTML='<option value="">Choose a city or local area</option>';
+      rows.slice(0,1000).forEach(row=>sel.add(new Option(row.name+" — "+(row.featureCode||"Populated place"),"PLACE:"+row.id)));
+      cscRows.slice(0,1000).forEach(row=>sel.add(new Option(row.name+" — "+(row.typeLocal||row.type||"CSC place"),"CSCPLACE:"+row.id)));
+      sel.disabled=false;
+      $("pickerHint").textContent="Country-wide browse: "+rows.length.toLocaleString()+" GeoNames places and "+cscRows.length.toLocaleString()+" supplementary places. The selector shows up to 1,000 per source; global search reaches the full index.";
+      return;
+    }
     let division,rows=[],cscRows=[];
     if(code==="NG"){
       division=stateById(id);
@@ -808,7 +887,18 @@ function setupPicker(){
     }
     if(!stateId){openCountry(c);return;}
     try{
-      const pack=await loadCountryPack(c.alpha2),d=getAdmin1Divisions(pack).find(x=>x.code===stateId);
+      const pack=await loadCountryPack(c.alpha2);
+      if(stateId==="__all__"){
+        if(selected.startsWith("PLACE:")){
+          const place=(pack.records||[]).find(row=>String(row.id)===selected.slice(6));
+          if(place)openPlace(c,null,place);else toast("Place record not found in the current gazetteer.");
+        }else if(selected.startsWith("CSCPLACE:")){
+          const row=(pack.csc?.cities||[]).find(item=>String(item.id)===selected.slice(9));
+          if(row)openPlace(c,null,makeCSCPlace(c,row,pack.csc.sourceVersion));else toast("Supplementary place record not found.");
+        }else openCountry(c);
+        return;
+      }
+      const d=getAdmin1Divisions(pack).find(x=>x.code===stateId);
       if(!d){openCountry(c);return;}
       const s={id:d.code,code:d.code,name:d.name,geonameId:d.geonameId||null};
       if(selected.startsWith("PLACE:")){
