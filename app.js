@@ -218,9 +218,40 @@ function buildIndex(){
     S.index.push({type:"place",id:String(p.id||p.name),name:p.name,sub:"Populated place · "+(p.state||"Nigeria")+(p.lga?", "+p.lga:""),flag:"📍",country:ng,state:s,place:p,keys:[p.asciiName,p.state,p.lga,p.featureCode].filter(Boolean).join(" ")});
   });
 }
+function scoreSearchItem(x,q){
+  const name=folded(x.name),ascii=folded(x.asciiName||""),keys=folded(x.keys||""),sub=folded(x.sub||"");
+  if(name===q||ascii===q)return 120;
+  if(name.startsWith(q)||ascii.startsWith(q))return 100;
+  if(name.includes(q)||ascii.includes(q))return 78;
+  if(keys.includes(q))return 52;
+  if(sub.includes(q))return 34;
+  return 0;
+}
+function worldRecordCandidate(row){
+  const c=country(row.countryCode);
+  if(!c)return null;
+  const state=row.admin1Name?{id:row.admin1Code||row.id,name:row.admin1Name,code:row.admin1Code||"",countryCode:row.countryCode}:null;
+  const isAdmin1=row.featureClass==="A" && row.featureCode==="ADM1";
+  const type=isAdmin1?"world-state":"world-place";
+  const sub=[row.featureCode||"Geographic record",row.admin1Name,c.name].filter(Boolean).join(" · ");
+  return {
+    type,id:String(row.id),name:row.name,asciiName:row.asciiName,sub,
+    flag:isAdmin1?"⌖":"📍",country:c,state,place:row,
+    keys:[row.asciiName,row.admin1Name,row.admin2Name,row.featureCode].filter(Boolean).join(" "),
+    population:row.population||0
+  };
+}
 function searchResults(query){
-  const q=query.trim().toLowerCase();if(!q)return [];
-  return S.index.map(x=>{const n=x.name.toLowerCase(),k=(x.keys||"").toLowerCase();return {...x,score:n===q?100:n.startsWith(q)?80:n.includes(q)?65:k.includes(q)?45:x.sub.toLowerCase().includes(q)?30:0};}).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name)).slice(0,16);
+  const q=folded(query);if(!q)return [];
+  const bucket=searchBucket(query);
+  const global=(S.searchShards[bucket]||[]).map(worldRecordCandidate).filter(Boolean);
+  const candidates=S.index.concat(global);
+  const seen=new Set();
+  return candidates.map(x=>({...x,score:scoreSearchItem(x,q)}))
+    .filter(x=>x.score>0)
+    .sort((a,b)=>b.score-a.score || (b.population||0)-(a.population||0) || a.name.localeCompare(b.name))
+    .filter(x=>{const key=x.type+":"+x.id+":"+((x.country&&x.country.alpha2)||"");if(seen.has(key))return false;seen.add(key);return true;})
+    .slice(0,14);
 }
 function chooseResult(x){
   $("searchResults").classList.remove("open");$("globalSearch").value="";
@@ -231,18 +262,45 @@ function chooseResult(x){
   else if(x.type==="lga")openLga(x.country,x.state,x.lga);
   else if(x.type==="ward")openWard(x.country,x.state,x.lga,x.ward);
   else if(x.type==="place")openPlace(x.country,x.state,x.place);
+  else if(x.type==="world-state")openState(x.country,x.state);
+  else if(x.type==="world-place")openPlace(x.country,x.state,x.place);
+}
+function resultLabel(type){
+  return ({country:"Country / area",continent:"Region",state:"State",city:"City",lga:"LGA",ward:"Ward",place:"Populated place","world-state":"State / province","world-place":"Location"})[type]||"Location";
+}
+function renderSearchBox(query){
+  const box=$("searchResults"),arr=searchResults(query);
+  S.searchCandidates=arr;
+  box.innerHTML=arr.length?arr.map((x,i)=>'<button class="search-result" data-result-index="'+i+'"><span><span class="result-title">'+esc(x.flag||"")+' '+esc(x.name)+'</span><span class="result-sub">'+esc(x.sub)+'</span></span><span class="result-tag">'+resultLabel(x.type)+'</span></button>').join(""):'<div class="search-result">No matching location in the loaded directory. Try another spelling or search a country first.</div>';
+  box.classList.add("open");
 }
 function setupSearch(){
   const input=$("globalSearch"),box=$("searchResults");
-  input.addEventListener("input",()=>{
-    const q=input.value,arr=searchResults(q);if(!q.trim()){box.classList.remove("open");return;}
-    box.innerHTML=arr.length?arr.map(x=>'<button class="search-result" data-type="'+x.type+'" data-id="'+esc(x.id)+'"><span><span class="result-title">'+esc(x.flag)+' '+esc(x.name)+'</span><span class="result-sub">'+esc(x.sub)+'</span></span><span class="result-tag">'+({country:"Country / area",continent:"Region",state:"State",city:"City",lga:"LGA",ward:"Ward"}[x.type])+'</span></button>').join(""):'<div class="search-result">No matching location in the current directory.</div>';
-    box.classList.add("open");
-  });
-  const runFirstResult=()=>{const x=searchResults(input.value)[0];if(x)chooseResult(x);else toast("No matching location found.");};
+  let sequence=0;
+  async function updateResults(){
+    const q=input.value.trim(),ticket=++sequence;
+    if(!q){box.classList.remove("open");return;}
+    if(q.length>=2){
+      box.innerHTML='<div class="search-result"><span class="result-title">Searching the worldwide place index…</span><span class="result-sub">Loading only the matching alphabetical data shard</span></div>';
+      box.classList.add("open");
+      try{await loadSearchShard(q);}catch(error){console.warn("Global place search shard unavailable",error);}
+      if(ticket!==sequence||input.value.trim()!==q)return;
+    }
+    renderSearchBox(q);
+  }
+  input.addEventListener("input",updateResults);
+  const runFirstResult=async()=>{
+    const q=input.value.trim();if(!q){input.focus();return;}
+    try{if(q.length>=2)await loadSearchShard(q);}catch(error){console.warn(error);}
+    const results=searchResults(q);
+    if(results.length)chooseResult(results[0]);else toast("No matching location found in the available gazetteer.");
+  };
   input.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();runFirstResult();}if(e.key==="Escape")box.classList.remove("open");});
   $("globalSearchButton")?.addEventListener("click",runFirstResult);
-  box.addEventListener("click",e=>{const b=e.target.closest("[data-type]");if(b){const x=S.index.find(i=>i.type===b.dataset.type&&String(i.id)===b.dataset.id);if(x)chooseResult(x);}});
+  box.addEventListener("click",e=>{
+    const button=e.target.closest("[data-result-index]");
+    if(button){const item=S.searchCandidates[Number(button.dataset.resultIndex)];if(item)chooseResult(item);}
+  });
   document.addEventListener("click",e=>{if(!e.target.closest(".global-finder-inner"))box.classList.remove("open");});
 }
 function renderHistory(){
