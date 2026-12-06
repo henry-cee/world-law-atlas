@@ -781,30 +781,68 @@ function renderLocation(){
   root.innerHTML=breadcrumbs(bc)+h+toolsHtml+body;
   root.querySelectorAll("[data-action]").forEach(b=>b.addEventListener("click",()=>locationAction(b.dataset.action,b.dataset.id)));
   if(p.type==="country"){
-    loadCountryPack(c.alpha2).then(pack=>{
-      if(c.alpha2!=="NG")mountForeignAdminPanel(c,pack);
-      mountBoundaryLevelExplorer(c,pack);
-      mountCSCCountryExplorer(c,pack);
+    const isCurrent=()=>S.pageData?.type==="country"&&S.pageData.country?.alpha2===c.alpha2;
+    loadCountryAdminIndex(c.alpha2).then(index=>{
+      if(!isCurrent())return;
+      const viewPack={
+        ...index,records:[],adminBoundaryLayers:[],
+        csc:{states:[],counties:[],cities:[],source:"Countries States Cities Database"}
+      };
+      if(c.alpha2!=="NG")mountForeignAdminPanel(c,viewPack);
+      return loadCountrySupplemental(c.alpha2).then(extra=>{
+        if(!isCurrent())return;
+        viewPack.adminBoundaryLayers=extra.adminBoundaryLayers;
+        viewPack.csc=extra.csc;
+        if(c.alpha2!=="NG")mountForeignAdminPanel(c,viewPack);
+        mountBoundaryLevelExplorer(c,viewPack);
+        mountCSCCountryExplorer(c,viewPack);
+      });
     }).catch(error=>{
-      const panel=$("foreignAdminPanel")||$("foreignBoundaryLevels");if(panel)panel.innerHTML='<div class="empty-panel"><strong>Country location pack unavailable</strong><p>'+esc(error.message)+'</p></div>';
+      if(!isCurrent())return;
+      const panel=$("foreignAdminPanel")||$("foreignBoundaryLevels");
+      if(panel)panel.innerHTML='<div class="empty-panel"><strong>Country administrative index unavailable</strong><p>'+esc(error.message)+'</p></div>';
     });
   }
   if(p.type==="state" && c.alpha2!=="NG"){
-    loadCountryPack(c.alpha2).then(pack=>{mountForeignStatePlaces(c,p.state,pack);mountCSCStatePlaces(c,p.state,pack);}).catch(error=>{
-      const panel=$("foreignStatePlaces");if(panel)panel.innerHTML='<div class="empty-panel"><strong>State location pack unavailable</strong><p>'+esc(error.message)+'</p></div>';
+    const isCurrent=()=>S.pageData?.type==="state"&&S.pageData.country?.alpha2===c.alpha2&&String(S.pageData.state?.id||"")===String(p.state?.id||"");
+    loadCountryPack(c.alpha2).then(pack=>{
+      if(!isCurrent())return;
+      mountForeignStatePlaces(c,p.state,pack);
+    }).catch(error=>{
+      if(!isCurrent())return;
+      const panel=$("foreignStatePlaces");
+      if(panel)panel.innerHTML='<div class="empty-panel"><strong>State location pack unavailable</strong><p>'+esc(error.message)+'</p></div>';
     });
+    loadCountrySupplemental(c.alpha2).then(()=>loadCountryPack(c.alpha2)).then(pack=>{
+      if(!isCurrent())return;
+      attachCountrySupplemental(c.alpha2);
+      mountCSCStatePlaces(c,p.state,pack);
+    }).catch(error=>console.info("Supplementary state places unavailable",error));
   }
   if(p.type==="state" && c.alpha2==="NG"){
-    loadCountryPack("NG").then(pack=>{mountForeignStatePlaces(c,p.state,pack);mountCSCStatePlaces(c,p.state,pack);}).catch(error=>{
-      const panel=$("countryGazetteerPlaces");if(panel)panel.innerHTML='<div class="empty-panel"><strong>Global Nigeria place data unavailable</strong><p>'+esc(error.message)+'</p></div>';
+    const isCurrent=()=>S.pageData?.type==="state"&&S.pageData.country?.alpha2==="NG"&&String(S.pageData.state?.id||"")===String(p.state?.id||"");
+    loadCountryPack("NG").then(pack=>{
+      if(!isCurrent())return;
+      mountForeignStatePlaces(c,p.state,pack);
+    }).catch(error=>{
+      if(!isCurrent())return;
+      const panel=$("countryGazetteerPlaces");
+      if(panel)panel.innerHTML='<div class="empty-panel"><strong>Global Nigeria place data unavailable</strong><p>'+esc(error.message)+'</p></div>';
     });
+    loadCountrySupplemental("NG").then(()=>loadCountryPack("NG")).then(pack=>{
+      if(!isCurrent())return;
+      attachCountrySupplemental("NG");
+      mountCSCStatePlaces(c,p.state,pack);
+    }).catch(error=>console.info("Supplementary Nigeria state places unavailable",error));
   }
   if(p.type==="admin-division"){
-    loadCountryPack(c.alpha2).then(pack=>{
+    Promise.all([loadCountryPack(c.alpha2),loadCountrySupplemental(c.alpha2)]).then(([pack])=>{
+      attachCountrySupplemental(c.alpha2);
       if(p.division.externalSource==="Countries States Cities Database")mountCSCAdminDivision(c,p.state,p.division,pack);
       else mountForeignAdminDivision(c,p.state,p.division,pack);
     }).catch(error=>{
-      const panel=$("foreignAdminDivisionContents");if(panel)panel.innerHTML='<div class="empty-panel"><strong>Area data unavailable</strong><p>'+esc(error.message)+'</p></div>';
+      const panel=$("foreignAdminDivisionContents");
+      if(panel)panel.innerHTML='<div class="empty-panel"><strong>Area data unavailable</strong><p>'+esc(error.message)+'</p></div>';
     });
   }
 }
