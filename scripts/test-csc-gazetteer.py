@@ -56,7 +56,17 @@ def main() -> None:
     assert "بلدة" in indexed["keys"]
     assert MODULE.search_bucket("Abia") == "abi"
     assert MODULE.search_bucket("東京") == "___"
-    print("PASS: state, county, city joins, source tagging, ODbL search buckets and native-name fallback")
+    assert MODULE.needs_native_search_shard({
+        "name": "Example Town",
+        "native": None,
+        "translations": {"zh": "东京"},
+    })
+    assert not MODULE.needs_native_search_shard({
+        "name": "東京",
+        "native": "東京",
+        "translations": {},
+    })
+    print("PASS: state, county, city joins, source tags, count keys and translated native-script search")
 
 
 if __name__ == "__main__":
