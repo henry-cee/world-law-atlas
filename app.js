@@ -64,6 +64,9 @@ function openCapital(c,s){ navigate({type:"city",country:c,state:s,name:s.capita
 function openLga(c,s,l){ navigate({type:"lga",country:c,state:s,lga:l,id:l.id}); }
 function openWard(c,s,l,w){ navigate({type:"ward",country:c,state:s,lga:l,ward:w,id:w.id}); }
 function openPlace(c,s,p){ navigate({type:"place",country:c,state:s||null,place:p,id:String(p.id||p.name)}); }
+function openAdminDivision(c,s,d){
+  navigate({type:"admin-division",country:c,state:s,division:d,id:d.code||d.geonameId||d.name});
+}
 
 function breadcrumbs(items){
   let html='<div class="back-row"><button class="back-button" data-action="back" aria-label="Go back">←</button><div class="breadcrumbs">';
@@ -374,13 +377,19 @@ function scoreSearchItem(x,q){
 function worldRecordCandidate(row){
   const c=country(row.countryCode);
   if(!c)return null;
-  const isAdmin1=row.featureClass==="A" && row.featureCode==="ADM1";
-  const state=row.admin1Name?{id:row.admin1Code||row.id,name:row.admin1Name,code:row.admin1Code||"",countryCode:row.countryCode}:isAdmin1?{id:row.id,name:row.name,code:"",countryCode:row.countryCode}:null;
-  const type=isAdmin1?"world-state":"world-place";
-  const sub=[row.featureCode||"Geographic record",row.admin1Name,c.name].filter(Boolean).join(" · ");
+  const match=/^ADM([1-4])$/.exec(row.featureCode||"");
+  const adminLevel=row.featureClass==="A"&&match?Number(match[1]):0;
+  const isAdmin1=adminLevel===1;
+  const codes=[row.admin1Code,row.admin2Code,row.admin3Code,row.admin4Code].filter(Boolean);
+  const divisionCode=codes.slice(0,adminLevel).join(".");
+  const parentCode=codes.slice(0,Math.max(0,adminLevel-1)).join(".");
+  const state=row.admin1Name?{id:row.admin1Code||row.id,name:row.admin1Name,code:row.admin1Code||"",countryCode:row.countryCode}:null;
+  const division=adminLevel>1?{level:adminLevel,code:divisionCode,shortCode:codes[adminLevel-1]||"",parentCode,name:row.name,asciiName:row.asciiName,geonameId:row.id}:null;
+  const type=isAdmin1?"world-state":adminLevel>1?"world-admin":"world-place";
+  const sub=[row.featureCode||"Geographic record",row.admin1Name,row.admin2Name,c.name].filter(Boolean).join(" · ");
   return {
     type,id:String(row.id),name:row.name,asciiName:row.asciiName,sub,
-    flag:isAdmin1?"⌖":"📍",country:c,state,place:row,
+    flag:adminLevel?"⌖":"📍",country:c,state,division,place:row,
     keys:[row.asciiName,row.admin1Name,row.admin2Name,row.featureCode].filter(Boolean).join(" "),
     population:row.population||0
   };
@@ -408,9 +417,10 @@ function chooseResult(x){
   else if(x.type==="place")openPlace(x.country,x.state,x.place);
   else if(x.type==="world-state"){loadCountryPack(x.country.alpha2).then(pack=>{const d=getAdmin1Divisions(pack).find(v=>v.code===x.state.code||folded(v.name)===folded(x.name));if(d)openState(x.country,{id:d.code,code:d.code,name:d.name,geonameId:d.geonameId||null});else openPlace(x.country,null,x.place||{id:x.id,name:x.name,featureClass:"A",featureCode:"ADM1"});}).catch(()=>openPlace(x.country,null,x.place||{id:x.id,name:x.name,featureClass:"A",featureCode:"ADM1"}));}
   else if(x.type==="world-place")openPlace(x.country,x.state,x.place);
+  else if(x.type==="world-admin")openAdminDivision(x.country,x.state,x.division);
 }
 function resultLabel(type){
-  return ({country:"Country / area",continent:"Region",state:"State",city:"City",lga:"LGA",ward:"Ward",place:"Populated place","world-state":"State / province","world-place":"Location"})[type]||"Location";
+  return ({country:"Country / area",continent:"Region",state:"State",city:"City",lga:"LGA",ward:"Ward",place:"Populated place","world-state":"State / province","world-place":"Location","world-admin":"Administrative area"})[type]||"Location";
 }
 function renderSearchBox(query){
   const box=$("searchResults"),q=folded(query),arr=searchResults(query);
