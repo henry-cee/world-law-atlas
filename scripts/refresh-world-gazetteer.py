@@ -28,6 +28,7 @@ URLS = {
     "all": BASE + "allCountries.zip",
     "admin1": BASE + "admin1CodesASCII.txt",
     "admin2": BASE + "admin2Codes.txt",
+    "admin5": BASE + "adminCode5.zip",
 }
 ROOT = Path("data")
 PACK_DIR = ROOT / "places"
@@ -79,7 +80,21 @@ def read_admin_table(path: Path, level: int) -> dict[tuple[str, ...], dict[str, 
     return result
 
 
-def decode_geonames(row: list[str], admin1: dict, admin2: dict):
+def read_admin5_codes(path: Path) -> dict[str, str]:
+    result = {}
+    with zipfile.ZipFile(path) as archive:
+        text_name = next((name for name in archive.namelist() if name.endswith(".txt")), None)
+        if not text_name:
+            raise RuntimeError("GeoNames adminCode5.zip did not contain a text file")
+        with archive.open(text_name) as raw, __import__("io").TextIOWrapper(raw, encoding="utf-8") as source:
+            for line in source:
+                fields = line.rstrip("\n").split("\t")
+                if len(fields) >= 2 and fields[0] and fields[1]:
+                    result[fields[0]] = fields[1]
+    return result
+
+
+def decode_geonames(row: list[str], admin1: dict, admin2: dict, admin5: dict):
     if len(row) < 19:
         return None
     geoname_id, name, ascii_name = row[0], row[1], row[2]
@@ -102,6 +117,7 @@ def decode_geonames(row: list[str], admin1: dict, admin2: dict):
 
     a1rec = admin1.get((cc, a1), {})
     a2rec = admin2.get((cc, a1, a2), {})
+    a5 = admin5.get(geoname_id, "")
     historical = (
         feature_code.endswith("H")
         or feature_code in {"PPLQ", "PPLW", "PPLCH", "PCLH"}
@@ -109,7 +125,7 @@ def decode_geonames(row: list[str], admin1: dict, admin2: dict):
     return (
         cc, geoname_id, name, ascii_name or name, feature_class, feature_code,
         a1 or "", a1rec.get("name", ""), a2 or "", a2rec.get("name", ""),
-        a3 or "", a4 or "",
+        a3 or "", a4 or "", a5 or "",
         int(population) if population.isdigit() else 0,
         float(lat) if lat else None, float(lon) if lon else None,
         int(historical), ascii_key(ascii_name or name),
@@ -147,13 +163,15 @@ def main() -> None:
 
     with tempfile.TemporaryDirectory(prefix="atlas-geonames-") as temp_name:
         temp = Path(temp_name)
-        all_zip, a1_path, a2_path = temp / "allCountries.zip", temp / "admin1.txt", temp / "admin2.txt"
+        all_zip, a1_path, a2_path, a5_path = temp / "allCountries.zip", temp / "admin1.txt", temp / "admin2.txt", temp / "adminCode5.zip"
         print("Downloading GeoNames full worldwide gazetteer...")
         download(URLS["all"], all_zip)
         download(URLS["admin1"], a1_path)
         download(URLS["admin2"], a2_path)
+        download(URLS["admin5"], a5_path)
         admin1 = read_admin_table(a1_path, 1)
         admin2 = read_admin_table(a2_path, 2)
+        admin5 = read_admin5_codes(a5_path)
 
         db_path = temp / "places.sqlite"
         db = sqlite3.connect(db_path)
@@ -161,7 +179,7 @@ def main() -> None:
             CREATE TABLE geo (
                 cc TEXT NOT NULL, geoid TEXT PRIMARY KEY, name TEXT NOT NULL,
                 ascii_name TEXT NOT NULL, fc TEXT NOT NULL, fcode TEXT NOT NULL,
-                a1 TEXT, a1name TEXT, a2 TEXT, a2name TEXT, a3 TEXT, a4 TEXT,
+                a1 TEXT, a1name TEXT, a2 TEXT, a2name TEXT, a3 TEXT, a4 TEXT, a5 TEXT,
                 population INTEGER, lat REAL, lon REAL, historical INTEGER,
                 search_key TEXT NOT NULL, bucket TEXT NOT NULL
             )
@@ -176,14 +194,14 @@ def main() -> None:
             with archive.open(txt_name) as raw, __import__("io").TextIOWrapper(raw, encoding="utf-8") as source:
                 for line_number, line in enumerate(source, 1):
                     fields = line.rstrip("\n").split("\t")
-                    item = decode_geonames(fields, admin1, admin2)
+                    item = decode_geonames(fields, admin1, admin2, admin5)
                     if not item:
                         continue
-                    key = item[16]
+                    key = item[17]
                     bucket = key[:3].ljust(3, "_") if key else "___"
                     batch.append((*item, bucket))
                     if len(batch) >= BATCH:
-                        db.executemany("INSERT OR REPLACE INTO geo VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", batch)
+                        db.executemany("INSERT OR REPLACE INTO geo VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", batch)
                         db.commit()
                         batch.clear()
                     if line_number % 1000000 == 0:
