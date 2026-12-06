@@ -13,7 +13,8 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  # The importer's generated-data commit should deploy without replacing a queued full refresh.
+  group: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[skip place refresh]') && 'pages-data' || 'pages' }}
   cancel-in-progress: false
 
 jobs:
