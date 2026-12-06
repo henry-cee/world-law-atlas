@@ -10,6 +10,7 @@ const load = (k,d) => { try { const v=localStorage.getItem(k); return v?JSON.par
 
 function switchView(name) {
   S.page=name;
+  document.body.classList.toggle("ai-open",name==="ai");
   $("page-home").classList.toggle("active",name==="home");
   $("page-location").classList.toggle("active",name==="location");
   $("page-ai").classList.toggle("active",name==="ai");
@@ -209,7 +210,9 @@ function setupSearch(){
     box.innerHTML=arr.length?arr.map(x=>'<button class="search-result" data-type="'+x.type+'" data-id="'+esc(x.id)+'"><span><span class="result-title">'+esc(x.flag)+' '+esc(x.name)+'</span><span class="result-sub">'+esc(x.sub)+'</span></span><span class="result-tag">'+({country:"Country / area",continent:"Region",state:"State",city:"City",lga:"LGA",ward:"Ward"}[x.type])+'</span></button>').join(""):'<div class="search-result">No matching location in the current directory.</div>';
     box.classList.add("open");
   });
-  input.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();const x=searchResults(input.value)[0];if(x)chooseResult(x);else toast("No matching location found.");}if(e.key==="Escape")box.classList.remove("open");});
+  const runFirstResult=()=>{const x=searchResults(input.value)[0];if(x)chooseResult(x);else toast("No matching location found.");};
+  input.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();runFirstResult();}if(e.key==="Escape")box.classList.remove("open");});
+  $("globalSearchButton")?.addEventListener("click",runFirstResult);
   box.addEventListener("click",e=>{const b=e.target.closest("[data-type]");if(b){const x=S.index.find(i=>i.type===b.dataset.type&&String(i.id)===b.dataset.id);if(x)chooseResult(x);}});
   document.addEventListener("click",e=>{if(!e.target.closest(".global-finder-inner"))box.classList.remove("open");});
 }
