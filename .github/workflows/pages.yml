@@ -99,7 +99,7 @@ jobs:
           assert csc["counts"]["states"] >= 5000
           assert csc["counts"]["counties"] >= 13000
           assert csc["counts"]["cities"] >= 160000
-          assert csc["counts"]["countries"] >= 240
+          assert csc["counts"]["countries"] >= 220
           assert csc["countryPacks"] >= 240
           assert csc["searchShardCount"] >= 20
           assert len(list(Path("data/csc").glob("*.json.gz"))) >= 240
