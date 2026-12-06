@@ -231,21 +231,68 @@ function fillCountries(region){
   if(items.some(c=>c.alpha2===old))$("countrySelect").value=old;
   fillStates($("countrySelect").value);
 }
-function fillStates(code){
+async function fillStates(code){
   const sel=$("stateSelect"),city=$("citySelect");
-  sel.innerHTML='<option value="">'+(code==="NG"?"Select a state / FCT":"Subnational data not yet loaded")+'</option>';
-  city.innerHTML='<option value="">Choose a state first</option>'; sel.disabled=true; city.disabled=true;
-  if(code==="NG"){sel.disabled=false;S.ng.states.forEach(s=>sel.add(new Option(s.name,s.id)));}
-  $("pickerHint").textContent=code==="NG"?"Nigeria's 36 states and the FCT are available.":"Choose a country. Subnational data is being added by jurisdiction.";
+  sel.innerHTML='<option value="">'+(code==="NG"?"Select a state / FCT":code?"Loading states / provinces…":"Choose a country first")+'</option>';
+  city.innerHTML='<option value="">Choose a state first</option>';sel.disabled=true;city.disabled=true;
   $("exploreSelection").disabled=!code;
+  if(!code){$("pickerHint").textContent="Select a country to reveal its available jurisdictions.";return;}
+  if(code==="NG"){
+    sel.disabled=false;S.ng.states.forEach(s=>sel.add(new Option(s.name,s.id)));
+    $("pickerHint").textContent="Nigeria: 36 states and the Federal Capital Territory. City and local-area choices load after a state is selected.";
+    return;
+  }
+  try{
+    const pack=await loadCountryPack(code);
+    if($("countrySelect").value!==code)return;
+    const divisions=getAdmin1Divisions(pack);
+    sel.innerHTML='<option value="">'+(divisions.length?"Select a state / province / region":"No first-level divisions in source")+'</option>';
+    divisions.forEach(d=>sel.add(new Option(d.name,d.code)));
+    sel.disabled=!divisions.length;
+    $("pickerHint").textContent=divisions.length
+      ? divisions.length+" administrative divisions available. Select one to browse its populated places."
+      : "No first-level divisions were supplied for this area. Use the worldwide search to find cities and local places.";
+  }catch(error){
+    sel.innerHTML='<option value="">Location data unavailable</option>';
+    $("pickerHint").textContent="This country pack could not be loaded. The global search may still find places.";
+    console.warn(error);
+  }
 }
-function fillCities(id){
-  const s=stateById(id),sel=$("citySelect");sel.innerHTML='<option value="">Choose a city or local area</option>';
-  if(!s){sel.disabled=true;return;}
-  sel.disabled=false;if(s.capital)sel.add(new Option(s.capital+" — State capital","CAP:"+s.id));
-  S.places.filter(p=>p.state && p.state.toLowerCase().trim()===s.name.toLowerCase().trim()).forEach(p=>sel.add(new Option(p.name+" — City / populated place","PLACE:"+p.id)));
-  s.lgas.forEach(l=>sel.add(new Option(l.name+" — LGA",l.id)));
-  $("pickerHint").textContent=s.name+": "+s.lgas.length+" LGAs. Capital: "+s.capital+". Wards appear inside each LGA.";
+async function fillCities(id){
+  const code=$("countrySelect").value,sel=$("citySelect");
+  sel.innerHTML='<option value="">Loading cities and local areas…</option>';sel.disabled=true;
+  if(!id||!code){sel.innerHTML='<option value="">Choose a state first</option>';return;}
+  try{
+    const pack=await loadCountryPack(code);
+    if($("stateSelect").value!==id||$("countrySelect").value!==code)return;
+    let division,rows;
+    if(code==="NG"){
+      division=stateById(id);
+      const key=folded(division?.name||"").replace(/\\s+state$/,"");
+      rows=(pack.records||[]).filter(r=>r.featureClass==="P"&&!r.historical&&r.admin1Name&&folded(r.admin1Name).replace(/\\s+state$/,"")===key);
+    }else{
+      division=getAdmin1Divisions(pack).find(d=>d.code===id);
+      rows=(pack.records||[]).filter(r=>r.featureClass==="P"&&!r.historical&&r.admin1Code===id);
+    }
+    if(!division){sel.innerHTML='<option value="">Division not found</option>';return;}
+    rows.sort((a,b)=>(b.population||0)-(a.population||0)||a.name.localeCompare(b.name));
+    sel.innerHTML='<option value="">Choose a city or local area</option>';
+    if(code==="NG"&&division.capital)sel.add(new Option(division.capital+" — State capital","CAP:"+division.id));
+    const visible=rows.slice(0,1500);
+    visible.forEach(r=>sel.add(new Option(r.name+" — "+(r.featureCode||"Populated place"),"PLACE:"+r.id)));
+    if(code==="NG"){
+      division.lgas.forEach(l=>sel.add(new Option(l.name+" — LGA","LGA:"+l.id)));
+      $("pickerHint").textContent=division.name+": "+rows.length.toLocaleString()+" GeoNames populated places and "+division.lgas.length+" LGAs. The selector lists the most populated 1,500; global search reaches the complete gazetteer.";
+    }else{
+      const admin2=(pack.divisions||[]).filter(d=>d.level===2&&d.parentCode===id);
+      admin2.forEach(d=>sel.add(new Option(d.name+" — local administrative area","ADMIN2:"+d.code)));
+      $("pickerHint").textContent=division.name+": "+rows.length.toLocaleString()+" populated places"+(admin2.length?" and "+admin2.length+" second-level administrative areas":"")+". The selector lists the most populated 1,500; global search reaches all indexed records.";
+    }
+    sel.disabled=false;
+  }catch(error){
+    sel.innerHTML='<option value="">City data unavailable</option>';
+    console.warn(error);
+  }
 }
 function setupPicker(){
   const regions=[...new Set(S.countries.map(c=>c.region).filter(Boolean))].sort();
@@ -257,10 +304,35 @@ function setupPicker(){
   $("continentSelect").addEventListener("change",()=>fillCountries($("continentSelect").value));
   $("countrySelect").addEventListener("change",()=>fillStates($("countrySelect").value));
   $("stateSelect").addEventListener("change",()=>fillCities($("stateSelect").value));
-  $("exploreSelection").addEventListener("click",()=>{
+  $("exploreSelection").addEventListener("click",async()=>{
     const c=country($("countrySelect").value);if(!c){toast("Choose a country or area first.");return;}
-    if(c.alpha2==="NG"){const s=stateById($("stateSelect").value),v=$("citySelect").value;if(s&&v){if(v.startsWith("CAP:"))openCapital(c,s);else if(v.startsWith("PLACE:")){const p=S.places.find(x=>String(x.id)===v.slice(6));if(p)openPlace(c,s,p);}else{const l=s.lgas.find(x=>x.id===v);if(l)openLga(c,s,l);else openState(c,s);}}else if(s)openState(c,s);else openCountry(c);}
-    else openCountry(c);
+    const stateId=$("stateSelect").value, selected=$("citySelect").value;
+    if(c.alpha2==="NG"){
+      const s=stateById(stateId);
+      if(!s){openCountry(c);return;}
+      if(!selected){openState(c,s);return;}
+      if(selected.startsWith("CAP:")){openCapital(c,s);return;}
+      if(selected.startsWith("LGA:")){const l=s.lgas.find(x=>x.id===selected.slice(4));if(l)openLga(c,s,l);return;}
+      if(selected.startsWith("PLACE:")){
+        try{const pack=await loadCountryPack("NG"),place=pack.records.find(x=>String(x.id)===selected.slice(6));if(place)openPlace(c,s,place);else toast("That populated-place record is not in the current snapshot.");}
+        catch(error){toast("Nigeria place data could not be loaded.");}
+        return;
+      }
+      openState(c,s);return;
+    }
+    if(!stateId){openCountry(c);return;}
+    try{
+      const pack=await loadCountryPack(c.alpha2),d=getAdmin1Divisions(pack).find(x=>x.code===stateId);
+      if(!d){openCountry(c);return;}
+      const s={id:d.code,code:d.code,name:d.name,geonameId:d.geonameId||null};
+      if(selected.startsWith("PLACE:")){
+        const place=pack.records.find(x=>String(x.id)===selected.slice(6));
+        if(place)openPlace(c,s,place);else toast("Place record not found in the current gazetteer.");
+      }else if(selected.startsWith("ADMIN2:")){
+        const area=(pack.divisions||[]).find(x=>x.level===2&&x.code===selected.slice(7));
+        if(area)openPlace(c,s,{id:area.geonameId||area.code,name:area.name,asciiName:area.asciiName,featureClass:"A",featureCode:"ADM2",admin1Code:d.code,admin1Name:d.name,admin2Name:area.name});
+      }else openState(c,s);
+    }catch(error){toast("This country's location data could not be loaded.");}
   });
 }
 function buildIndex(){
