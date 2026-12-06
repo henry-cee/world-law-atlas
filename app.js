@@ -639,28 +639,46 @@ async function fillCities(id){
   try{
     const pack=await loadCountryPack(code);
     if($("stateSelect").value!==id||$("countrySelect").value!==code)return;
-    let division,rows;
+    let division,rows=[],cscRows=[];
     if(code==="NG"){
       division=stateById(id);
       const key=folded(division?.name||"").replace(/\s+state$/,"");
       rows=(pack.records||[]).filter(r=>(r.featureClass==="P" || (r.featureClass==="L"&&r.featureCode==="LCTY"))&&!r.historical&&r.admin1Name&&folded(r.admin1Name).replace(/\s+state$/,"")===key);
+      cscRows=(pack.csc?.cities||[]).filter(row=>{
+        const type=String(row.type||"").toLowerCase();
+        if(/^adm[1-5]$/.test(type))return false;
+        const byName=row.stateName&&folded(row.stateName).replace(/\s+state$/,"")===key;
+        const byCode=division?.code&&String(row.stateCode||"").toUpperCase()===String(division.code).toUpperCase();
+        return Boolean(byName||byCode);
+      });
     }else{
       division=getAdmin1Divisions(pack).find(d=>d.code===id);
       rows=(pack.records||[]).filter(r=>(r.featureClass==="P" || (r.featureClass==="L"&&r.featureCode==="LCTY"))&&!r.historical&&r.admin1Code===id);
+      cscRows=(pack.csc?.cities||[]).filter(row=>{
+        const type=String(row.type||"").toLowerCase();
+        if(/^adm[1-5]$/.test(type))return false;
+        const byId=division?.cscId&&Number(row.stateId)===Number(division.cscId);
+        const byCode=division?.cscStateCode&&String(row.stateCode||"").toUpperCase()===String(division.cscStateCode).toUpperCase();
+        const byName=row.stateName&&folded(row.stateName).replace(/\s+state$/,"")===folded(division?.name||"").replace(/\s+state$/,"");
+        return Boolean(byId||byCode||byName);
+      });
     }
     if(!division){sel.innerHTML='<option value="">Division not found</option>';return;}
     rows.sort((a,b)=>(b.population||0)-(a.population||0)||a.name.localeCompare(b.name));
+    cscRows.sort((a,b)=>(b.population||0)-(a.population||0)||a.name.localeCompare(b.name));
     sel.innerHTML='<option value="">Choose a city or local area</option>';
     if(code==="NG"&&division.capital)sel.add(new Option(division.capital+" — State capital","CAP:"+division.id));
-    const visible=rows.slice(0,1500);
-    visible.forEach(r=>sel.add(new Option(r.name+" — "+(r.featureCode||"Populated place"),"PLACE:"+r.id)));
+    rows.slice(0,1000).forEach(r=>sel.add(new Option(r.name+" — "+(r.featureCode||"Populated place"),"PLACE:"+r.id)));
+    cscRows.slice(0,1000).forEach(r=>sel.add(new Option(r.name+" — "+(r.typeLocal||r.type||"CSC place"),"CSCPLACE:"+r.id)));
     if(code==="NG"){
       division.lgas.forEach(l=>sel.add(new Option(l.name+" — LGA","LGA:"+l.id)));
-      $("pickerHint").textContent=division.name+": "+rows.length.toLocaleString()+" GeoNames populated places and "+division.lgas.length+" LGAs. The selector lists the most populated 1,500; global search reaches the complete gazetteer.";
+      $("pickerHint").textContent=division.name+": "+rows.length.toLocaleString()+" GeoNames places, "+cscRows.length.toLocaleString()+" supplementary CSC places and "+division.lgas.length+" LGAs. The selector shows up to 1,000 per source; global search reaches all indexed records.";
     }else{
       const admin2=(pack.divisions||[]).filter(d=>d.level===2&&d.parentCode===id);
       admin2.forEach(d=>sel.add(new Option(d.name+" — local administrative area","ADMIN2:"+d.code)));
-      $("pickerHint").textContent=division.name+": "+rows.length.toLocaleString()+" populated places"+(admin2.length?" and "+admin2.length+" second-level administrative areas":"")+". The selector lists the most populated 1,500; global search reaches all indexed records.";
+      const cscCounties=(pack.csc?.counties||[]).filter(row=>division?.cscId&&Number(row.stateId)===Number(division.cscId));
+      cscCounties.forEach(row=>sel.add(new Option(row.name+" — "+(row.typeLocal||row.type||"County"),"CSCCOUNTY:"+row.id)));
+      $("pickerHint").textContent=division.name+": "+rows.length.toLocaleString()+" GeoNames places, "+cscRows.length.toLocaleString()+" supplementary places"+(admin2.length?" and "+admin2.length+" GeoNames second-level divisions":"")+(cscCounties.length?", "+cscCounties.length+" supplementary intermediate divisions":"")+". The selector lists up to 1,000 places per source.";
     }
     sel.disabled=false;
   }catch(error){
@@ -692,6 +710,11 @@ function setupPicker(){
         catch(error){toast("Nigeria place data could not be loaded.");}
         return;
       }
+      if(selected.startsWith("CSCPLACE:")){
+        try{const pack=await loadCountryPack("NG"),row=(pack.csc?.cities||[]).find(x=>String(x.id)===selected.slice(9));if(row)openPlace(c,s,makeCSCPlace(c,row,pack.csc.sourceVersion));else toast("Supplementary place record not found.");}
+        catch(error){toast("Supplementary Nigeria places could not be loaded.");}
+        return;
+      }
       openState(c,s);return;
     }
     if(!stateId){openCountry(c);return;}
@@ -702,6 +725,12 @@ function setupPicker(){
       if(selected.startsWith("PLACE:")){
         const place=pack.records.find(x=>String(x.id)===selected.slice(6));
         if(place)openPlace(c,s,place);else toast("Place record not found in the current gazetteer.");
+      }else if(selected.startsWith("CSCPLACE:")){
+        const row=(pack.csc?.cities||[]).find(x=>String(x.id)===selected.slice(9));
+        if(row)openPlace(c,s,makeCSCPlace(c,row,pack.csc.sourceVersion));else toast("Supplementary place record not found.");
+      }else if(selected.startsWith("CSCCOUNTY:")){
+        const row=(pack.csc?.counties||[]).find(x=>String(x.id)===selected.slice(9));
+        if(row)openAdminDivision(c,s,cscDivision(row,"county"));else toast("Supplementary administrative record not found.");
       }else if(selected.startsWith("ADMIN2:")){
         const area=(pack.divisions||[]).find(x=>x.level===2&&x.code===selected.slice(7));
         if(area)openPlace(c,s,{id:area.geonameId||area.code,name:area.name,asciiName:area.asciiName,featureClass:"A",featureCode:"ADM2",admin1Code:d.code,admin1Name:d.name,admin2Name:area.name});
