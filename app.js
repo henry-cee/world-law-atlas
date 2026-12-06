@@ -118,7 +118,7 @@ function mountForeignStatePlaces(c,s,pack){
   let limit=80, query="";
   function draw(){
     const q=folded(query);
-    const filtered=q?rows.filter(r=>folded(r.name).includes(q)||folded(r.asciiName).includes(q)||folded(r.admin2Name).includes(q)):rows;
+    const filtered=q?rows.filter(r=>[r.name,r.asciiName,r.admin1Name,r.admin2Name,r.admin3Code,r.admin4Code,r.admin5Code,r.featureCode].filter(Boolean).some(value=>folded(value).includes(q))):rows;
     const shown=filtered.slice(0,limit);
     panel.innerHTML='<h2 class="section-title">Cities, towns and populated places</h2><p class="section-description">'+rows.length.toLocaleString()+' GeoNames populated-place records assigned to '+esc(s.name)+'. Historical and abandoned records are excluded from this list.</p><div class="directory-search" style="margin:12px 0"><span>⌕</span><input id="foreignPlaceFilter" type="search" placeholder="Filter places in '+esc(s.name)+'…" value="'+esc(query)+'"></div>'+
       (localAreas.length?'<h3 class="section-title">Second-level administrative areas</h3><div class="subdivision-grid">'+localAreas.map(d=>'<button class="subdivision-card" data-foreign-admin2="'+esc(d.code)+'"><strong>'+esc(d.name)+'</strong><small>Administrative area</small></button>').join("")+'</div>':'')+
@@ -144,7 +144,7 @@ function mountForeignAdminDivision(c,s,d,pack){
   const prefix=d.code+".";
   const rows=(pack.records||[]).filter(r=>{
     if(r.historical || !((r.featureClass==="P") || (r.featureClass==="L"&&r.featureCode==="LCTY")))return false;
-    const path=[r.admin1Code,r.admin2Code,r.admin3Code,r.admin4Code].filter(Boolean).join(".");
+    const path=[r.admin1Code,r.admin2Code,r.admin3Code,r.admin4Code,r.admin5Code].filter(Boolean).join(".");
     return path===d.code || path.startsWith(prefix);
   }).sort((a,b)=>(b.population||0)-(a.population||0)||a.name.localeCompare(b.name));
   let limit=80,query="";
