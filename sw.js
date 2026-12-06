@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "world-law-atlas-shell-";
-const CACHE_NAME = CACHE_PREFIX + "v3";
+const CACHE_NAME = CACHE_PREFIX + "v4";
 const APP_FILES = [
   "./",
   "./index.html",
@@ -9,7 +9,8 @@ const APP_FILES = [
   "./icon.svg",
   "./data/world-jurisdictions.json",
   "./data/nigeria-administrative-divisions.json",
-  "./data/nigeria-populated-places.json"
+  "./data/nigeria-populated-places.json",
+  "./data/legal/registry.json"
 ];
 
 self.addEventListener("install", (event) => {
