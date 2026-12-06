@@ -41,7 +41,7 @@ def main() -> None:
         raw = response.read()
 
     text = raw.decode("utf-8-sig")
-    if not text.lstrip().startswith(("name,", '"name", "geonameid,", '"geonameid"')):
+    if not text.lstrip().startswith(("name,", '"name",', "geonameid,", '"geonameid",')):
         # Do not turn an HTML error page or an unrecognised response into legal/location data.
         first = text[:180].replace("\n", " ")
         raise RuntimeError(f"Unexpected CSV response: {first}")
