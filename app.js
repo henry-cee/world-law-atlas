@@ -1,6 +1,6 @@
 
 const $ = id => document.getElementById(id);
-const S = { countries: [], ng: null, places: [], index: [], searchShards: {}, searchCandidates: [], countryPacks: {}, page: "home", stack: [], chats: [], activeChat: null, theme: "system" };
+const S = { countries: [], ng: null, places: [], worldManifest: null, index: [], searchShards: {}, searchCandidates: [], countryPacks: {}, page: "home", stack: [], chats: [], activeChat: null, theme: "system" };
 const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const country = code => S.countries.find(x => x.alpha2 === code);
 const stateById = id => S.ng && S.ng.states.find(x => x.id === id);
@@ -514,10 +514,16 @@ async function init(){
       fetch("./data/nigeria-administrative-divisions.json").then(r=>{if(!r.ok)throw Error("Nigeria data unavailable");return r.json();})
     ]);
     S.countries=loaded[0];S.ng=loaded[1];
-    try{const placeResponse=await fetch("./data/nigeria-populated-places.json");if(placeResponse.ok){const placeData=await placeResponse.json();S.places=Array.isArray(placeData.records)?placeData.records:[];}}catch(placeError){console.warn("Optional populated-place data unavailable",placeError);}
+    try{
+      const manifestResponse=await fetch("./data/place-search/manifest.json");
+      if(manifestResponse.ok)S.worldManifest=await manifestResponse.json();
+    }catch(manifestError){console.info("Worldwide gazetteer manifest is not published yet.",manifestError);}
     buildIndex();setupPicker();setupSearch();
-    $("coverageCount").textContent=S.countries.length+" country / area entries · Nigeria: 37 state-level entities · 774 LGAs"+(S.places.length?" · "+S.places.length+" populated places":"");
-    $("pickerHint").textContent="Worldwide directory and Nigeria's local administrative hierarchy are ready.";
+    const globalCount=S.worldManifest?.populatedPlaces;
+    $("coverageCount").textContent=S.countries.length+" country / area entries"+(globalCount?" · "+Number(globalCount).toLocaleString()+" worldwide populated places":" · worldwide place index loading");
+    $("pickerHint").textContent=globalCount
+      ?"Choose a country, then a state or local area. Global search can also find places anywhere."
+      :"Country directory is ready. The full worldwide place index will appear after its first data refresh.";
   }catch(e){console.error(e);$("coverageCount").textContent="Location directory unavailable";$("pickerHint").textContent="Refresh the app or check your connection to load location data.";toast("Could not load the location directory.");}
 }
 init();
