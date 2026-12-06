@@ -507,7 +507,7 @@ function jurisdictionTools(p,c){
   return '<section class="jurisdiction-tools" aria-label="Jurisdiction legal resources">'+
     '<div class="jurisdiction-tools-copy"><span class="step-kicker">LOCAL LEGAL RESEARCH</span><strong>Explore the laws that apply in '+esc(j.name)+'</strong><p>Open additional local laws and rules verified for this jurisdiction, or move to the country-wide legal framework.</p></div>'+
     '<button class="primary-button" data-action="extra-laws">Extra Laws &amp; Rules <span aria-hidden="true">→</span></button>'+
-    '<div class="jurisdiction-national-links"><span>COUNTRY-WIDE LAW</span><button class="outline-button" data-action="constitution">Country Constitution</button><button class="outline-button" data-action="national-laws">National Laws &amp; Rules</button></div>'+
+    '<div class="jurisdiction-national-links"><span>'+esc(c.name.toUpperCase())+' LEGAL FRAMEWORK</span><button class="outline-button country-law-button" data-action="constitution">'+esc(c.name)+' Constitution</button><button class="outline-button country-law-button" data-action="national-laws">'+esc(c.name)+' National Laws &amp; Rules</button></div>'+
     '</section>';
 }
 function renderLocation(){
@@ -585,7 +585,7 @@ function renderLocation(){
     body='<h2 class="section-title">Additional local laws and rules</h2>'+
       (laws.length?'<div class="extra-law-list">'+lawCards+'</div>':emptyMessage)+
       (sourceLinks?'<h3 class="section-title">Sources reviewed</h3><div class="extra-law-sources">'+sourceLinks+'</div>':"")+
-      '<h2 class="section-title">Country-wide legal framework</h2><p class="section-description">The country constitution and national legislation apply alongside any valid subnational rules.</p><div class="jurisdiction-national-links jurisdiction-national-links-page"><button class="outline-button" data-action="constitution">Country Constitution</button><button class="outline-button" data-action="national-laws">National Laws &amp; Rules</button></div>'+
+      '<h2 class="section-title">Country-wide legal framework</h2><p class="section-description">The country constitution and national legislation apply alongside any valid subnational rules.</p><div class="jurisdiction-national-links jurisdiction-national-links-page"><button class="outline-button country-law-button" data-action="constitution">'+esc(c.name)+' Constitution</button><button class="outline-button country-law-button" data-action="national-laws">'+esc(c.name)+' National Laws &amp; Rules</button></div>'+
       notice("A legal instrument appears here only after its issuing authority, official source, jurisdiction, effective date and current status have been checked.","Verification policy");
   } else {
     const names={"constitution":"National constitution","national-laws":"National laws & regulations","state-constitution":"State constitution","state-laws":"State laws & regulations","local-places":"Cities & local areas","subdivisions":"States, provinces & regions"};
