@@ -960,64 +960,67 @@ async function fillCities(id){
   const code=$("countrySelect").value,sel=$("citySelect");
   sel.innerHTML='<option value="">Loading cities and local areas…</option>';sel.disabled=true;
   if(!id||!code){sel.innerHTML='<option value="">Choose a state first</option>';return;}
+  const supplementalReady=Boolean(S.countrySupplementalPacks[code]);
+  const supplementalPromise=supplementalReady?Promise.resolve(S.countrySupplementalPacks[code]):loadCountrySupplemental(code);
+  const refreshSupplemental=()=>{
+    if(!supplementalReady)supplementalPromise.then(()=>{
+      if($("stateSelect").value===id&&$("countrySelect").value===code)fillCities(id);
+    }).catch(error=>console.info("Supplementary city results unavailable",error));
+  };
   try{
     const pack=await loadCountryPack(code);
     if($("stateSelect").value!==id||$("countrySelect").value!==code)return;
+    attachCountrySupplemental(code);
+    let division=null,rows=[],cscRows=[];
     if(id==="__all__"){
-      const rows=(pack.records||[]).filter(r=>!r.historical&&
-        (r.featureClass==="P"||(r.featureClass==="L"&&r.featureCode==="LCTY")))
-        .slice().sort((a,b)=>(b.population||0)-(a.population||0)||a.name.localeCompare(b.name));
-      const cscRows=(pack.csc?.cities||[]).filter(row=>!/^adm[1-5]$/i.test(String(row.type||"")))
-        .slice().sort((a,b)=>(b.population||0)-(a.population||0)||a.name.localeCompare(b.name));
+      if(!pack._allPlaceRows){
+        pack._allPlaceRows=(pack.records||[]).filter(row=>!row.historical&&
+          (row.featureClass==="P"||(row.featureClass==="L"&&row.featureCode==="LCTY")))
+          .sort((a,b)=>(b.population||0)-(a.population||0)||a.name.localeCompare(b.name));
+      }
+      rows=pack._allPlaceRows;
+      if(!pack._allCSCPlaceRows){
+        pack._allCSCPlaceRows=(pack.csc?.cities||[]).filter(row=>!/^adm[1-5]$/i.test(String(row.type||"")))
+          .sort((a,b)=>(b.population||0)-(a.population||0)||a.name.localeCompare(b.name));
+      }
+      cscRows=pack._allCSCPlaceRows;
       sel.innerHTML='<option value="">Choose a city or local area</option>';
       rows.slice(0,1000).forEach(row=>sel.add(new Option(row.name+" — "+(row.featureCode||"Populated place"),"PLACE:"+row.id)));
       cscRows.slice(0,1000).forEach(row=>sel.add(new Option(row.name+" — "+(row.typeLocal||row.type||"CSC place"),"CSCPLACE:"+row.id)));
+      pack.activePlaceRecords=rows;pack.activeCSCPlaceRecords=cscRows;
       sel.disabled=false;
-      $("pickerHint").textContent="Country-wide browse: "+rows.length.toLocaleString()+" GeoNames places and "+cscRows.length.toLocaleString()+" supplementary places. The selector shows up to 1,000 per source; global search reaches the full index.";
+      $("pickerHint").textContent="Country-wide browse: "+rows.length.toLocaleString()+" GeoNames places and "+cscRows.length.toLocaleString()+" supplementary places. The selector shows up to 1,000 per source; global search reaches all indexed records.";
+      refreshSupplemental();
       return;
     }
-    let division,rows=[],cscRows=[];
     if(code==="NG"){
-      division=stateById(id);
-      const key=folded(division?.name||"").replace(/\s+state$/,"");
-      rows=(pack.records||[]).filter(r=>(r.featureClass==="P" || (r.featureClass==="L"&&r.featureCode==="LCTY"))&&!r.historical&&r.admin1Name&&folded(r.admin1Name).replace(/\s+state$/,"")===key);
-      cscRows=(pack.csc?.cities||[]).filter(row=>{
-        const type=String(row.type||"").toLowerCase();
-        if(/^adm[1-5]$/.test(type))return false;
-        const byName=row.stateName&&folded(row.stateName).replace(/\s+state$/,"")===key;
-        const byCode=division?.code&&String(row.stateCode||"").toUpperCase()===String(division.code).toUpperCase();
-        return Boolean(byName||byCode);
-      });
+      const ngState=stateById(id);
+      const stateIndex=await loadCountryAdminIndex(code);
+      const matching=(stateIndex.divisions||[]).find(row=>folded(row.name)===folded(ngState?.name));
+      division=ngState?{...ngState,code:matching?.code||ngState.code||ngState.id}:null;
     }else{
-      division=getAdmin1Divisions(pack).find(d=>d.code===id);
-      rows=(pack.records||[]).filter(r=>(r.featureClass==="P" || (r.featureClass==="L"&&r.featureCode==="LCTY"))&&!r.historical&&r.admin1Code===id);
-      cscRows=(pack.csc?.cities||[]).filter(row=>{
-        const type=String(row.type||"").toLowerCase();
-        if(/^adm[1-5]$/.test(type))return false;
-        const byId=division?.cscId&&Number(row.stateId)===Number(division.cscId);
-        const byCode=division?.cscStateCode&&String(row.stateCode||"").toUpperCase()===String(division.cscStateCode).toUpperCase();
-        const byName=row.stateName&&folded(row.stateName).replace(/\s+state$/,"")===folded(division?.name||"").replace(/\s+state$/,"");
-        return Boolean(byId||byCode||byName);
-      });
+      division=getCountryAdminDivisions(code).find(row=>row.code===id);
     }
     if(!division){sel.innerHTML='<option value="">Division not found</option>';return;}
-    rows.sort((a,b)=>(b.population||0)-(a.population||0)||a.name.localeCompare(b.name));
-    cscRows.sort((a,b)=>(b.population||0)-(a.population||0)||a.name.localeCompare(b.name));
+    rows=getGeoNamesPlacesForState(pack,division.code||id,division.name);
+    cscRows=getCSCStateCities(pack,division);
+    pack.activePlaceRecords=rows;pack.activeCSCPlaceRecords=cscRows;
     sel.innerHTML='<option value="">Choose a city or local area</option>';
     if(code==="NG"&&division.capital)sel.add(new Option(division.capital+" — State capital","CAP:"+division.id));
-    rows.slice(0,1000).forEach(r=>sel.add(new Option(r.name+" — "+(r.featureCode||"Populated place"),"PLACE:"+r.id)));
-    cscRows.slice(0,1000).forEach(r=>sel.add(new Option(r.name+" — "+(r.typeLocal||r.type||"CSC place"),"CSCPLACE:"+r.id)));
+    rows.slice(0,1000).forEach(row=>sel.add(new Option(row.name+" — "+(row.featureCode||"Populated place"),"PLACE:"+row.id)));
+    cscRows.slice(0,1000).forEach(row=>sel.add(new Option(row.name+" — "+(row.typeLocal||row.type||"CSC place"),"CSCPLACE:"+row.id)));
     if(code==="NG"){
-      division.lgas.forEach(l=>sel.add(new Option(l.name+" — LGA","LGA:"+l.id)));
-      $("pickerHint").textContent=division.name+": "+rows.length.toLocaleString()+" GeoNames places, "+cscRows.length.toLocaleString()+" supplementary CSC places and "+division.lgas.length+" LGAs. The selector shows up to 1,000 per source; global search reaches all indexed records.";
+      (division.lgas||[]).forEach(lga=>sel.add(new Option(lga.name+" — LGA","LGA:"+lga.id)));
+      $("pickerHint").textContent=division.name+": "+rows.length.toLocaleString()+" GeoNames places, "+cscRows.length.toLocaleString()+" supplementary places and "+(division.lgas||[]).length+" LGAs.";
     }else{
-      const admin2=(pack.divisions||[]).filter(d=>d.level===2&&d.parentCode===id);
-      admin2.forEach(d=>sel.add(new Option(d.name+" — local administrative area","ADMIN2:"+d.code)));
-      const cscCounties=(pack.csc?.counties||[]).filter(row=>division?.cscId&&Number(row.stateId)===Number(division.cscId));
+      const admin2=(pack.divisions||[]).filter(row=>Number(row.level)===2&&row.parentCode===id);
+      admin2.forEach(row=>sel.add(new Option(row.name+" — local administrative area","ADMIN2:"+row.code)));
+      const cscCounties=(pack.csc?.counties||[]).filter(row=>division.cscId&&Number(row.stateId)===Number(division.cscId));
       cscCounties.forEach(row=>sel.add(new Option(row.name+" — "+(row.typeLocal||row.type||"County"),"CSCCOUNTY:"+row.id)));
-      $("pickerHint").textContent=division.name+": "+rows.length.toLocaleString()+" GeoNames places, "+cscRows.length.toLocaleString()+" supplementary places"+(admin2.length?" and "+admin2.length+" GeoNames second-level divisions":"")+(cscCounties.length?", "+cscCounties.length+" supplementary intermediate divisions":"")+". The selector lists up to 1,000 places per source.";
+      $("pickerHint").textContent=division.name+": "+rows.length.toLocaleString()+" GeoNames places, "+cscRows.length.toLocaleString()+" supplementary places"+(admin2.length?" and "+admin2.length+" GeoNames second-level divisions":"")+(cscCounties.length?", "+cscCounties.length+" supplementary intermediate divisions":"")+".";
     }
     sel.disabled=false;
+    refreshSupplemental();
   }catch(error){
     sel.innerHTML='<option value="">City data unavailable</option>';
     console.warn(error);
