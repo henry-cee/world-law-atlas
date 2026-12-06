@@ -1,6 +1,6 @@
 
 const $ = id => document.getElementById(id);
-const S = { countries: [], ng: null, places: [], worldManifest: null, index: [], searchShards: {}, searchCandidates: [], countryPacks: {}, page: "home", stack: [], chats: [], activeChat: null, theme: "system" };
+const S = { countries: [], ng: null, places: [], worldManifest: null, index: [], searchShards: {}, boundarySearchShards: {}, searchCandidates: [], countryPacks: {}, page: "home", stack: [], chats: [], activeChat: null, theme: "system" };
 const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const country = code => S.countries.find(x => x.alpha2 === code);
 const stateById = id => S.ng && S.ng.states.find(x => x.id === id);
@@ -20,6 +20,13 @@ async function fetchGzipJson(path) {
 async function loadCountryPack(code) {
   if(S.countryPacks[code]) return S.countryPacks[code];
   const pack=await fetchGzipJson("./data/places/"+code+".json.gz");
+  try {
+    const boundaryPack=await fetchGzipJson("./data/admin-boundaries/"+code+".json.gz");
+    pack.adminBoundaryLayers=Array.isArray(boundaryPack.layers)?boundaryPack.layers:[];
+  } catch(error) {
+    console.warn("Supplementary administrative boundaries unavailable for "+code,error);
+    pack.adminBoundaryLayers=[];
+  }
   S.countryPacks[code]=pack;
   return pack;
 }
@@ -33,6 +40,24 @@ async function loadSearchShard(query) {
       .finally(()=>{delete S.loadingSearchShards[key];});
   }
   return await S.loadingSearchShards[key];
+}
+
+async function loadBoundarySearchShard(query) {
+  const key=searchBucket(query);
+  if(S.boundarySearchShards[key]) return S.boundarySearchShards[key];
+  if(!S.loadingBoundarySearchShards) S.loadingBoundarySearchShards={};
+  if(!S.loadingBoundarySearchShards[key]) {
+    S.loadingBoundarySearchShards[key]=(async()=>{
+      const response=await fetch("./data/admin-search/"+key+".json.gz",{cache:"force-cache"});
+      if(response.status===404) return [];
+      if(!response.ok) throw new Error("Administrative search data unavailable: "+key);
+      if(!("DecompressionStream" in window)) throw new Error("This browser does not support compressed administrative data.");
+      const stream=response.body.pipeThrough(new DecompressionStream("gzip"));
+      return await new Response(stream).json();
+    })().then(rows=>(S.boundarySearchShards[key]=rows))
+      .finally(()=>{delete S.loadingBoundarySearchShards[key];});
+  }
+  return await S.loadingBoundarySearchShards[key];
 }
 const toast = message => { const n=$("toast"); n.textContent=message; n.classList.add("show"); clearTimeout(window.atlasToast); window.atlasToast=setTimeout(()=>n.classList.remove("show"),2600); };
 const save = (k,v) => { try { localStorage.setItem(k,JSON.stringify(v)); } catch(e) {} };
@@ -90,11 +115,41 @@ function renderPlacesInState(s,c){
   return '<div id="countryGazetteerPlaces"><div class="empty-panel"><strong>Loading the full populated-place index…</strong><p>All matching GeoNames records for '+esc(s.name)+' will appear here with search and pagination.</p></div></div>';
 }
 function getAdmin1Divisions(pack){
-  const rows=(pack.divisions||[]).filter(x=>x.level===1 && x.code && x.code!=="00");
-  if(rows.length)return rows;
-  const seen=new Map();
-  (pack.records||[]).forEach(r=>{if(r.admin1Code&&r.admin1Name)seen.set(r.admin1Code,{code:r.admin1Code,name:r.admin1Name,level:1});});
-  return [...seen.values()].sort((a,b)=>a.name.localeCompare(b.name));
+  let rows=(pack.divisions||[]).filter(x=>x.level===1 && x.code && x.code!=="00").map(x=>({...x}));
+  if(!rows.length){
+    const seen=new Map();
+    (pack.records||[]).forEach(r=>{if(r.admin1Code&&r.admin1Name)seen.set(r.admin1Code,{code:r.admin1Code,name:r.admin1Name,asciiName:r.admin1Name,level:1});});
+    rows=[...seen.values()];
+  }
+  const boundaryLayers=(pack.adminBoundaryLayers||[]).filter(layer=>Number(layer.level)===1);
+  for(const layer of boundaryLayers){
+    for(const unit of (layer.units||[])){
+      const name=String(unit.name||"").trim();
+      if(!name)continue;
+      const existing=rows.find(row=>folded(row.name)===folded(name));
+      if(existing){
+        existing.geoBoundarySource=layer.boundarySource||"geoBoundaries gbOpen";
+        existing.geoBoundaryLicense=layer.boundaryLicense||"Not stated by source";
+        existing.geoBoundaryYear=layer.boundaryYearRepresented||null;
+        existing.geoBoundaryId=unit.id;
+        continue;
+      }
+      rows.push({
+        level:1,
+        code:"GB:"+unit.id,
+        shortCode:unit.iso||unit.id,
+        name,
+        asciiName:unit.asciiName||name,
+        geonameId:null,
+        externalSource:"geoBoundaries gbOpen",
+        geoBoundaryId:unit.id,
+        geoBoundarySource:layer.boundarySource||null,
+        geoBoundaryLicense:layer.boundaryLicense||"Not stated by source",
+        geoBoundaryYear:layer.boundaryYearRepresented||null
+      });
+    }
+  }
+  return rows.sort((a,b)=>a.name.localeCompare(b.name));
 }
 function mountForeignAdminPanel(c,pack){
   const panel=$("foreignAdminPanel");if(!panel)return;
@@ -115,7 +170,9 @@ function mountForeignStatePlaces(c,s,pack){
   const stateNameKey=folded(s.name).replace(/\s+state$/,"");
   const rows=(pack.records||[]).filter(r=>(r.featureClass==="P" || (r.featureClass==="L" && r.featureCode==="LCTY")) && !r.historical && ((s.code && r.admin1Code===code) || (r.admin1Name && folded(r.admin1Name).replace(/\s+state$/,"")===stateNameKey)))
     .sort((a,b)=>(b.population||0)-(a.population||0)||a.name.localeCompare(b.name));
-  const localAreas=(pack.divisions||[]).filter(d=>d.level===2 && d.parentCode===code);
+  const matchingParents=(pack.divisions||[]).filter(d=>d.level===1 && folded(d.name)===folded(s.name));
+  const parentCodes=new Set([code,...matchingParents.map(d=>d.code)]);
+  const localAreas=(pack.divisions||[]).filter(d=>d.level===2 && parentCodes.has(d.parentCode));
   let limit=80, query="";
   function draw(){
     const q=folded(query);
@@ -470,7 +527,8 @@ function searchResults(query){
   const q=folded(query);if(!q)return [];
   const bucket=searchBucket(query);
   const global=(S.searchShards[bucket]||[]).map(worldRecordCandidate).filter(Boolean);
-  const candidates=S.index.concat(global);
+  const boundary=(S.boundarySearchShards[bucket]||[]).map(worldRecordCandidate).filter(Boolean);
+  const candidates=S.index.concat(global,boundary);
   const seen=new Set();
   return candidates.map(x=>({...x,score:scoreSearchItem(x,query)}))
     .filter(x=>x.score>0)
@@ -490,13 +548,13 @@ function chooseResult(x){
   else if(x.type==="world-state"){
     if(x.country.alpha2==="NG"){
       const matched=S.ng?.states.find(s=>folded(s.name)===folded(x.name).replace(/\s+state$/,"") || folded(s.name)===folded(x.state?.name||"").replace(/\s+state$/,""));
-      if(matched)openState(x.country,matched);else openPlace(x.country,x.state,x.place);
+      if(matched)openState(x.country,matched);else openState(x.country,x.state);
     }else{
       loadCountryPack(x.country.alpha2).then(pack=>{
         const d=getAdmin1Divisions(pack).find(v=>v.code===x.state?.code||folded(v.name)===folded(x.name));
         if(d)openState(x.country,{id:d.code,code:d.code,name:d.name,geonameId:d.geonameId||null});
-        else openPlace(x.country,null,x.place||{id:x.id,name:x.name,featureClass:"A",featureCode:"ADM1"});
-      }).catch(()=>openPlace(x.country,null,x.place||{id:x.id,name:x.name,featureClass:"A",featureCode:"ADM1"}));
+        else openState(x.country,x.state);
+      }).catch(()=>openState(x.country,x.state));
     }
   }
   else if(x.type==="world-place")openPlace(x.country,x.state,x.place);
@@ -521,10 +579,13 @@ function setupSearch(){
   async function updateResults(){
     const q=input.value.trim(),ticket=++sequence;
     if(!q){box.classList.remove("open");return;}
-    if(q.length>=3){
-      box.innerHTML='<div class="search-result"><span class="result-title">Searching the worldwide place index…</span><span class="result-sub">Loading only the matching alphabetical data shard</span></div>';
+    if(q.length>=3 || searchBucket(q)==="___"){
+      box.innerHTML='<div class="search-result"><span class="result-title">Searching the worldwide place index…</span><span class="result-sub">Loading matching place and administrative-area indexes</span></div>';
       box.classList.add("open");
-      try{await loadSearchShard(q);}catch(error){console.warn("Global place search shard unavailable",error);}
+      await Promise.allSettled([
+        loadSearchShard(q).catch(error=>console.warn("Global place search shard unavailable",error)),
+        loadBoundarySearchShard(q).catch(error=>console.warn("Administrative search shard unavailable",error))
+      ]);
       if(ticket!==sequence||input.value.trim()!==q)return;
     }
     renderSearchBox(q);
@@ -532,7 +593,12 @@ function setupSearch(){
   input.addEventListener("input",updateResults);
   const runFirstResult=async()=>{
     const q=input.value.trim();if(!q){input.focus();return;}
-    try{if(q.length>=3)await loadSearchShard(q);}catch(error){console.warn(error);}
+    if(q.length>=3 || searchBucket(q)==="___"){
+      await Promise.allSettled([
+        loadSearchShard(q).catch(error=>console.warn(error)),
+        loadBoundarySearchShard(q).catch(error=>console.warn(error))
+      ]);
+    }
     const results=searchResults(q);
     if(results.length)chooseResult(results[0]);else toast("No matching location found in the available gazetteer.");
   };

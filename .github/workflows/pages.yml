@@ -32,9 +32,14 @@ jobs:
           python-version: "3.12"
       - name: Test worldwide gazetteer parser and database schema
         run: python scripts/test-world-gazetteer.py
+      - name: Test geoBoundaries administrative importer
+        run: python scripts/test-geoboundaries.py
       - name: Download and partition full worldwide GeoNames gazetteer
         id: ingest
         run: python scripts/refresh-world-gazetteer.py
+      - name: Download administrative boundaries and division names
+        id: boundaries
+        run: python scripts/refresh-geoboundaries.py
       - name: Validate generated place data
         id: validate
         if: steps.ingest.outcome == 'success'
@@ -44,6 +49,14 @@ jobs:
           from pathlib import Path
           p = Path("data/place-search/manifest.json")
           data = json.loads(p.read_text(encoding="utf-8"))
+          admin_manifest_path = Path("data/admin-search/manifest.json")
+          admin = json.loads(admin_manifest_path.read_text(encoding="utf-8"))
+          assert admin["countryPacks"] >= 240
+          assert admin["layersByLevel"]["1"] >= 100
+          assert admin["unitsByLevel"]["1"] >= 1000
+          assert len(list(Path("data/admin-boundaries").glob("*.json.gz"))) >= 240
+          admin_shards = list(Path("data/admin-search").glob("*.json.gz"))
+          assert len(admin_shards) == admin["searchShardCount"]
           assert data["populatedPlaces"] >= 4_000_000
           assert data["countryCodes"] >= 180
           assert data["countryPacks"] >= 240
@@ -62,7 +75,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/places data/place-search
+          git add data/places data/place-search data/admin-boundaries data/admin-search
           if git diff --cached --quiet; then
             echo "No populated-place changes"
             exit 0

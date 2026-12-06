@@ -52,3 +52,13 @@ World Law Atlas separates geographic navigation datasets from legal documents. A
 - **Administrative hierarchy:** country packs retain GeoNames first-level divisions (level 1), second-level divisions (level 2), and available third-, fourth- and fifth-level divisions (levels 3–5). The level names and legal meaning differ by country; the application labels them as administrative divisions rather than assuming every first-level area is legally a "state". The level-2 and deeper division codes use complete parent paths so child navigation remains attached to the correct parent.
 - **Legal distinction:** geographical features and administrative names are not legal documents and do not establish jurisdiction, boundaries, legal status or applicable laws. Legal content must be researched and verified separately.
 
+
+
+## Worldwide subnational administrative boundary names
+
+- **Datasets:** `data/admin-boundaries/{ISO2}.json.gz` country packs and `data/admin-search/{prefix}.json.gz` search shards, built by `scripts/refresh-geoboundaries.py`.
+- **Source:** [geoBoundaries gbOpen API](https://www.geoboundaries.org/api), using the current release metadata endpoints for ADM1 through ADM5. The source provides administrative boundary names and identifiers; World Law Atlas stores the names and selected metadata, not polygon geometry.
+- **Scope:** available first- through fifth-level administrative units. Availability varies by country and level; the API catalogue itself describes the current metadata coverage and download availability.
+- **Per-layer licensing:** each layer retains its own `boundaryLicense`, `licenseDetail`, `licenseSource`, `boundarySource`, and source URL. Licences are not collapsed into a single blanket licence. Users should check the displayed source licence before reusing data outside the application.
+- **Attribution:** geoBoundaries (William & Mary geoLab); primary data providers are recorded separately for each layer. The API documents the boundary metadata fields and download URLs.
+- **Important distinction:** geoBoundaries ADM levels are administrative classifications, not a universal statement that an area is legally a state, province or city. The application presents the source's administrative level and local canonical name without assuming identical legal powers across countries.
