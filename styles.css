@@ -225,3 +225,30 @@ body.ai-open .bottom-nav{z-index:55}
  .jurisdiction-national-links>span{width:100%;margin-bottom:2px}
  .extra-law-record-top{flex-direction:column;gap:4px}
 }
+
+/* Country-named legal links use the World Law Atlas navy and gold palette. */
+.jurisdiction-national-links .country-law-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:36px;
+  padding:0 13px;
+  border:1px solid var(--gold);
+  border-radius:8px;
+  background:var(--gold);
+  color:var(--navy);
+  font-size:9px;
+  font-weight:800;
+  line-height:1.25;
+  box-shadow:0 4px 13px rgba(16,29,43,.10);
+  transition:filter .16s ease,transform .16s ease,box-shadow .16s ease;
+}
+.jurisdiction-national-links .country-law-button:hover{
+  filter:brightness(1.055);
+  transform:translateY(-1px);
+  box-shadow:0 7px 17px rgba(16,29,43,.15);
+}
+.jurisdiction-national-links .country-law-button:focus-visible{
+  outline:2px solid var(--gold);
+  outline-offset:3px;
+}
