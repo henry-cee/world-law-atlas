@@ -7,6 +7,7 @@ This repository builds geographic navigation data separately from legal document
 - The country and territory directory is maintained in `data/world-jurisdictions.json`.
 - The worldwide location gazetteer is generated from the GeoNames daily `allCountries.zip` export and its administrative-code tables.
 - Country packs are written to `data/places/{ISO2}.json.gz`.
+- Compact first-level state/province indexes are written to `data/admin1/{ISO2}.json.gz` so state retrieval does not require the full country place pack.
 - GeoNames search shards are written to `data/place-search/{prefix}.json.gz`; native-script primary names and alternate names use Unicode-aware shards in `data/place-alias-search/{prefix}.json.gz`.
 - Supplementary administrative units are written to `data/admin-boundaries/{ISO2}.json.gz` and `data/admin-search/{prefix}.json.gz`.
 - Supplementary country/state/county/city records are written to `data/csc/{ISO2}.json.gz` and `data/csc-search/{prefix}.json.gz`, with their ODbL notices kept separately.
