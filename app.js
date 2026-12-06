@@ -99,8 +99,13 @@ function renderLocation(){
       card("⚖","National laws & regulations","Browse Acts, legislation and official legal instruments.","national-laws")+
       card("⌑","States, provinces & regions",c.alpha2==="NG"?"Browse Nigeria's 36 states and the Federal Capital Territory.":"Subnational data will be added as each jurisdiction dataset is verified.","subdivisions",c.alpha2==="NG"?"37 state-level entities":"Not loaded")+
       card("⌖","Cities & local areas","Explore recorded capitals and local administrative geography.","local-places")+
-      '</div>'+(c.alpha2==="NG"?renderStateList(c):notice("This country is in the worldwide directory, but its subnational data has not yet been loaded. That does not mean those subdivisions do not exist.","Subnational data not loaded"))+
+      '</div>'+(c.alpha2==="NG"?renderStateList(c):'<div id="foreignAdminPanel"><div class="empty-panel"><strong>Loading worldwide state and province records…</strong><p>Only this country\'s location pack is being loaded.</p></div></div>')+
       notice("Constitutional documents and national legislation have not yet been imported and verified.","Legal documents not loaded");
+  } else if(p.type==="state" && c.alpha2!=="NG"){
+    const s=p.state;
+    bc.push({name:s.name});
+    h=hero("STATE / PROVINCE / REGION",s.name,"Explore the first-level administrative division and its populated places.",c.flag,[c.name,s.code||"Administrative division"]);
+    body='<div id="foreignStatePlaces"><div class="empty-panel"><strong>Loading locations…</strong><p>Loading the full country gazetteer for '+esc(c.name)+'.</p></div></div>';
   } else if(p.type==="state"){
     const s=p.state, lgas=s.lgas||[];
     bc.push({name:s.name});
@@ -137,6 +142,16 @@ function renderLocation(){
   }
   root.innerHTML=breadcrumbs(bc)+h+body;
   root.querySelectorAll("[data-action]").forEach(b=>b.addEventListener("click",()=>locationAction(b.dataset.action,b.dataset.id)));
+  if(p.type==="country" && c.alpha2!=="NG"){
+    loadCountryPack(c.alpha2).then(pack=>mountForeignAdminPanel(c,pack)).catch(error=>{
+      const panel=$("foreignAdminPanel");if(panel)panel.innerHTML='<div class="empty-panel"><strong>Country location pack unavailable</strong><p>'+esc(error.message)+'</p></div>';
+    });
+  }
+  if(p.type==="state" && c.alpha2!=="NG"){
+    loadCountryPack(c.alpha2).then(pack=>mountForeignStatePlaces(c,p.state,pack)).catch(error=>{
+      const panel=$("foreignStatePlaces");if(panel)panel.innerHTML='<div class="empty-panel"><strong>State location pack unavailable</strong><p>'+esc(error.message)+'</p></div>';
+    });
+  }
 }
 function locationAction(action,id){
   const p=S.pageData,c=p.country||country("NG"),s=p.state;
