@@ -35,6 +35,7 @@ jobs:
         continue-on-error: true
         run: python scripts/refresh-world-gazetteer.py
       - name: Validate generated place data
+        id: validate
         if: steps.ingest.outcome == 'success'
         run: |
           python - <<'PY'
@@ -46,11 +47,14 @@ jobs:
           assert data["countryCodes"] >= 180
           assert data["license"] == "CC-BY-4.0"
           assert len(list(Path("data/places").glob("*.json.gz"))) >= 180
-          assert len(list(Path("data/place-search").glob("*.json.gz"))) >= 20
-          print(f"Validated {data['populatedPlaces']:,} populated places across {data['countryCodes']} country codes")
+          shard_files = list(Path("data/place-search").glob("*.json.gz"))
+          assert len(shard_files) >= 20
+          assert all(len(p.name.split(".")[0]) == 3 for p in shard_files)
+          assert len(data["searchShards"]) == len(shard_files)
+          print(f"Validated {data['populatedPlaces']:,} populated places across {data['countryCodes']} country codes and {len(shard_files)} shards")
           PY
       - name: Commit updated data for every user
-        if: steps.ingest.outcome == 'success'
+        if: steps.validate.outcome == 'success'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -65,10 +69,10 @@ jobs:
       - name: Record source refresh result
         if: always()
         run: |
-          if [ "${{ steps.ingest.outcome }}" = "success" ]; then
-            echo "Worldwide GeoNames populated-place and administrative data was collected and validated." >> "$GITHUB_STEP_SUMMARY"
+          if [ "${{ steps.validate.outcome }}" = "success" ]; then
+            echo "Worldwide GeoNames data was generated, validated and queued for publication." >> "$GITHUB_STEP_SUMMARY"
           else
-            echo "Worldwide GeoNames refresh did not complete. Existing published data was preserved; the app will continue using the last verified gazetteer snapshot." >> "$GITHUB_STEP_SUMMARY"
+            echo "Worldwide GeoNames refresh or validation did not complete. Existing published data was preserved; the app will continue using the previous snapshot." >> "$GITHUB_STEP_SUMMARY"
           fi
 
   deploy:
