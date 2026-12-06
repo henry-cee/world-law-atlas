@@ -3,7 +3,7 @@
   "sourceUrl": "https://download.geonames.org/export/dump/",
   "license": "CC-BY-4.0",
   "attribution": "GeoNames geographical database (www.geonames.org), used under CC BY 4.0.",
-  "retrievedAt": "2026-12-06T06:38:34.449013+00:00",
+  "retrievedAt": "2026-12-06T06:47:03.302127+00:00",
   "scope": "All GeoNames populated-place features (P), administrative divisions (selected A/ADM*), and named localities (L/LCTY).",
   "completeness": "GeoNames is a community gazetteer and does not warrant completeness. This is a broad global index, not a guarantee that every settlement on Earth is represented.",
   "records": 5958161,
