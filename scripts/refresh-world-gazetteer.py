@@ -36,6 +36,8 @@ SEARCH_DIR = ROOT / "place-search"
 ATTRIBUTION = "GeoNames geographical database (www.geonames.org), used under CC BY 4.0."
 LICENSE = "CC-BY-4.0"
 BATCH = 25000
+GEO_COLUMN_COUNT = 19
+GEO_INSERT_SQL = "INSERT OR REPLACE INTO geo VALUES (" + ",".join(["?"] * GEO_COLUMN_COUNT) + ")"
 
 
 def download(url: str, destination: Path) -> None:
@@ -133,15 +135,22 @@ def decode_geonames(row: list[str], admin1: dict, admin2: dict, admin5: dict):
 
 
 def row_object(row):
+    """Convert the decoded GeoNames tuple to the public record shape."""
     return {
         "id": row[1], "name": row[2], "asciiName": row[3],
         "featureClass": row[4], "featureCode": row[5],
         "admin1Code": row[6] or None, "admin1Name": row[7] or None,
         "admin2Code": row[8] or None, "admin2Name": row[9] or None,
         "admin3Code": row[10] or None, "admin4Code": row[11] or None,
-        "population": row[12] or None, "lat": row[13], "lon": row[14],
-        "historical": bool(row[15]),
+        "admin5Code": row[12] or None,
+        "population": row[13] or None, "lat": row[14], "lon": row[15],
+        "historical": bool(row[16]),
     }
+
+
+def full_admin_code(parent: str | None, child: str | None) -> str:
+    """Return a stable dotted code path for a child division."""
+    return ".".join(part for part in (parent, child) if part)
 
 
 def write_json_gzip(path: Path, writer) -> None:
@@ -197,29 +206,50 @@ def main() -> None:
                     item = decode_geonames(fields, admin1, admin2, admin5)
                     if not item:
                         continue
+                    if len(item) + 1 != GEO_COLUMN_COUNT:
+                        raise RuntimeError(
+                            f"Decoded GeoNames row has {len(item) + 1} columns; expected {GEO_COLUMN_COUNT}"
+                        )
                     key = item[17]
                     bucket = key[:3].ljust(3, "_") if key else "___"
                     batch.append((*item, bucket))
                     if len(batch) >= BATCH:
-                        db.executemany("INSERT OR REPLACE INTO geo VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", batch)
+                        db.executemany(GEO_INSERT_SQL, batch)
                         db.commit()
                         batch.clear()
                     if line_number % 1000000 == 0:
                         print(f"Scanned {line_number:,} source rows...")
         if batch:
-            db.executemany("INSERT OR REPLACE INTO geo VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", batch)
+            db.executemany(GEO_INSERT_SQL, batch)
             db.commit()
         total = db.execute("SELECT COUNT(*) FROM geo").fetchone()[0]
         place_count = db.execute("SELECT COUNT(*) FROM geo WHERE fc='P'").fetchone()[0]
-        countries = [x[0] for x in db.execute("SELECT DISTINCT cc FROM geo ORDER BY cc")]
-        if place_count < 4000000 or len(countries) < 180:
-            raise RuntimeError(f"Gazetteer validation failed: {place_count} populated places across {len(countries)} country codes")
+        geo_countries = [x[0] for x in db.execute("SELECT DISTINCT cc FROM geo ORDER BY cc")]
+        jurisdiction_file = ROOT / "world-jurisdictions.json"
+        jurisdiction_codes = set()
+        if jurisdiction_file.exists():
+            directory = json.loads(jurisdiction_file.read_text(encoding="utf-8"))
+            jurisdiction_codes = {
+                str(item.get("alpha2", "")).upper()
+                for item in directory
+                if isinstance(item, dict) and len(str(item.get("alpha2", ""))) == 2
+            }
+        # Generate a pack for every country/area shown by the app, even if GeoNames
+        # currently has no matching records. This prevents country-page pack 404s.
+        countries = sorted(set(geo_countries) | jurisdiction_codes)
+        if place_count < 4000000 or len(geo_countries) < 180:
+            raise RuntimeError(
+                f"Gazetteer validation failed: {place_count} populated places across "
+                f"{len(geo_countries)} GeoNames country codes"
+            )
 
         # Rebuild generated assets only after source download and row-count validation pass.
         for directory in (PACK_DIR, SEARCH_DIR):
             for old_file in directory.glob("*.json.gz"):
                 old_file.unlink()
 
+        division_totals = {str(level): 0 for level in range(1, 6)}
+        countries_with_divisions = {str(level): 0 for level in range(1, 6)}
         for cc in countries:
             divisions = []
             for code, name, ascii_name, geoid in sorted(
@@ -233,7 +263,15 @@ def main() -> None:
                  for k, v in admin2.items() if k[0] == cc],
                 key=lambda x: x[1].casefold()
             ):
-                divisions.append({"level": 2, "code": code, "name": name, "asciiName": ascii_name, "geonameId": geoid, "parentCode": parent})
+                divisions.append({
+                    "level": 2,
+                    "code": full_admin_code(parent, code),
+                    "shortCode": code,
+                    "name": name,
+                    "asciiName": ascii_name,
+                    "geonameId": geoid,
+                    "parentCode": parent
+                })
 
             # GeoNames stores admin3 and admin4 codes directly in allCountries.
             # Their official names are the corresponding ADM3 / ADM4 feature rows.
@@ -287,6 +325,11 @@ def main() -> None:
                 })
 
             divisions.sort(key=lambda d: (d["level"], d.get("parentCode", ""), d["name"].casefold()))
+            for level in range(1, 6):
+                level_count = sum(1 for division in divisions if division["level"] == level)
+                division_totals[str(level)] += level_count
+                if level_count:
+                    countries_with_divisions[str(level)] += 1
 
             def pack_writer(out, cc=cc, divisions=divisions):
                 header = {
@@ -362,13 +405,18 @@ def main() -> None:
             "completeness": "GeoNames is a community gazetteer and does not warrant completeness. This is a broad global index, not a guarantee that every settlement on Earth is represented.",
             "records": total,
             "populatedPlaces": place_count,
-            "countryCodes": len(countries),
+            "countryCodes": len(geo_countries),
+            "countryPacks": len(countries),
+            "directoryCountries": len(jurisdiction_codes),
+            "administrativeDivisionsByLevel": division_totals,
+            "countriesWithAdministrativeLevel": countries_with_divisions,
             "searchShards": shard_counts
         }
         (SEARCH_DIR / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
         db.close()
         print(f"Built {total:,} global location records; {place_count:,} populated places; {len(countries)} country codes.")
-        print(f"Generated {len(countries)} country packs and {len(shard_counts)} global search shards.")
+        print(f"Generated {len(countries)} country packs, including {len(jurisdiction_codes)} directory countries, and {len(shard_counts)} global search shards.")
+        print("Administrative divisions by level: " + json.dumps(division_totals, sort_keys=True))
 
 
 if __name__ == "__main__":
