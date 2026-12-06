@@ -109,7 +109,7 @@ function mountForeignStatePlaces(c,s,pack){
   const panel=$("foreignStatePlaces")||$("countryGazetteerPlaces");if(!panel)return;
   const code=s.code||s.id;
   const stateNameKey=folded(s.name).replace(/\s+state$/,"");
-  const rows=(pack.records||[]).filter(r=>r.featureClass==="P" && !r.historical && ((s.code && r.admin1Code===code) || (r.admin1Name && folded(r.admin1Name).replace(/\s+state$/,"")===stateNameKey)))
+  const rows=(pack.records||[]).filter(r=>(r.featureClass==="P" || (r.featureClass==="L" && r.featureCode==="LCTY")) && !r.historical && ((s.code && r.admin1Code===code) || (r.admin1Name && folded(r.admin1Name).replace(/\s+state$/,"")===stateNameKey)))
     .sort((a,b)=>(b.population||0)-(a.population||0)||a.name.localeCompare(b.name));
   const localAreas=(pack.divisions||[]).filter(d=>d.level===2 && d.parentCode===code);
   let limit=80, query="";
@@ -172,7 +172,7 @@ function renderLocation(){
     const s=p.state, place=p.place;
     if(s) bc.push({name:s.name,action:"open-state",id:s.id});
     bc.push({name:place.name});
-    h=hero(place.featureClass==="A"?"ADMINISTRATIVE AREA":"POPULATED PLACE",place.name,"A geographic record in "+(s?s.name+", ":"")+c.name+". Source: the GeoNames full worldwide gazetteer.",c.flag,[s?s.name:(place.admin1Name||"Administrative area"),place.featureCode||"Geographic record"]);
+    h=hero(place.featureClass==="A"?"ADMINISTRATIVE AREA":place.featureClass==="L"?"LOCALITY":"POPULATED PLACE",place.name,"A geographic record in "+(s?s.name+", ":"")+c.name+". Source: the GeoNames full worldwide gazetteer.",c.flag,[s?s.name:(place.admin1Name||"Administrative area"),place.featureCode||"Geographic record"]);
     body='<h2 class="section-title">Location record</h2><div class="detail-list"><div class="detail-row"><span>Country</span><span>'+esc(c.name)+'</span></div><div class="detail-row"><span>State / region</span><span>'+esc(s?s.name:(place.admin1Name||"Not matched"))+'</span></div><div class="detail-row"><span>Local administrative area</span><span>'+esc(place.admin2Name||place.lga||"Not supplied")+'</span></div><div class="detail-row"><span>Feature type</span><span>'+esc(place.featureCode||"Not supplied")+'</span></div><div class="detail-row"><span>Population</span><span>'+(place.population?Number(place.population).toLocaleString():"Not stated")+'</span></div><div class="detail-row"><span>Coordinates</span><span>'+(place.lat&&place.lon?esc(place.lat+", "+place.lon):"Not supplied")+'</span></div><div class="detail-row"><span>GeoNames ID</span><span>'+esc(place.id||"Not supplied")+'</span></div><div class="detail-row"><span>Record status</span><span>'+(place.historical?"Historical / inactive record":"Current gazetteer record")+'</span></div></div>'+notice("Geographic records help identify places. They do not prove a location's legal boundaries or which local laws apply.","Geographic record note");
   } else if(p.type==="lga"){
     const s=p.state,l=p.lga, wards=l.wards||[]; bc.push({name:s.name,action:"open-state",id:s.id},{name:l.name});
@@ -281,7 +281,7 @@ async function fillCities(id){
       rows=(pack.records||[]).filter(r=>r.featureClass==="P"&&!r.historical&&r.admin1Name&&folded(r.admin1Name).replace(/\\s+state$/,"")===key);
     }else{
       division=getAdmin1Divisions(pack).find(d=>d.code===id);
-      rows=(pack.records||[]).filter(r=>r.featureClass==="P"&&!r.historical&&r.admin1Code===id);
+      rows=(pack.records||[]).filter(r=>(r.featureClass==="P" || (r.featureClass==="L"&&r.featureCode==="LCTY"))&&!r.historical&&r.admin1Code===id);
     }
     if(!division){sel.innerHTML='<option value="">Division not found</option>';return;}
     rows.sort((a,b)=>(b.population||0)-(a.population||0)||a.name.localeCompare(b.name));
