@@ -482,16 +482,8 @@ function mountForeignCountryPlaces(c,pack){
 }
 function mountCSCStatePlaces(c,s,pack){
   const panel=$("cscStatePlaces");if(!panel)return;
-  const csc=pack.csc||{},stateId=s.cscId||null,stateCode=s.cscStateCode||s.code||s.stateCode||null;
-  const nameKey=folded(s.name).replace(/\s+state$/,"");
-  const rows=(csc.cities||[]).filter(row=>{
-    const type=String(row.type||"").toLowerCase();
-    if(/^adm[1-5]$/.test(type))return false;
-    const byId=stateId&&Number(row.stateId)===Number(stateId);
-    const byCode=stateCode&&String(row.stateCode||"").toUpperCase()===String(stateCode).toUpperCase();
-    const byName=row.stateName&&folded(row.stateName).replace(/\s+state$/,"")===nameKey;
-    return Boolean(byId||byCode||byName);
-  }).sort((a,b)=>(b.population||0)-(a.population||0)||a.name.localeCompare(b.name));
+  const csc=pack.csc||{};
+  const rows=getCSCStateCities(pack,s);
   if(!rows.length){
     panel.innerHTML='<div class="empty-panel"><strong>No additional CSC city or locality records are linked to '+esc(s.name)+'.</strong><p>Other sources and the global search may still contain locations for this state.</p></div>';
     return;
@@ -549,12 +541,56 @@ function mountCSCAdminDivision(c,s,d,pack){
     openAdminDivision(c,parent,cscDivision(row,kind));
   }));
 }
+function getGeoNamesPlacesForState(pack,code,stateName){
+  if(!pack._placesByAdmin1){
+    const byCode=new Map(),byName=new Map();
+    for(const row of (pack.records||[])){
+      if(row.historical||!(row.featureClass==="P"||(row.featureClass==="L"&&row.featureCode==="LCTY")))continue;
+      const codeKey=String(row.admin1Code||"");
+      const nameKey=folded(row.admin1Name||"").replace(/\s+state$/,"");
+      if(codeKey){if(!byCode.has(codeKey))byCode.set(codeKey,[]);byCode.get(codeKey).push(row);}
+      if(nameKey){if(!byName.has(nameKey))byName.set(nameKey,[]);byName.get(nameKey).push(row);}
+    }
+    const sortRows=rows=>rows.sort((a,b)=>(b.population||0)-(a.population||0)||a.name.localeCompare(b.name));
+    byCode.forEach(sortRows);byName.forEach(sortRows);
+    pack._placesByAdmin1={byCode,byName};
+  }
+  const index=pack._placesByAdmin1;
+  const codeKey=String(code||"");
+  const nameKey=folded(stateName||"").replace(/\s+state$/,"");
+  return (codeKey&&index.byCode.get(codeKey))||(nameKey&&index.byName.get(nameKey))||[];
+}
+function getCSCStateCities(pack,division){
+  const rows=pack.csc?.cities||[];
+  if(!pack._cscStatePlaceIndex){
+    const byId=new Map(),byCode=new Map(),byName=new Map();
+    for(const row of rows){
+      if(/^adm[1-5]$/i.test(String(row.type||"")))continue;
+      const idKey=String(row.stateId||"");
+      const codeKey=String(row.stateCode||"").toUpperCase();
+      const nameKey=folded(row.stateName||"").replace(/\s+state$/,"");
+      if(idKey){if(!byId.has(idKey))byId.set(idKey,[]);byId.get(idKey).push(row);}
+      if(codeKey){if(!byCode.has(codeKey))byCode.set(codeKey,[]);byCode.get(codeKey).push(row);}
+      if(nameKey){if(!byName.has(nameKey))byName.set(nameKey,[]);byName.get(nameKey).push(row);}
+    }
+    const sortRows=items=>items.sort((a,b)=>(b.population||0)-(a.population||0)||a.name.localeCompare(b.name));
+    byId.forEach(sortRows);byCode.forEach(sortRows);byName.forEach(sortRows);
+    pack._cscStatePlaceIndex={byId,byCode,byName};
+  }
+  const index=pack._cscStatePlaceIndex,result=new Map();
+  const add=items=>(items||[]).forEach(row=>result.set(String(row.id),row));
+  if(division?.cscId)add(index.byId.get(String(division.cscId)));
+  const code=String(division?.cscStateCode||division?.stateCode||division?.code||"").toUpperCase();
+  if(code)add(index.byCode.get(code));
+  const name=folded(division?.name||"").replace(/\s+state$/,"");
+  if(name)add(index.byName.get(name));
+  return [...result.values()].sort((a,b)=>(b.population||0)-(a.population||0)||a.name.localeCompare(b.name));
+}
+
 function mountForeignStatePlaces(c,s,pack){
   const panel=$("foreignStatePlaces")||$("countryGazetteerPlaces");if(!panel)return;
   const code=s.code||s.id;
-  const stateNameKey=folded(s.name).replace(/\s+state$/,"");
-  const rows=(pack.records||[]).filter(r=>(r.featureClass==="P" || (r.featureClass==="L" && r.featureCode==="LCTY")) && !r.historical && ((s.code && r.admin1Code===code) || (r.admin1Name && folded(r.admin1Name).replace(/\s+state$/,"")===stateNameKey)))
-    .sort((a,b)=>(b.population||0)-(a.population||0)||a.name.localeCompare(b.name));
+  const rows=getGeoNamesPlacesForState(pack,code,s.name);
   const matchingParents=(pack.divisions||[]).filter(d=>d.level===1 && folded(d.name)===folded(s.name));
   const parentCodes=new Set([code,...matchingParents.map(d=>d.code)]);
   const localAreas=(pack.divisions||[]).filter(d=>d.level===2 && parentCodes.has(d.parentCode));
