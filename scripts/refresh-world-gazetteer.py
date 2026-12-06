@@ -180,7 +180,7 @@ def main() -> None:
                     if not item:
                         continue
                     key = item[16]
-                    bucket = key[0] if key and (key[0].isalnum()) else "_"
+                    bucket = key[:2].ljust(2, "_") if key else "__"
                     batch.append((*item, bucket))
                     if len(batch) >= BATCH:
                         db.executemany("INSERT OR REPLACE INTO geo VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", batch)
