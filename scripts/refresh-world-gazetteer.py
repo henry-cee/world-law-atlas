@@ -1,0 +1,298 @@
+#!/usr/bin/env python3
+"""Build worldwide country place packs and prefix-search shards from GeoNames.
+
+GeoNames allCountries.zip is the full daily worldwide gazetteer. This script
+retains populated places (P), administrative divisions (A/ADM*), and named
+localities (L/LCTY), then splits output into compressed country packs and
+small search shards so mobile users load only what they need.
+
+Source data is CC BY 4.0; attribution is embedded in every output manifest.
+"""
+from __future__ import annotations
+
+import gzip
+import json
+import os
+import re
+import shutil
+import sqlite3
+import tempfile
+import urllib.request
+import unicodedata
+import zipfile
+from datetime import datetime, timezone
+from pathlib import Path
+
+BASE = "https://download.geonames.org/export/dump/"
+URLS = {
+    "all": BASE + "allCountries.zip",
+    "admin1": BASE + "admin1CodesASCII.txt",
+    "admin2": BASE + "admin2Codes.txt",
+}
+ROOT = Path("data")
+PACK_DIR = ROOT / "places"
+SEARCH_DIR = ROOT / "place-search"
+ATTRIBUTION = "GeoNames geographical database (www.geonames.org), used under CC BY 4.0."
+LICENSE = "CC-BY-4.0"
+BATCH = 25000
+
+
+def download(url: str, destination: Path) -> None:
+    request = urllib.request.Request(
+        url,
+        headers={"User-Agent": "World-Law-Atlas/1.0 (GeoNames CC-BY-4.0 gazetteer refresh)"},
+    )
+    with urllib.request.urlopen(request, timeout=180) as response, destination.open("wb") as out:
+        shutil.copyfileobj(response, out, length=1024 * 1024)
+
+
+def ascii_key(value: str) -> str:
+    value = unicodedata.normalize("NFKD", value or "")
+    value = value.encode("ascii", "ignore").decode("ascii").lower().strip()
+    value = re.sub(r"[^a-z0-9]+", " ", value).strip()
+    return value
+
+
+def read_admin_table(path: Path, level: int) -> dict[tuple[str, str], dict[str, str]]:
+    result: dict[tuple[str, str], dict[str, str]] = {}
+    with path.open("r", encoding="utf-8") as source:
+        for line in source:
+            fields = line.rstrip("\n").split("\t")
+            if len(fields) < 2:
+                continue
+            parts = fields[0].split(".")
+            if len(parts) < level + 1:
+                continue
+            country_code = parts[0].upper()
+            if len(country_code) != 2:
+                continue
+            code = parts[level]
+            result[(country_code, code)] = {
+                "code": code,
+                "name": fields[1],
+                "asciiName": fields[2] if len(fields) > 2 else fields[1],
+                "geonameId": fields[3] if len(fields) > 3 else None,
+                "parentCode": parts[1] if level == 2 and len(parts) > 2 else None,
+            }
+    return result
+
+
+def decode_geonames(row: list[str], admin1: dict, admin2: dict):
+    if len(row) < 19:
+        return None
+    geoname_id, name, ascii_name = row[0], row[1], row[2]
+    lat, lon = row[4], row[5]
+    feature_class, feature_code, cc = row[6], row[7], row[8].upper()
+    a1, a2, a3, a4 = row[10], row[11], row[12], row[13]
+    population, modified = row[14], row[18]
+    if len(cc) != 2 or not cc.isalpha() or not name:
+        return None
+
+    # Keep all populated-place feature records, first-to-fourth order
+    # administrative features, and explicitly named localities.
+    keep = (
+        feature_class == "P"
+        or (feature_class == "A" and (feature_code.startswith("ADM") or feature_code in {"PCLI", "PCLD"}))
+        or (feature_class == "L" and feature_code == "LCTY")
+    )
+    if not keep:
+        return None
+
+    a1rec = admin1.get((cc, a1), {})
+    a2rec = admin2.get((cc, a2), {})
+    historical = (
+        feature_code.endswith("H")
+        or feature_code in {"PPLQ", "PPLW", "PPLCH", "PCLH"}
+    )
+    return (
+        cc, geoname_id, name, ascii_name or name, feature_class, feature_code,
+        a1 or "", a1rec.get("name", ""), a2 or "", a2rec.get("name", ""),
+        a3 or "", a4 or "",
+        int(population) if population.isdigit() else 0,
+        float(lat) if lat else None, float(lon) if lon else None,
+        int(historical), ascii_key(ascii_name or name),
+    )
+
+
+def row_object(row):
+    return {
+        "id": row[1], "name": row[2], "asciiName": row[3],
+        "featureClass": row[4], "featureCode": row[5],
+        "admin1Code": row[6] or None, "admin1Name": row[7] or None,
+        "admin2Code": row[8] or None, "admin2Name": row[9] or None,
+        "admin3Code": row[10] or None, "admin4Code": row[11] or None,
+        "population": row[12] or None, "lat": row[13], "lon": row[14],
+        "historical": bool(row[15]),
+    }
+
+
+def write_json_gzip(path: Path, writer) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("wb") as raw:
+        with gzip.GzipFile(fileobj=raw, mode="wb", compresslevel=7, mtime=0) as zipped:
+            import io
+            text = io.TextIOWrapper(zipped, encoding="utf-8", write_through=True)
+            writer(text)
+            text.flush()
+            text.detach()
+
+
+def main() -> None:
+    started = datetime.now(timezone.utc)
+    ROOT.mkdir(exist_ok=True)
+    PACK_DIR.mkdir(parents=True, exist_ok=True)
+    SEARCH_DIR.mkdir(parents=True, exist_ok=True)
+
+    with tempfile.TemporaryDirectory(prefix="atlas-geonames-") as temp_name:
+        temp = Path(temp_name)
+        all_zip, a1_path, a2_path = temp / "allCountries.zip", temp / "admin1.txt", temp / "admin2.txt"
+        print("Downloading GeoNames full worldwide gazetteer...")
+        download(URLS["all"], all_zip)
+        download(URLS["admin1"], a1_path)
+        download(URLS["admin2"], a2_path)
+        admin1 = read_admin_table(a1_path, 1)
+        admin2 = read_admin_table(a2_path, 2)
+
+        db_path = temp / "places.sqlite"
+        db = sqlite3.connect(db_path)
+        db.execute("""
+            CREATE TABLE geo (
+                cc TEXT NOT NULL, geoid TEXT PRIMARY KEY, name TEXT NOT NULL,
+                ascii_name TEXT NOT NULL, fc TEXT NOT NULL, fcode TEXT NOT NULL,
+                a1 TEXT, a1name TEXT, a2 TEXT, a2name TEXT, a3 TEXT, a4 TEXT,
+                population INTEGER, lat REAL, lon REAL, historical INTEGER,
+                search_key TEXT NOT NULL, bucket TEXT NOT NULL
+            )
+        """)
+        db.execute("CREATE INDEX geo_country ON geo(cc, fc, a1, a2, search_key)")
+        db.execute("CREATE INDEX geo_bucket ON geo(bucket, search_key)")
+        batch = []
+        with zipfile.ZipFile(all_zip) as archive:
+            txt_name = next((n for n in archive.namelist() if n.endswith(".txt")), None)
+            if not txt_name:
+                raise RuntimeError("GeoNames allCountries.zip has no TXT data file")
+            with archive.open(txt_name) as raw, __import__("io").TextIOWrapper(raw, encoding="utf-8") as source:
+                for line_number, line in enumerate(source, 1):
+                    fields = line.rstrip("\n").split("\t")
+                    item = decode_geonames(fields, admin1, admin2)
+                    if not item:
+                        continue
+                    key = item[16]
+                    bucket = key[0] if key and (key[0].isalnum()) else "_"
+                    batch.append((*item, bucket))
+                    if len(batch) >= BATCH:
+                        db.executemany("INSERT OR REPLACE INTO geo VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", batch)
+                        db.commit()
+                        batch.clear()
+                    if line_number % 1000000 == 0:
+                        print(f"Scanned {line_number:,} source rows...")
+        if batch:
+            db.executemany("INSERT OR REPLACE INTO geo VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", batch)
+            db.commit()
+        total = db.execute("SELECT COUNT(*) FROM geo").fetchone()[0]
+        place_count = db.execute("SELECT COUNT(*) FROM geo WHERE fc='P'").fetchone()[0]
+        countries = [x[0] for x in db.execute("SELECT DISTINCT cc FROM geo ORDER BY cc")]
+        if place_count < 4000000 or len(countries) < 180:
+            raise RuntimeError(f"Gazetteer validation failed: {place_count} populated places across {len(countries)} country codes")
+
+        # Rebuild generated assets only after source download and row-count validation pass.
+        for directory in (PACK_DIR, SEARCH_DIR):
+            for old_file in directory.glob("*.json.gz"):
+                old_file.unlink()
+
+        for cc in countries:
+            divisions = []
+            for code, name, ascii_name, geoid in sorted(
+                [(k[1], v["name"], v["asciiName"], v["geonameId"])
+                 for k, v in admin1.items() if k[0] == cc],
+                key=lambda x: x[1].casefold()
+            ):
+                divisions.append({"level": 1, "code": code, "name": name, "asciiName": ascii_name, "geonameId": geoid})
+            for code, name, ascii_name, geoid, parent in sorted(
+                [(k[1], v["name"], v["asciiName"], v["geonameId"], v["parentCode"])
+                 for k, v in admin2.items() if k[0] == cc],
+                key=lambda x: x[1].casefold()
+            ):
+                divisions.append({"level": 2, "code": code, "name": name, "asciiName": ascii_name, "geonameId": geoid, "parentCode": parent})
+
+            def pack_writer(out, cc=cc, divisions=divisions):
+                header = {
+                    "countryCode": cc, "source": "GeoNames full gazetteer",
+                    "license": LICENSE, "attribution": ATTRIBUTION,
+                    "retrievedAt": started.isoformat(), "divisions": divisions,
+                    "records": []
+                }
+                out.write(json.dumps({k:v for k,v in header.items() if k != "records"}, ensure_ascii=False, separators=(",", ":"))[:-1])
+                out.write(',"records":[')
+                cursor = db.execute(
+                    "SELECT geoid,name,ascii_name,fc,fcode,a1,a1name,a2,a2name,a3,a4,population,lat,lon,historical "
+                    "FROM geo WHERE cc=? ORDER BY fc,fcode,a1,a2,search_key,geoid", (cc,)
+                )
+                first = True
+                for row in cursor:
+                    # Keep the record compact; admin codes and names are retained for hierarchy routing.
+                    rec = {
+                        "id": row[0], "name": row[1], "asciiName": row[2],
+                        "featureClass": row[3], "featureCode": row[4],
+                        "admin1Code": row[5] or None, "admin1Name": row[6] or None,
+                        "admin2Code": row[7] or None, "admin2Name": row[8] or None,
+                        "admin3Code": row[9] or None, "admin4Code": row[10] or None,
+                        "population": row[11] or None, "lat": row[12], "lon": row[13],
+                        "historical": bool(row[14])
+                    }
+                    if not first: out.write(",")
+                    out.write(json.dumps(rec, ensure_ascii=False, separators=(",", ":")))
+                    first = False
+                out.write("]}")
+
+            write_json_gzip(PACK_DIR / f"{cc}.json.gz", pack_writer)
+
+        shard_counts = {}
+        for bucket in list("abcdefghijklmnopqrstuvwxyz0123456789") + ["_"]:
+            count = db.execute("SELECT COUNT(*) FROM geo WHERE bucket=?", (bucket,)).fetchone()[0]
+            if not count:
+                continue
+            shard_counts[bucket] = count
+            def shard_writer(out, bucket=bucket):
+                out.write("[")
+                cursor = db.execute(
+                    "SELECT geoid,name,ascii_name,cc,fc,fcode,a1,a1name,a2,a2name,population,lat,lon,historical "
+                    "FROM geo WHERE bucket=? ORDER BY search_key,geoid", (bucket,)
+                )
+                first = True
+                for row in cursor:
+                    rec = {
+                        "id": row[0], "name": row[1], "asciiName": row[2],
+                        "countryCode": row[3], "featureClass": row[4], "featureCode": row[5],
+                        "admin1Code": row[6] or None, "admin1Name": row[7] or None,
+                        "admin2Code": row[8] or None, "admin2Name": row[9] or None,
+                        "population": row[10] or None, "lat": row[11], "lon": row[12],
+                        "historical": bool(row[13])
+                    }
+                    if not first: out.write(",")
+                    out.write(json.dumps(rec, ensure_ascii=False, separators=(",", ":")))
+                    first = False
+                out.write("]")
+            write_json_gzip(SEARCH_DIR / f"{bucket}.json.gz", shard_writer)
+
+        manifest = {
+            "source": "GeoNames allCountries.zip",
+            "sourceUrl": "https://download.geonames.org/export/dump/",
+            "license": LICENSE,
+            "attribution": ATTRIBUTION,
+            "retrievedAt": started.isoformat(),
+            "scope": "All GeoNames populated-place features (P), administrative divisions (selected A/ADM*), and named localities (L/LCTY).",
+            "completeness": "GeoNames is a community gazetteer and does not warrant completeness. This is a broad global index, not a guarantee that every settlement on Earth is represented.",
+            "records": total,
+            "populatedPlaces": place_count,
+            "countryCodes": len(countries),
+            "searchShards": shard_counts
+        }
+        (SEARCH_DIR / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+        db.close()
+        print(f"Built {total:,} global location records; {place_count:,} populated places; {len(countries)} country codes.")
+        print(f"Generated {len(countries)} country packs and {len(shard_counts)} global search shards.")
+
+
+if __name__ == "__main__":
+    main()
