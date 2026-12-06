@@ -87,6 +87,55 @@ function renderPlacesInState(s,c){
   if(!items.length) return '<h2 class="section-title">Cities & towns</h2><div class="empty-panel"><strong>Populated-place list is not available yet</strong><p>The app will show the licensed populated-place records here after the source refresh succeeds. For now, the state capital and administrative LGAs remain available above.</p></div>';
   return '<h2 class="section-title">Cities & towns</h2><p class="section-description">Populated-place records are sourced from GeoNames cities500 via GISGeeks. This dataset covers places with population of 500 or more and administrative seats; it is not every settlement.</p><div class="subdivision-grid">'+items.map(p=>'<button class="subdivision-card" data-action="open-place" data-id="'+esc(p.id)+'"><strong>'+esc(p.name)+'</strong><small>Populated place · '+esc(p.featureCode||"GeoNames record")+'</small><span class="sub-meta">'+(p.population?'Population: '+Number(p.population).toLocaleString():'Population not stated')+'</span></button>').join("")+'</div>';
 }
+function getAdmin1Divisions(pack){
+  const rows=(pack.divisions||[]).filter(x=>x.level===1 && x.code && x.code!=="00");
+  if(rows.length)return rows;
+  const seen=new Map();
+  (pack.records||[]).forEach(r=>{if(r.admin1Code&&r.admin1Name)seen.set(r.admin1Code,{code:r.admin1Code,name:r.admin1Name,level:1});});
+  return [...seen.values()].sort((a,b)=>a.name.localeCompare(b.name));
+}
+function mountForeignAdminPanel(c,pack){
+  const panel=$("foreignAdminPanel");if(!panel)return;
+  const divisions=getAdmin1Divisions(pack);
+  const count=(pack.records||[]).filter(r=>r.featureClass==="P"&&!r.historical).length;
+  if(!divisions.length){
+    panel.innerHTML='<div class="empty-panel"><strong>No first-level subdivisions were supplied for this country.</strong><p>The location pack includes '+count.toLocaleString()+' populated-place records. Use the worldwide search to find a place by name.</p></div>';
+    return;
+  }
+  panel.innerHTML='<h2 class="section-title">Choose a state, province or region</h2><p class="section-description">'+divisions.length+' first-level administrative divisions · '+count.toLocaleString()+' populated-place records in this country</p><div class="selector-panel"><label><span>STATE / PROVINCE / REGION</span><select id="foreignStateSelect"><option value="">Select a division</option>'+divisions.map(d=>'<option value="'+esc(d.code)+'">'+esc(d.name)+'</option>').join("")+'</select></label><button class="primary-button" id="openForeignState">Open division →</button></div><div class="subdivision-grid">'+divisions.map(d=>'<button class="subdivision-card" data-foreign-state="'+esc(d.code)+'"><strong>'+esc(d.name)+'</strong><small>First-level administrative division</small><span class="sub-meta">Explore cities and local places →</span></button>').join("")+'</div>';
+  const open=code=>{const d=divisions.find(x=>x.code===code);if(d)openState(c,{id:d.code,code:d.code,name:d.name,geonameId:d.geonameId||null});};
+  panel.querySelector("#openForeignState").addEventListener("click",()=>{const select=panel.querySelector("#foreignStateSelect");if(select.value)open(select.value);else toast("Select a state or province first.");});
+  panel.querySelectorAll("[data-foreign-state]").forEach(b=>b.addEventListener("click",()=>open(b.dataset.foreignState)));
+}
+function mountForeignStatePlaces(c,s,pack){
+  const panel=$("foreignStatePlaces");if(!panel)return;
+  const code=s.code||s.id;
+  const rows=(pack.records||[]).filter(r=>r.featureClass==="P" && r.admin1Code===code && !r.historical)
+    .sort((a,b)=>(b.population||0)-(a.population||0)||a.name.localeCompare(b.name));
+  const localAreas=(pack.divisions||[]).filter(d=>d.level===2 && d.parentCode===code);
+  let limit=80, query="";
+  function draw(){
+    const q=folded(query);
+    const filtered=q?rows.filter(r=>folded(r.name).includes(q)||folded(r.asciiName).includes(q)||folded(r.admin2Name).includes(q)):rows;
+    const shown=filtered.slice(0,limit);
+    panel.innerHTML='<h2 class="section-title">Cities, towns and populated places</h2><p class="section-description">'+rows.length.toLocaleString()+' GeoNames populated-place records assigned to '+esc(s.name)+'. Historical and abandoned records are excluded from this list.</p><div class="directory-search" style="margin:12px 0"><span>⌕</span><input id="foreignPlaceFilter" type="search" placeholder="Filter places in '+esc(s.name)+'…" value="'+esc(query)+'"></div>'+
+      (localAreas.length?'<h3 class="section-title">Second-level administrative areas</h3><div class="subdivision-grid">'+localAreas.map(d=>'<button class="subdivision-card" data-foreign-admin2="'+esc(d.code)+'"><strong>'+esc(d.name)+'</strong><small>Administrative area</small></button>').join("")+'</div>':'')+
+      '<div class="continent-title"><span class="step-kicker">POPULATED PLACES</span><span class="muted-small">Showing '+shown.length.toLocaleString()+' of '+filtered.length.toLocaleString()+'</span></div>'+
+      (shown.length?'<div class="subdivision-grid">'+shown.map(r=>'<button class="subdivision-card" data-world-place="'+esc(r.id)+'"><strong>'+esc(r.name)+'</strong><small>'+esc(r.admin2Name||r.featureCode||"Populated place")+'</small><span class="sub-meta">'+(r.population?'Population: '+Number(r.population).toLocaleString():'Population not stated')+'</span></button>').join("")+'</div>':'<div class="empty-panel"><strong>No matching places in this division</strong><p>Try a different spelling or use the global search bar.</p></div>')+
+      (shown.length<filtered.length?'<div style="text-align:center;margin:18px 0"><button class="outline-button" id="loadMorePlaces">Load more places</button></div>':'');
+    panel.querySelector("#foreignPlaceFilter")?.addEventListener("input",e=>{query=e.target.value;limit=80;draw();const input=panel.querySelector("#foreignPlaceFilter");input.focus();input.setSelectionRange(input.value.length,input.value.length);});
+    panel.querySelector("#loadMorePlaces")?.addEventListener("click",()=>{limit+=80;draw();});
+    panel.querySelectorAll("[data-world-place]").forEach(b=>b.addEventListener("click",()=>{
+      const place=rows.find(r=>String(r.id)===b.dataset.worldPlace);if(place)openPlace(c,{id:code,code,name:s.name},place);
+    }));
+    panel.querySelectorAll("[data-foreign-admin2]").forEach(b=>b.addEventListener("click",()=>{
+      const area=localAreas.find(d=>d.code===b.dataset.foreignAdmin2);if(!area)return;
+      const record={id:area.geonameId||area.code,name:area.name,asciiName:area.asciiName,featureClass:"A",featureCode:"ADM2",admin1Code:code,admin1Name:s.name,admin2Code:area.code,admin2Name:area.name};
+      openPlace(c,{id:code,code,name:s.name},record);
+    }));
+  }
+  draw();
+}
 function renderLocation(){
   const p=S.pageData, c=p.country || country("NG"), root=$("page-location");
   if(!c){home();return;}
