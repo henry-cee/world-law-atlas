@@ -7,7 +7,7 @@ const stateById = id => S.ng && S.ng.states.find(x => x.id === id);
 const folded = value => String(value || "").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().trim();
 function searchBucket(query) {
   const key=folded(query).replace(/^[^a-z0-9]+/,"");
-  return key ? key[0] : "_";
+  return key ? key.slice(0,2).padEnd(2,"_") : "__";
 }
 async function fetchGzipJson(path) {
   const response=await fetch(path,{cache:"force-cache"});
