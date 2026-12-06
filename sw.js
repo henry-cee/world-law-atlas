@@ -1,10 +1,10 @@
 const CACHE_PREFIX = "world-law-atlas-shell-";
-const CACHE_NAME = CACHE_PREFIX + "v2";
+const CACHE_NAME = CACHE_PREFIX + "v3";
 const APP_FILES = [
   "./",
   "./index.html",
-  "./styles.css",
-  "./app.js",
+  "./styles.css?v=3",
+  "./app.js?v=3",
   "./manifest.webmanifest",
   "./icon.svg",
   "./data/world-jurisdictions.json",
@@ -37,22 +37,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  if (request.mode === "navigate") {
-    event.respondWith(
-      fetch(new Request(request, { cache: "no-store" }))
-        .then((response) => {
-          if (response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put("./index.html", copy));
-          }
-          return response;
-        })
-        .catch(async () => (await caches.match("./index.html")) || Response.error())
-    );
-    return;
-  }
-
-  // Network first prevents an installed PWA from serving outdated JavaScript or CSS.
+  // Network-first means users get new shared data and assets without reinstalling.
   event.respondWith(
     fetch(new Request(request, { cache: "no-store" }))
       .then((response) => {
