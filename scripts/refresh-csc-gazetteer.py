@@ -143,6 +143,17 @@ def search_bucket(value: str) -> str:
     return key[:3].ljust(3, "_") if key else "___"
 
 
+def needs_native_search_shard(row: dict) -> bool:
+    """Index non-Latin native names and translations in the shared native-script shard."""
+    if search_bucket(row.get("name") or "") == "___":
+        return False
+    candidates = [row.get("native")]
+    translations = row.get("translations") or {}
+    if isinstance(translations, dict):
+        candidates.extend(translations.values())
+    return any(value and not ascii_name(str(value)) for value in candidates)
+
+
 def clean_translations(value) -> dict:
     if not isinstance(value, dict):
         return {}
@@ -385,8 +396,7 @@ def main() -> None:
         for row in rows:
             record = make_search_record(row, record_type, release_version)
             search_shards[search_bucket(row["name"])].append(record)
-            native = row.get("native")
-            if native and not ascii_name(native) and native != row["name"] and search_bucket(row["name"]) != "___":
+            if needs_native_search_shard(row):
                 native_shard_records.append(record)
             index_counts[INDEX_COUNT_KEYS[record_type]] += 1
 
