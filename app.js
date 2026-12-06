@@ -330,8 +330,8 @@ async function fillCities(id){
     let division,rows;
     if(code==="NG"){
       division=stateById(id);
-      const key=folded(division?.name||"").replace(/\\s+state$/,"");
-      rows=(pack.records||[]).filter(r=>(r.featureClass==="P" || (r.featureClass==="L"&&r.featureCode==="LCTY"))&&!r.historical&&r.admin1Name&&folded(r.admin1Name).replace(/\\s+state$/,"")===key);
+      const key=folded(division?.name||"").replace(/\s+state$/,"");
+      rows=(pack.records||[]).filter(r=>(r.featureClass==="P" || (r.featureClass==="L"&&r.featureCode==="LCTY"))&&!r.historical&&r.admin1Name&&folded(r.admin1Name).replace(/\s+state$/,"")===key);
     }else{
       division=getAdmin1Divisions(pack).find(d=>d.code===id);
       rows=(pack.records||[]).filter(r=>(r.featureClass==="P" || (r.featureClass==="L"&&r.featureCode==="LCTY"))&&!r.historical&&r.admin1Code===id);
@@ -436,7 +436,7 @@ function worldRecordCandidate(row){
   let state=null;
   if(row.admin1Name){
     if(c.alpha2==="NG" && S.ng){
-      const key=folded(row.admin1Name).replace(/\\s+state$/,"");
+      const key=folded(row.admin1Name).replace(/\s+state$/,"");
       state=S.ng.states.find(x=>folded(x.name)===key)||{id:row.admin1Code||row.id,name:row.admin1Name,code:row.admin1Code||"",countryCode:row.countryCode};
     }else{
       state={id:row.admin1Code||row.id,name:row.admin1Name,code:row.admin1Code||"",countryCode:row.countryCode};
@@ -475,7 +475,7 @@ function chooseResult(x){
   else if(x.type==="place")openPlace(x.country,x.state,x.place);
   else if(x.type==="world-state"){
     if(x.country.alpha2==="NG"){
-      const matched=S.ng?.states.find(s=>folded(s.name)===folded(x.name).replace(/\\s+state$/,"") || folded(s.name)===folded(x.state?.name||"").replace(/\\s+state$/,""));
+      const matched=S.ng?.states.find(s=>folded(s.name)===folded(x.name).replace(/\s+state$/,"") || folded(s.name)===folded(x.state?.name||"").replace(/\s+state$/,""));
       if(matched)openState(x.country,matched);else openPlace(x.country,x.state,x.place);
     }else{
       loadCountryPack(x.country.alpha2).then(pack=>{
