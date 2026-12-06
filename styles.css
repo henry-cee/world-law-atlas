@@ -19,3 +19,55 @@ main{min-height:calc(100vh - 125px);padding-bottom:98px}.page{display:none;min-h
 .capital-card{display:block;width:min(100%,380px);margin:0 0 12px}.capital-card strong{font-size:11px}.capital-card .sub-meta{display:block}
 .global-finder-inner input{width:100%}.global-finder-inner:focus-within{border-color:rgba(184,137,75,.65);box-shadow:0 0 0 3px rgba(232,185,108,.10)}
 @media(max-width:780px){.history-row .history-delete{height:35px}.chat-sidebar{padding-top:calc(17px + env(safe-area-inset-top));padding-bottom:calc(15px + env(safe-area-inset-bottom))}}
+
+/* Mobile layout hardening and Android text autosizing protection */
+html{
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+  overflow-x:hidden;
+}
+body{
+  width:100%;
+  min-width:320px;
+  overflow-x:hidden;
+}
+.site-header,.global-finder,.global-finder-inner,.home-wrap,.location-picker,.chat-app,.chat-main{
+  min-width:0;
+  max-width:100%;
+}
+.brand{flex:0 1 auto;min-width:0;max-width:calc(100% - 52px)}
+.brand-copy{min-width:0;overflow:hidden}
+.brand-copy strong,.brand-copy small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.header-actions{flex:0 0 auto}
+.global-finder-inner input{display:block;flex:1 1 auto;width:0;min-width:0}
+.picker-grid{min-width:0}
+.picker-field{width:100%;min-width:0}
+.picker-field>span{display:block;line-height:1.35;overflow-wrap:anywhere}
+.picker-field select{display:block;width:100%;min-width:0;max-width:100%}
+.picker-foot>span{min-width:0;overflow-wrap:anywhere}
+.location-picker{isolation:isolate}
+.location-picker:before{pointer-events:none;z-index:-1}
+@media(max-width:780px){
+  .header-tag{display:none!important}
+  .site-header{gap:10px}
+  .brand{max-width:calc(100% - 48px)}
+  .brand-copy strong{font-size:10px;letter-spacing:.085em}
+  .brand-copy small{font-size:6px;letter-spacing:.105em}
+  .global-finder-inner{gap:8px;padding:0 11px}
+  .global-finder-inner input{font-size:11px}
+  .picker-grid{grid-template-columns:1fr!important}
+  .picker-field select{height:46px}
+  .picker-heading{gap:8px}
+  .picker-foot{align-items:stretch}
+  .picker-foot .primary-button{width:100%}
+  .continent-title{align-items:flex-start}
+  .continent-title .muted-small{text-align:right;max-width:48%;line-height:1.5}
+}
+@media(max-width:390px){
+  .brand-copy strong{font-size:9px}
+  .global-finder-inner{padding:0 8px;gap:7px}
+  .finder-icon{font-size:21px}
+  .global-finder input{font-size:10px}
+  .home-wrap{padding-left:13px;padding-right:13px}
+  .location-picker{padding:17px 12px 14px}
+}
