@@ -103,8 +103,23 @@ jobs:
             exit 0
           fi
           git commit -m "Refresh worldwide geographic sources [skip place refresh]"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          # Interface commits can land while the multi-source import is running.
+          # Rebase and retry the generated-data commit if main advances before the push.
+          pushed=false
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              pushed=true
+              break
+            fi
+            git rebase --abort || true
+            sleep $((attempt * 5))
+          done
+          if [ "$pushed" != "true" ]; then
+            echo "::error::Could not publish validated location data after five push attempts."
+            exit 1
+          fi
       - name: Record source refresh result
         if: always()
         run: |
