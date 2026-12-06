@@ -83,9 +83,7 @@ function renderStateList(c){
   return '<h2 class="section-title">Choose a state or territory</h2><div class="selector-panel"><label><span>STATE / FCT</span><select id="countryStateSelect"><option value="">Select a state</option>'+S.ng.states.map(s=>'<option value="'+esc(s.id)+'">'+esc(s.name)+'</option>').join("")+'</select></label><button class="primary-button" data-action="selected-state">Open state →</button></div><div class="subdivision-grid">'+S.ng.states.map(s=>'<button class="subdivision-card" data-action="open-state" data-id="'+esc(s.id)+'"><strong>'+esc(s.name)+'</strong><small>'+(s.name==="Federal Capital Territory"?"Federal Capital Territory":"State")+' · Capital: '+esc(s.capital)+'</small><span class="sub-meta">'+s.lgas.length+' LGAs</span></button>').join("")+'</div>';
 }
 function renderPlacesInState(s,c){
-  const items=S.places.filter(p=>p.state && p.state.toLowerCase().trim()===s.name.toLowerCase().trim()).sort((a,b)=>(b.population||0)-(a.population||0));
-  if(!items.length) return '<h2 class="section-title">Cities & towns</h2><div class="empty-panel"><strong>Populated-place list is not available yet</strong><p>The app will show the licensed populated-place records here after the source refresh succeeds. For now, the state capital and administrative LGAs remain available above.</p></div>';
-  return '<h2 class="section-title">Cities & towns</h2><p class="section-description">Populated-place records are sourced from GeoNames cities500 via GISGeeks. This dataset covers places with population of 500 or more and administrative seats; it is not every settlement.</p><div class="subdivision-grid">'+items.map(p=>'<button class="subdivision-card" data-action="open-place" data-id="'+esc(p.id)+'"><strong>'+esc(p.name)+'</strong><small>Populated place · '+esc(p.featureCode||"GeoNames record")+'</small><span class="sub-meta">'+(p.population?'Population: '+Number(p.population).toLocaleString():'Population not stated')+'</span></button>').join("")+'</div>';
+  return '<div id="countryGazetteerPlaces"><div class="empty-panel"><strong>Loading the full populated-place index…</strong><p>All matching GeoNames records for '+esc(s.name)+' will appear here with search and pagination.</p></div></div>';
 }
 function getAdmin1Divisions(pack){
   const rows=(pack.divisions||[]).filter(x=>x.level===1 && x.code && x.code!=="00");
@@ -110,7 +108,8 @@ function mountForeignAdminPanel(c,pack){
 function mountForeignStatePlaces(c,s,pack){
   const panel=$("foreignStatePlaces");if(!panel)return;
   const code=s.code||s.id;
-  const rows=(pack.records||[]).filter(r=>r.featureClass==="P" && r.admin1Code===code && !r.historical)
+  const stateNameKey=folded(s.name).replace(/\s+state$/,"");
+  const rows=(pack.records||[]).filter(r=>r.featureClass==="P" && !r.historical && ((s.code && r.admin1Code===code) || (r.admin1Name && folded(r.admin1Name).replace(/\s+state$/,"")===stateNameKey)))
     .sort((a,b)=>(b.population||0)-(a.population||0)||a.name.localeCompare(b.name));
   const localAreas=(pack.divisions||[]).filter(d=>d.level===2 && d.parentCode===code);
   let limit=80, query="";
@@ -173,8 +172,8 @@ function renderLocation(){
     const s=p.state, place=p.place;
     if(s) bc.push({name:s.name,action:"open-state",id:s.id});
     bc.push({name:place.name});
-    h=hero("POPULATED PLACE",place.name,"A named populated place in "+(s?s.name+", ":"")+c.name+". The record is sourced from the GeoNames populated-places extract.",c.flag,[s?s.name:"Nigeria",place.featureCode||"Populated place"]);
-    body='<h2 class="section-title">Place record</h2><div class="detail-list"><div class="detail-row"><span>Country</span><span>'+esc(c.name)+'</span></div><div class="detail-row"><span>State / region</span><span>'+esc(s?s.name:(place.state||"Not matched"))+'</span></div><div class="detail-row"><span>Local Government Area</span><span>'+esc(place.lga||"Not supplied")+'</span></div><div class="detail-row"><span>Population</span><span>'+(place.population?Number(place.population).toLocaleString():"Not stated")+'</span></div><div class="detail-row"><span>Coordinates</span><span>'+(place.lat&&place.lon?esc(place.lat+", "+place.lon):"Not supplied")+'</span></div><div class="detail-row"><span>GeoNames ID</span><span>'+esc(place.id||"Not supplied")+'</span></div></div>'+notice("Populated-place records describe named settlements and administrative seats. They do not establish local laws or municipal boundaries.","Geographic record note");
+    h=hero(place.featureClass==="A"?"ADMINISTRATIVE AREA":"POPULATED PLACE",place.name,"A geographic record in "+(s?s.name+", ":"")+c.name+". Source: the GeoNames full worldwide gazetteer.",c.flag,[s?s.name:(place.admin1Name||"Administrative area"),place.featureCode||"Geographic record"]);
+    body='<h2 class="section-title">Location record</h2><div class="detail-list"><div class="detail-row"><span>Country</span><span>'+esc(c.name)+'</span></div><div class="detail-row"><span>State / region</span><span>'+esc(s?s.name:(place.admin1Name||"Not matched"))+'</span></div><div class="detail-row"><span>Local administrative area</span><span>'+esc(place.admin2Name||place.lga||"Not supplied")+'</span></div><div class="detail-row"><span>Feature type</span><span>'+esc(place.featureCode||"Not supplied")+'</span></div><div class="detail-row"><span>Population</span><span>'+(place.population?Number(place.population).toLocaleString():"Not stated")+'</span></div><div class="detail-row"><span>Coordinates</span><span>'+(place.lat&&place.lon?esc(place.lat+", "+place.lon):"Not supplied")+'</span></div><div class="detail-row"><span>GeoNames ID</span><span>'+esc(place.id||"Not supplied")+'</span></div><div class="detail-row"><span>Record status</span><span>'+(place.historical?"Historical / inactive record":"Current gazetteer record")+'</span></div></div>'+notice("Geographic records help identify places. They do not prove a location's legal boundaries or which local laws apply.","Geographic record note");
   } else if(p.type==="lga"){
     const s=p.state,l=p.lga, wards=l.wards||[]; bc.push({name:s.name,action:"open-state",id:s.id},{name:l.name});
     h=hero("LOCAL GOVERNMENT AREA",l.name,"A Local Government Area in "+s.name+", "+c.name+". Explore the ward-level areas recorded under this LGA.",c.flag,[s.name,wards.length+" wards"]);
