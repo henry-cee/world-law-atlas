@@ -39,3 +39,15 @@ World Law Atlas separates geographic navigation datasets from legal documents. A
 - Country, subnational and populated-place navigation coverage is distinct from legal-document coverage.
 - No legal document should be labelled current or verified until its official source, jurisdiction, effective date, legal status and version have been checked.
 - Place datasets have different scopes and thresholds. A populated-place extract is not an exhaustive register of every inhabited location.
+
+
+## Worldwide gazetteer and administrative divisions
+
+- **Datasets:** `data/places/{ISO2}.json.gz` country packs and `data/place-search/{prefix}.json.gz` global search shards, built by `scripts/refresh-world-gazetteer.py`.
+- **Source:** [GeoNames full worldwide gazetteer](https://www.geonames.org/export/) — official daily `allCountries.zip`, plus `admin1CodesASCII.txt` and `admin2Codes.txt` from the [GeoNames export server](https://download.geonames.org/export/dump/).
+- **Scope:** all GeoNames populated-place records (feature class P), selected administrative features (A/ADM*), and named localities (L/LCTY). This includes substantially more than the cities500 population-threshold extract.
+- **Licence and attribution:** CC BY 4.0. Attribution: **GeoNames geographical database (www.geonames.org), used under CC BY 4.0.** The official readme says the data is supplied as-is without warranty or representation of accuracy, timeliness or completeness. See the [official GeoNames readme](https://download.geonames.org/export/dump/readme.txt) and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- **App delivery:** records are partitioned into compressed per-country packs and two-character search shards. The app fetches the relevant country pack when a country is opened and the matching search shard as a query is typed, avoiding an upfront download of the entire world dataset.
+- **Coverage policy:** this is a broad global gazetteer of named features present in GeoNames, not a guarantee that every settlement, neighbourhood, locality or locally named place on Earth is represented. GeoNames itself explicitly disclaims completeness. Users can report missing locations for future source review.
+- **Legal distinction:** geographical features and administrative names are not legal documents and do not establish jurisdiction, boundaries, legal status or applicable laws. Legal content must be researched and verified separately.
+
