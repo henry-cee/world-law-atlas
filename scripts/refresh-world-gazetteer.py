@@ -217,6 +217,35 @@ def main() -> None:
             ):
                 divisions.append({"level": 2, "code": code, "name": name, "asciiName": ascii_name, "geonameId": geoid, "parentCode": parent})
 
+            # GeoNames stores admin3 and admin4 codes directly in allCountries.
+            # Their official names are the corresponding ADM3 / ADM4 feature rows.
+            for level, feature_code, code_index in ((3, "ADM3", 5), (4, "ADM4", 6)):
+                cursor = db.execute(
+                    "SELECT geoid,name,ascii_name,a1,a2,a3,a4 FROM geo "
+                    "WHERE cc=? AND fc='A' AND fcode=? ORDER BY search_key,geoid",
+                    (cc, feature_code)
+                )
+                for geoid, name, ascii_name, a1, a2, a3, a4 in cursor:
+                    codes = [a1, a2, a3, a4]
+                    own_code = codes[level - 1]
+                    if not own_code:
+                        continue
+                    full_code = ".".join(x for x in codes[:level] if x)
+                    parent_code = ".".join(x for x in codes[:level - 1] if x)
+                    if not full_code or not parent_code:
+                        continue
+                    divisions.append({
+                        "level": level,
+                        "code": full_code,
+                        "shortCode": own_code,
+                        "name": name,
+                        "asciiName": ascii_name,
+                        "geonameId": geoid,
+                        "parentCode": parent_code
+                    })
+
+            divisions.sort(key=lambda d: (d["level"], d.get("parentCode", ""), d["name"].casefold()))
+
             def pack_writer(out, cc=cc, divisions=divisions):
                 header = {
                     "countryCode": cc, "source": "GeoNames full gazetteer",
