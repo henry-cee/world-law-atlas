@@ -1,6 +1,6 @@
 
 const $ = id => document.getElementById(id);
-const S = { countries: [], ng: null, places: [], worldManifest: null, index: [], searchShards: {}, boundarySearchShards: {}, cscSearchShards: {}, aliasSearchShards: {}, searchCandidates: [], countryPacks: {}, loadingCountryPacks: {}, legalRegistry: {schemaVersion:1,jurisdictions:[]}, page: "home", stack: [], chats: [], activeChat: null, theme: "system" };
+const S = { countries: [], ng: null, places: [], worldManifest: null, index: [], searchShards: {}, boundarySearchShards: {}, cscSearchShards: {}, aliasSearchShards: {}, searchCandidates: [], countryPacks: {}, loadingCountryPacks: {}, countryAdminIndexes: {}, loadingCountryAdminIndexes: {}, countrySupplementalPacks: {}, loadingCountrySupplementalPacks: {}, stateLookupSequence: 0, legalRegistry: {schemaVersion:1,jurisdictions:[]}, page: "home", stack: [], chats: [], activeChat: null, theme: "system" };
 const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const country = code => S.countries.find(x => x.alpha2 === code);
 const stateById = id => S.ng && S.ng.states.find(x => x.id === id);
@@ -32,8 +32,55 @@ async function loadCountryPack(code) {
   if(!S.loadingCountryPacks) S.loadingCountryPacks={};
   if(!S.loadingCountryPacks[code]){
     S.loadingCountryPacks[code]=(async()=>{
-      const [pack,boundaries,csc]=await Promise.all([
-        fetchGzipJson("./data/places/"+code+".json.gz"),
+      const pack=await fetchGzipJson("./data/places/"+code+".json.gz");
+      pack.adminBoundaryLayers=[];
+      pack.csc={states:[],counties:[],cities:[],source:"Countries States Cities Database"};
+      S.countryPacks[code]=pack;
+      attachCountrySupplemental(code);
+      return pack;
+    })().finally(()=>{delete S.loadingCountryPacks[code];});
+  }
+  return await S.loadingCountryPacks[code];
+}
+async function loadCountryAdminIndex(code) {
+  if(S.countryAdminIndexes[code]) return S.countryAdminIndexes[code];
+  if(!S.loadingCountryAdminIndexes) S.loadingCountryAdminIndexes={};
+  if(!S.loadingCountryAdminIndexes[code]){
+    S.loadingCountryAdminIndexes[code]=(async()=>{
+      try{
+        return await fetchGzipJson("./data/admin1/"+code+".json.gz");
+      }catch(error){
+        // Compatibility fallback for older snapshots without compact ADM1 indexes.
+        const pack=await loadCountryPack(code);
+        return {
+          countryCode:code,
+          divisions:(pack.divisions||[]).filter(row=>Number(row.level)===1),
+          populatedPlaces:(pack.records||[]).filter(row=>row.featureClass==="P"&&!row.historical).length,
+          localities:(pack.records||[]).filter(row=>row.featureClass==="L"&&row.featureCode==="LCTY"&&!row.historical).length,
+          recordCount:(pack.records||[]).length,
+          source:"GeoNames country-pack fallback"
+        };
+      }
+    })().then(index=>(S.countryAdminIndexes[code]=index))
+      .finally(()=>{delete S.loadingCountryAdminIndexes[code];});
+  }
+  return await S.loadingCountryAdminIndexes[code];
+}
+function attachCountrySupplemental(code) {
+  const pack=S.countryPacks[code],extra=S.countrySupplementalPacks[code];
+  if(!pack||!extra)return pack||null;
+  pack.adminBoundaryLayers=extra.adminBoundaryLayers;
+  pack.csc=extra.csc;
+  delete pack._placesByAdmin1;
+  delete pack._cscStatePlaceIndex;
+  return pack;
+}
+async function loadCountrySupplemental(code) {
+  if(S.countrySupplementalPacks[code]) return S.countrySupplementalPacks[code];
+  if(!S.loadingCountrySupplementalPacks) S.loadingCountrySupplementalPacks={};
+  if(!S.loadingCountrySupplementalPacks[code]){
+    S.loadingCountrySupplementalPacks[code]=(async()=>{
+      const [boundaries,csc]=await Promise.all([
         fetchGzipJson("./data/admin-boundaries/"+code+".json.gz").catch(error=>{
           console.info("No supplementary administrative boundary pack for "+code,error);
           return {layers:[]};
@@ -43,13 +90,26 @@ async function loadCountryPack(code) {
           return {states:[],counties:[],cities:[],source:"Countries States Cities Database"};
         })
       ]);
-      pack.adminBoundaryLayers=Array.isArray(boundaries.layers)?boundaries.layers:[];
-      pack.csc=csc;
-      S.countryPacks[code]=pack;
-      return pack;
-    })().finally(()=>{delete S.loadingCountryPacks[code];});
+      const extra={
+        adminBoundaryLayers:Array.isArray(boundaries.layers)?boundaries.layers:[],
+        csc:csc||{states:[],counties:[],cities:[],source:"Countries States Cities Database"}
+      };
+      S.countrySupplementalPacks[code]=extra;
+      attachCountrySupplemental(code);
+      return extra;
+    })().finally(()=>{delete S.loadingCountrySupplementalPacks[code];});
   }
-  return await S.loadingCountryPacks[code];
+  return await S.loadingCountrySupplementalPacks[code];
+}
+function getCountryAdminDivisions(code,indexOverride) {
+  const index=indexOverride||S.countryAdminIndexes[code]||{divisions:[]};
+  const extra=S.countrySupplementalPacks[code]||{};
+  return getAdmin1Divisions({
+    divisions:index.divisions||[],
+    records:[],
+    adminBoundaryLayers:extra.adminBoundaryLayers||[],
+    csc:extra.csc||{states:[]}
+  });
 }
 async function loadSearchShard(query) {
   const key=searchBucket(query);
@@ -172,47 +232,56 @@ function renderPlacesInState(s,c){
   return '<div id="countryGazetteerPlaces"><div class="empty-panel"><strong>Loading the full populated-place index…</strong><p>All matching GeoNames records for '+esc(s.name)+' will appear here with search and pagination.</p></div></div>';
 }
 function getAdmin1Divisions(pack){
-  let rows=(pack.divisions||[]).filter(x=>x.level===1 && x.code && x.code!=="00").map(x=>({...x}));
+  let rows=(pack.divisions||[]).filter(x=>Number(x.level)===1 && x.code && x.code!=="00").map(x=>({...x}));
   if(!rows.length){
     const seen=new Map();
-    (pack.records||[]).forEach(r=>{if(r.admin1Code&&r.admin1Name)seen.set(r.admin1Code,{code:r.admin1Code,name:r.admin1Name,asciiName:r.admin1Name,level:1});});
+    (pack.records||[]).forEach(r=>{
+      if(r.admin1Code&&r.admin1Name)seen.set(r.admin1Code,{code:r.admin1Code,name:r.admin1Name,asciiName:r.admin1Name,level:1});
+    });
     rows=[...seen.values()];
   }
-  const boundaryLayers=(pack.adminBoundaryLayers||[]).filter(layer=>Number(layer.level)===1);
-  for(const layer of boundaryLayers){
+  const byName=new Map(),byCode=new Map();
+  const register=row=>{
+    byName.set(folded(row.name),row);
+    [row.code,row.shortCode,row.iso3166_2].forEach(value=>{
+      if(!value)return;
+      const key=String(value).toUpperCase();
+      byCode.set(key,row);
+      const suffix=key.split("-").pop();
+      if(suffix)byCode.set(suffix,row);
+    });
+  };
+  rows.forEach(register);
+  for(const layer of (pack.adminBoundaryLayers||[]).filter(item=>Number(item.level)===1)){
     for(const unit of (layer.units||[])){
       const name=String(unit.name||"").trim();
       if(!name)continue;
-      const existing=rows.find(row=>folded(row.name)===folded(name));
+      const existing=byName.get(folded(name));
       if(existing){
         existing.geoBoundarySource=layer.boundarySource||"geoBoundaries gbOpen";
         existing.geoBoundaryLicense=layer.boundaryLicense||"Not stated by source";
         existing.geoBoundaryYear=layer.boundaryYearRepresented||null;
         existing.geoBoundaryId=unit.id;
-        continue;
+      }else{
+        const row={
+          level:1,code:"GB:"+unit.id,shortCode:unit.iso||unit.id,
+          name,asciiName:unit.asciiName||name,geonameId:null,
+          externalSource:"geoBoundaries gbOpen",geoBoundaryId:unit.id,
+          geoBoundarySource:layer.boundarySource||null,
+          geoBoundaryLicense:layer.boundaryLicense||"Not stated by source",
+          geoBoundaryYear:layer.boundaryYearRepresented||null
+        };
+        rows.push(row);register(row);
       }
-      rows.push({
-        level:1,
-        code:"GB:"+unit.id,
-        shortCode:unit.iso||unit.id,
-        name,
-        asciiName:unit.asciiName||name,
-        geonameId:null,
-        externalSource:"geoBoundaries gbOpen",
-        geoBoundaryId:unit.id,
-        geoBoundarySource:layer.boundarySource||null,
-        geoBoundaryLicense:layer.boundaryLicense||"Not stated by source",
-        geoBoundaryYear:layer.boundaryYearRepresented||null
-      });
     }
   }
-  for(const row of (pack.csc?.states||[]).filter(item=>Number(item.level||1)===1)){
-    const code="CSC:"+String(row.id);
+  for(const row of (pack.csc?.states||[])){
+    if(Number(row.level||1)!==1)continue;
     const isoSuffix=String(row.iso3166_2||"").split("-").pop().toUpperCase();
     const stateCode=String(row.stateCode||"").toUpperCase();
-    const existing=rows.find(item=>folded(item.name)===folded(row.name) ||
-      (isoSuffix && [item.code,item.shortCode].some(value=>String(value||"").toUpperCase()===isoSuffix)) ||
-      (stateCode && [item.code,item.shortCode].some(value=>String(value||"").toUpperCase()===stateCode)));
+    const existing=byName.get(folded(row.name))||
+      (isoSuffix?byCode.get(isoSuffix):null)||
+      (stateCode?byCode.get(stateCode):null);
     if(existing){
       existing.cscId=row.id;
       existing.cscStateCode=row.stateCode||null;
@@ -220,14 +289,15 @@ function getAdmin1Divisions(pack){
       existing.cscNative=row.native||null;
       existing.cscSourceVersion=pack.csc.sourceVersion||null;
     }else{
-      rows.push({
-        level:1,code,shortCode:row.stateCode||row.iso3166_2||code,
+      const division={
+        level:1,code:"CSC:"+String(row.id),shortCode:row.stateCode||row.iso3166_2||("CSC:"+String(row.id)),
         name:row.name,asciiName:row.name,geonameId:null,
         cscId:row.id,cscStateCode:row.stateCode||null,
         iso3166_2:row.iso3166_2||null,cscNative:row.native||null,
         externalSource:"Countries States Cities Database",
         cscSourceVersion:pack.csc.sourceVersion||null
-      });
+      };
+      rows.push(division);register(division);
     }
   }
   return rows.sort((a,b)=>a.name.localeCompare(b.name));
@@ -235,7 +305,7 @@ function getAdmin1Divisions(pack){
 function mountForeignAdminPanel(c,pack){
   const panel=$("foreignAdminPanel");if(!panel)return;
   const divisions=getAdmin1Divisions(pack);
-  const count=(pack.records||[]).filter(r=>r.featureClass==="P"&&!r.historical).length;
+  const count=Number(pack.populatedPlaces ?? (pack.records||[]).filter(r=>r.featureClass==="P"&&!r.historical).length);
   if(!divisions.length){
     panel.innerHTML='<div class="empty-panel"><strong>No first-level subdivisions were supplied for this country.</strong><p>The location pack includes '+count.toLocaleString()+' populated-place records. Use the worldwide search to find a place by name.</p></div>';
     return;
