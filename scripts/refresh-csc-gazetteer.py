@@ -309,8 +309,117 @@ def make_search_record(record: dict, record_type: str, version: str) -> dict:
     return result
 
 
+
 def build_search_shards(normalized_states, normalized_counties, normalized_cities, release_version):
-    """Build search shards and return their numeric manifest counters."""
+    """Build CSC search shards and return numeric counters for the manifest."""
+    search_shards = defaultdict(list)
+    native_shard_records = 0
+    index_counts = {"states": 0, "counties": 0, "cities": 0}
+    for record_type, rows in (
+        ("state", normalized_states),
+        ("county", normalized_counties),
+        ("city", normalized_cities),
+    ):
+        for row in rows:
+            record = make_search_record(row, record_type, release_version)
+            primary_bucket = search_bucket(row["name"])
+            buckets = {primary_bucket} | native_search_buckets(row)
+            for bucket in buckets:
+                search_shards[bucket].append(record)
+            if buckets - {primary_bucket}:
+                native_shard_records += 1
+            index_counts[INDEX_COUNT_KEYS[record_type]] += 1
+    search_shards.setdefault("___", [])
+    return search_shards, index_counts, native_shard_records
+
+
+def write_gzip_json(path: Path, value) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    with path.open("wb") as raw:
+        with gzip.GzipFile(fileobj=raw, mode="wb", mtime=0) as output:
+            output.write(payload)
+
+
+def main() -> None:
+    selected = select_export_release()
+    release = selected["release"]
+    assets = selected["assets"]
+    export_tag = release["tag_name"]
+    source_tag = export_tag.split("-export.", 1)[0]
+    release_version = export_tag
+
+    print(f"Using {UPSTREAM} {export_tag} (source tag {source_tag})")
+    base_asset = f"https://github.com/{UPSTREAM}/releases/download/{export_tag}"
+    cities_url = assets["json-cities.json.gz"]["browser_download_url"]
+    counties_url = assets["json-counties.json.gz"]["browser_download_url"]
+    states_url = f"{RAW_BASE}/{source_tag}/contributions/states/states.json"
+
+    states_raw = request_json(states_url)
+    counties_raw = load_gzip_json(counties_url)
+    cities_raw = load_gzip_json(cities_url)
+    if not all(isinstance(rows, list) for rows in (states_raw, counties_raw, cities_raw)):
+        raise RuntimeError("CSC state, county and city exports must each be JSON arrays")
+
+    state_by_id = {
+        integer_or_none(row.get("id")): row for row in states_raw
+        if isinstance(row, dict) and integer_or_none(row.get("id")) is not None
+    }
+    normalized_states = [normalize_state(row) for row in states_raw if isinstance(row, dict)]
+    normalized_state_by_id = {
+        row["id"]: row for row in normalized_states if row["id"] is not None
+    }
+    normalized_counties = [
+        normalize_county(row, normalized_state_by_id)
+        for row in counties_raw if isinstance(row, dict)
+    ]
+    county_by_id = {
+        row["id"]: row for row in normalized_counties if row["id"] is not None
+    }
+    normalized_cities = [
+        normalize_city(row, normalized_state_by_id, county_by_id)
+        for row in cities_raw if isinstance(row, dict)
+    ]
+
+    counts = {
+        "states": len(normalized_states),
+        "counties": len(normalized_counties),
+        "cities": len(normalized_cities),
+        "countries": len({
+            row["countryCode"]
+            for row in normalized_states + normalized_counties + normalized_cities
+            if row["countryCode"]
+        }),
+    }
+    for key, minimum in MINIMUMS.items():
+        if counts[key] < minimum:
+            raise RuntimeError(f"CSC {key} export too small: {counts[key]:,} (expected at least {minimum:,})")
+
+    # Use the app's existing country directory for stable alpha-2 pack coverage.
+    directory = json.loads((ROOT / "data" / "world-jurisdictions.json").read_text(encoding="utf-8"))
+    country_codes = {
+        str(item.get("alpha2", "")).upper()
+        for item in directory
+        if isinstance(item, dict) and len(str(item.get("alpha2", ""))) == 2
+    }
+    country_codes |= {
+        row["countryCode"] for row in normalized_states + normalized_counties + normalized_cities
+        if row["countryCode"]
+    }
+
+    state_by_country = defaultdict(list)
+    county_by_country = defaultdict(list)
+    city_by_country = defaultdict(list)
+    for row in normalized_states:
+        if row["countryCode"]:
+            state_by_country[row["countryCode"]].append(row)
+    for row in normalized_counties:
+        if row["countryCode"]:
+            county_by_country[row["countryCode"]].append(row)
+    for row in normalized_cities:
+        if row["countryCode"]:
+            city_by_country[row["countryCode"]].append(row)
+
     search_shards, index_counts, native_shard_records = build_search_shards(
         normalized_states, normalized_counties, normalized_cities, release_version
     )
