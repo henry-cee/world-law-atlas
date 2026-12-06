@@ -76,3 +76,8 @@ World Law Atlas is a legal-information and research product, not a substitute fo
 ## Project status
 
 **Location-first interface and global gazetteer architecture — implemented.** The 2-tab UX, worldwide country/area directory, Nigeria's state/LGA/ward hierarchy, lazy country gazetteer packs, and global place-search shards are committed. The full GeoNames import must complete successfully before the generated worldwide packs are published. Verified legal-document ingestion, live AI, authentication and APK packaging remain future implementation work.
+
+
+## Worldwide gazetteer refresh
+
+The initial full GeoNames `allCountries.zip` import is being run through GitHub Actions. It generates country-specific compressed packs and two-character search shards. The app loads country packs and search shards on demand. GeoNames is broad but not guaranteed exhaustive; see [DATA_SOURCES.md](DATA_SOURCES.md).
