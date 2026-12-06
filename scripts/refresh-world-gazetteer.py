@@ -290,7 +290,7 @@ def main() -> None:
             def shard_writer(out, bucket=bucket):
                 out.write("[")
                 cursor = db.execute(
-                    "SELECT geoid,name,ascii_name,cc,fc,fcode,a1,a1name,a2,a2name,population,lat,lon,historical "
+                    "SELECT geoid,name,ascii_name,cc,fc,fcode,a1,a1name,a2,a2name,a3,a4,population,lat,lon,historical "
                     "FROM geo WHERE bucket=? ORDER BY search_key,geoid", (bucket,)
                 )
                 first = True
@@ -300,8 +300,9 @@ def main() -> None:
                         "countryCode": row[3], "featureClass": row[4], "featureCode": row[5],
                         "admin1Code": row[6] or None, "admin1Name": row[7] or None,
                         "admin2Code": row[8] or None, "admin2Name": row[9] or None,
-                        "population": row[10] or None, "lat": row[11], "lon": row[12],
-                        "historical": bool(row[13])
+                        "admin3Code": row[10] or None, "admin4Code": row[11] or None,
+                        "population": row[12] or None, "lat": row[13], "lon": row[14],
+                        "historical": bool(row[15])
                     }
                     if not first: out.write(",")
                     out.write(json.dumps(rec, ensure_ascii=False, separators=(",", ":")))
