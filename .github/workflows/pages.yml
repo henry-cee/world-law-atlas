@@ -1,12 +1,14 @@
-name: Deploy World Law Atlas
+name: Refresh data and deploy World Law Atlas
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * 1"
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -15,14 +17,70 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  refresh-places:
+    if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[refresh-places]') }}
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download GeoNames source files and filter Nigeria
+        id: ingest
+        continue-on-error: true
+        run: python scripts/refresh-nigeria-places.py
+      - name: Validate generated place data
+        if: steps.ingest.outcome == 'success'
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("data/nigeria-populated-places.json")
+          data = json.loads(p.read_text(encoding="utf-8"))
+          assert data["count"] >= 400
+          assert len(data["records"]) == data["count"]
+          assert data["license"] == "CC-BY-4.0"
+          assert all(x.get("name") and x.get("id") for x in data["records"])
+          print(f"Validated {data['count']} GeoNames populated-place records")
+          PY
+      - name: Commit updated data for every user
+        if: steps.ingest.outcome == 'success'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/nigeria-populated-places.json
+          if git diff --cached --quiet; then
+            echo "No populated-place changes"
+            exit 0
+          fi
+          git commit -m "Refresh GeoNames Nigeria populated places [skip place refresh]"
+          git push
+      - name: Record source refresh result
+        if: always()
+        run: |
+          if [ "${{ steps.ingest.outcome }}" = "success" ]; then
+            echo "GeoNames populated-place data was collected and validated." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "GeoNames refresh did not complete. Existing published data was preserved; the app will continue to work without the optional city layer." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
   deploy:
+    needs: refresh-places
+    if: ${{ always() && !cancelled() }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Check out source
+      - name: Check out current main
         uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload static site
