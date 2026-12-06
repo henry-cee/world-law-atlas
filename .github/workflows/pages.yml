@@ -30,6 +30,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Check application JavaScript syntax
+        run: node --check app.js
       - name: Test worldwide gazetteer parser and database schema
         run: python scripts/test-world-gazetteer.py
       - name: Test geoBoundaries administrative importer
@@ -74,6 +76,11 @@ jobs:
           assert data["populatedPlaces"] >= 4_000_000
           assert data["countryCodes"] >= 180
           assert data["countryPacks"] >= 240
+          admin1_path = Path("data/admin1/manifest.json")
+          admin1 = json.loads(admin1_path.read_text(encoding="utf-8"))
+          assert admin1["countryPacks"] >= 240
+          assert admin1["divisionCount"] >= 100
+          assert len(list(Path("data/admin1").glob("*.json.gz"))) >= 240
           assert data["directoryCountries"] >= 240
           assert data["license"] == "CC-BY-4.0"
           assert len(list(Path("data/places").glob("*.json.gz"))) >= 240
@@ -126,7 +133,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/places data/place-search data/admin-boundaries data/admin-search data/csc data/csc-search data/place-alias-search
+          git add data/places data/place-search data/admin1 data/admin-boundaries data/admin-search data/csc data/csc-search data/place-alias-search
           if git diff --cached --quiet; then
             echo "No populated-place changes"
             exit 0
