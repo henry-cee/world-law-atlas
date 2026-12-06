@@ -183,7 +183,6 @@ function buildIndex(){
       (l.wards||[]).forEach(w=>S.index.push({type:"ward",id:w.id,name:w.name,sub:"Ward / community · "+l.name+", "+s.name,flag:"•",country:ng,state:s,lga:l,ward:w,keys:w.name+" "+l.name+" "+s.name+" Nigeria ward"}));
     });
   });
-  const ng=country("NG");
   S.places.forEach(p=>{
     const s=S.ng.states.find(x=>p.state && x.name.toLowerCase().trim()===p.state.toLowerCase().trim());
     S.index.push({type:"place",id:String(p.id||p.name),name:p.name,sub:"Populated place · "+(p.state||"Nigeria")+(p.lga?", "+p.lga:""),flag:"📍",country:ng,state:s,place:p,keys:[p.asciiName,p.state,p.lga,p.featureCode].filter(Boolean).join(" ")});
