@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Download and normalise the licensed Nigeria populated-places extract.
 
+Revision note: initial scheduled refresh enabled.
+
 Source: GISGeeks / GeoNames cities500 Nigeria extract, CC BY 4.0.
 The job refuses to publish a suspiciously small or unrecognised file.
 """
