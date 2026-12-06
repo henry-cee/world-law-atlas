@@ -7,7 +7,7 @@ const stateById = id => S.ng && S.ng.states.find(x => x.id === id);
 const folded = value => String(value || "").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().trim();
 function searchBucket(query) {
   const key=folded(query).replace(/^[^a-z0-9]+/,"");
-  return key ? key.slice(0,2).padEnd(2,"_") : "__";
+  return key ? key.slice(0,3).padEnd(3,"_") : "___";
 }
 async function fetchGzipJson(path) {
   const response=await fetch(path,{cache:"force-cache"});
@@ -413,9 +413,13 @@ function resultLabel(type){
   return ({country:"Country / area",continent:"Region",state:"State",city:"City",lga:"LGA",ward:"Ward",place:"Populated place","world-state":"State / province","world-place":"Location"})[type]||"Location";
 }
 function renderSearchBox(query){
-  const box=$("searchResults"),arr=searchResults(query);
+  const box=$("searchResults"),q=folded(query),arr=searchResults(query);
   S.searchCandidates=arr;
-  box.innerHTML=arr.length?arr.map((x,i)=>'<button class="search-result" data-result-index="'+i+'"><span><span class="result-title">'+esc(x.flag||"")+' '+esc(x.name)+'</span><span class="result-sub">'+esc(x.sub)+'</span></span><span class="result-tag">'+resultLabel(x.type)+'</span></button>').join(""):'<div class="search-result">No matching location in the loaded directory. Try another spelling or search a country first.</div>';
+  if(q.length<3 && !arr.length){
+    box.innerHTML='<div class="search-result"><span class="result-title">Search the whole world</span><span class="result-sub">Type at least 3 characters to search millions of locations.</span></div>';
+  }else{
+    box.innerHTML=arr.length?arr.map((x,i)=>'<button class="search-result" data-result-index="'+i+'"><span><span class="result-title">'+esc(x.flag||"")+' '+esc(x.name)+'</span><span class="result-sub">'+esc(x.sub)+'</span></span><span class="result-tag">'+resultLabel(x.type)+'</span></button>').join(""):'<div class="search-result">No matching location in the loaded gazetteer. Try another spelling or search a country first.</div>';
+  }
   box.classList.add("open");
 }
 function setupSearch(){
@@ -424,7 +428,7 @@ function setupSearch(){
   async function updateResults(){
     const q=input.value.trim(),ticket=++sequence;
     if(!q){box.classList.remove("open");return;}
-    if(q.length>=2){
+    if(q.length>=3){
       box.innerHTML='<div class="search-result"><span class="result-title">Searching the worldwide place index…</span><span class="result-sub">Loading only the matching alphabetical data shard</span></div>';
       box.classList.add("open");
       try{await loadSearchShard(q);}catch(error){console.warn("Global place search shard unavailable",error);}
@@ -435,7 +439,7 @@ function setupSearch(){
   input.addEventListener("input",updateResults);
   const runFirstResult=async()=>{
     const q=input.value.trim();if(!q){input.focus();return;}
-    try{if(q.length>=2)await loadSearchShard(q);}catch(error){console.warn(error);}
+    try{if(q.length>=3)await loadSearchShard(q);}catch(error){console.warn(error);}
     const results=searchResults(q);
     if(results.length)chooseResult(results[0]);else toast("No matching location found in the available gazetteer.");
   };
