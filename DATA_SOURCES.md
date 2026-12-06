@@ -74,3 +74,13 @@ World Law Atlas separates geographic navigation datasets from legal documents. A
 - **Attribution:** Contains information from Countries States Cities Database, made available under the Open Database License (ODbL). https://github.com/dr5hn/countries-states-cities-database
 - **Changes:** records are normalised, partitioned by ISO alpha-2 country, and indexed for search. Original upstream IDs, local names, supplied translations and parent IDs are retained where available.
 - **Coverage caution:** record totals do not prove that every village, neighbourhood or municipality is included. Classification and depth differ by country; the data is a supplementary source and individual links are not inferred when the source does not provide them.
+
+
+## GeoNames multilingual alternate names
+
+- **Source:** [GeoNames alternateNamesV2](https://download.geonames.org/export/dump/alternateNamesV2.zip), refreshed with the GeoNames dump.
+- **Purpose:** adds language-tagged alternate, preferred, short, colloquial and historical names for the GeoNames records already present in the place packs. These are search aliases pointing to an existing GeoNames place ID, not duplicate places.
+- **Output:** `data/place-alias-search/{prefix}.json.gz` and `data/place-alias-search/manifest.json`.
+- **Licence and attribution:** GeoNames CC BY 4.0; GeoNames attribution is preserved in the manifest and repository documentation.
+- **Metadata retained:** alternate-name ID, GeoNames ID, language code, source name, preferred/short/colloquial/historic flags and historical validity dates.
+- **Coverage caution:** alternate names are community-contributed and are not guaranteed to contain every local spelling or language variant. The primary place record remains the authority for location attributes.

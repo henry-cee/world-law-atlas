@@ -91,3 +91,8 @@ Initial worldwide gazetteer refresh trigger: `[refresh-places]`.
 World Law Atlas combines separate source collections. GeoNames records are attributed under CC BY 4.0; geoBoundaries records retain the source licence attached to each boundary layer. The supplementary Countries States Cities Database collection is separately stored under ODbL 1.0. Its licence and original notices are available in `data/csc/notices/`, and its data packs/search indexes are available under `data/csc/` and `data/csc-search/`.
 
 See [DATA_SOURCES.md](DATA_SOURCES.md) and [LOCATION_DATA_COVERAGE.md](LOCATION_DATA_COVERAGE.md) for source details and coverage limits.
+
+
+## Multilingual geographic search
+
+The location search includes a separate GeoNames alternate-name index. It supports language-tagged local spellings, aliases, preferred and short names, and historical names while linking each result to its original GeoNames place ID. See [DATA_SOURCES.md](DATA_SOURCES.md) for attribution and coverage limits.
