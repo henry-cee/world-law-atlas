@@ -287,4 +287,16 @@ async function init(){
   }catch(e){console.error(e);$("coverageCount").textContent="Location directory unavailable";$("pickerHint").textContent="Refresh the app or check your connection to load location data.";toast("Could not load the location directory.");}
 }
 init();
-if("serviceWorker" in navigator && location.protocol.startsWith("http")) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  let refreshing = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (refreshing) return;
+    refreshing = true;
+    window.location.reload();
+  });
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" })
+      .then(registration => registration.update())
+      .catch(error => console.warn("App cache update unavailable", error));
+  });
+}
