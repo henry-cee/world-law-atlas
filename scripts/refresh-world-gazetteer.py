@@ -262,6 +262,30 @@ def main() -> None:
                         "parentCode": parent_code
                     })
 
+            # ADM5 is supplied separately in GeoNames adminCode5.zip.
+            cursor = db.execute(
+                "SELECT geoid,name,ascii_name,a1,a2,a3,a4,a5 FROM geo "
+                "WHERE cc=? AND fc='A' AND fcode='ADM5' ORDER BY search_key,geoid",
+                (cc,)
+            )
+            for geoid, name, ascii_name, a1, a2, a3, a4, a5 in cursor:
+                codes = [a1, a2, a3, a4, a5]
+                if not a5:
+                    continue
+                full_code = ".".join(x for x in codes[:5] if x)
+                parent_code = ".".join(x for x in codes[:4] if x)
+                if not full_code or not parent_code:
+                    continue
+                divisions.append({
+                    "level": 5,
+                    "code": full_code,
+                    "shortCode": a5,
+                    "name": name,
+                    "asciiName": ascii_name,
+                    "geonameId": geoid,
+                    "parentCode": parent_code
+                })
+
             divisions.sort(key=lambda d: (d["level"], d.get("parentCode", ""), d["name"].casefold()))
 
             def pack_writer(out, cc=cc, divisions=divisions):
@@ -274,7 +298,7 @@ def main() -> None:
                 out.write(json.dumps({k:v for k,v in header.items() if k != "records"}, ensure_ascii=False, separators=(",", ":"))[:-1])
                 out.write(',"records":[')
                 cursor = db.execute(
-                    "SELECT geoid,name,ascii_name,fc,fcode,a1,a1name,a2,a2name,a3,a4,population,lat,lon,historical "
+                    "SELECT geoid,name,ascii_name,fc,fcode,a1,a1name,a2,a2name,a3,a4,a5,population,lat,lon,historical "
                     "FROM geo WHERE cc=? ORDER BY fc,fcode,a1,a2,search_key,geoid", (cc,)
                 )
                 first = True
@@ -285,9 +309,9 @@ def main() -> None:
                         "featureClass": row[3], "featureCode": row[4],
                         "admin1Code": row[5] or None, "admin1Name": row[6] or None,
                         "admin2Code": row[7] or None, "admin2Name": row[8] or None,
-                        "admin3Code": row[9] or None, "admin4Code": row[10] or None,
-                        "population": row[11] or None, "lat": row[12], "lon": row[13],
-                        "historical": bool(row[14])
+                        "admin3Code": row[9] or None, "admin4Code": row[10] or None, "admin5Code": row[11] or None,
+                        "population": row[12] or None, "lat": row[13], "lon": row[14],
+                        "historical": bool(row[15])
                     }
                     if not first: out.write(",")
                     out.write(json.dumps(rec, ensure_ascii=False, separators=(",", ":")))
@@ -308,7 +332,7 @@ def main() -> None:
             def shard_writer(out, bucket=bucket):
                 out.write("[")
                 cursor = db.execute(
-                    "SELECT geoid,name,ascii_name,cc,fc,fcode,a1,a1name,a2,a2name,a3,a4,population,lat,lon,historical "
+                    "SELECT geoid,name,ascii_name,cc,fc,fcode,a1,a1name,a2,a2name,a3,a4,a5,population,lat,lon,historical "
                     "FROM geo WHERE bucket=? ORDER BY search_key,geoid", (bucket,)
                 )
                 first = True
@@ -318,9 +342,9 @@ def main() -> None:
                         "countryCode": row[3], "featureClass": row[4], "featureCode": row[5],
                         "admin1Code": row[6] or None, "admin1Name": row[7] or None,
                         "admin2Code": row[8] or None, "admin2Name": row[9] or None,
-                        "admin3Code": row[10] or None, "admin4Code": row[11] or None,
-                        "population": row[12] or None, "lat": row[13], "lon": row[14],
-                        "historical": bool(row[15])
+                        "admin3Code": row[10] or None, "admin4Code": row[11] or None, "admin5Code": row[12] or None,
+                        "population": row[13] or None, "lat": row[14], "lon": row[15],
+                        "historical": bool(row[16])
                     }
                     if not first: out.write(",")
                     out.write(json.dumps(rec, ensure_ascii=False, separators=(",", ":")))
