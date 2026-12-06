@@ -1,6 +1,6 @@
 
 const $ = id => document.getElementById(id);
-const S = { countries: [], ng: null, places: [], worldManifest: null, index: [], searchShards: {}, boundarySearchShards: {}, cscSearchShards: {}, searchCandidates: [], countryPacks: {}, page: "home", stack: [], chats: [], activeChat: null, theme: "system" };
+const S = { countries: [], ng: null, places: [], worldManifest: null, index: [], searchShards: {}, boundarySearchShards: {}, cscSearchShards: {}, searchCandidates: [], countryPacks: {}, loadingCountryPacks: {}, legalRegistry: {schemaVersion:1,jurisdictions:[]}, page: "home", stack: [], chats: [], activeChat: null, theme: "system" };
 const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const country = code => S.countries.find(x => x.alpha2 === code);
 const stateById = id => S.ng && S.ng.states.find(x => x.id === id);
@@ -19,22 +19,27 @@ async function fetchGzipJson(path) {
 }
 async function loadCountryPack(code) {
   if(S.countryPacks[code]) return S.countryPacks[code];
-  const pack=await fetchGzipJson("./data/places/"+code+".json.gz");
-  try {
-    const boundaryPack=await fetchGzipJson("./data/admin-boundaries/"+code+".json.gz");
-    pack.adminBoundaryLayers=Array.isArray(boundaryPack.layers)?boundaryPack.layers:[];
-  } catch(error) {
-    console.warn("Supplementary administrative boundaries unavailable for "+code,error);
-    pack.adminBoundaryLayers=[];
+  if(!S.loadingCountryPacks) S.loadingCountryPacks={};
+  if(!S.loadingCountryPacks[code]){
+    S.loadingCountryPacks[code]=(async()=>{
+      const [pack,boundaries,csc]=await Promise.all([
+        fetchGzipJson("./data/places/"+code+".json.gz"),
+        fetchGzipJson("./data/admin-boundaries/"+code+".json.gz").catch(error=>{
+          console.info("No supplementary administrative boundary pack for "+code,error);
+          return {layers:[]};
+        }),
+        fetchGzipJson("./data/csc/"+code+".json.gz").catch(error=>{
+          console.info("No supplementary CSC location pack for "+code,error);
+          return {states:[],counties:[],cities:[],source:"Countries States Cities Database"};
+        })
+      ]);
+      pack.adminBoundaryLayers=Array.isArray(boundaries.layers)?boundaries.layers:[];
+      pack.csc=csc;
+      S.countryPacks[code]=pack;
+      return pack;
+    })().finally(()=>{delete S.loadingCountryPacks[code];});
   }
-  try {
-    pack.csc=await fetchGzipJson("./data/csc/"+code+".json.gz");
-  } catch(error) {
-    console.warn("Supplementary CSC location records unavailable for "+code,error);
-    pack.csc={states:[],counties:[],cities:[],source:"Countries States Cities Database"};
-  }
-  S.countryPacks[code]=pack;
-  return pack;
+  return await S.loadingCountryPacks[code];
 }
 async function loadSearchShard(query) {
   const key=searchBucket(query);
@@ -94,7 +99,7 @@ function switchView(name) {
   $("page-location").classList.toggle("active",name==="location");
   $("page-ai").classList.toggle("active",name==="ai");
   document.querySelectorAll("[data-tab]").forEach(b=>{ b.classList.toggle("active",b.dataset.tab===name); if(b.dataset.tab===name)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current"); });
-  window.scrollTo({top:0,behavior:"smooth"});
+  window.scrollTo({top:0,behavior:"auto"});
 }
 function home(){ S.stack=[]; S.pageData={type:"home"}; switchView("home"); history.replaceState({},"","#home"); }
 function ai(){ switchView("ai"); history.replaceState({},"","#ai"); renderHistory(); }
@@ -411,7 +416,7 @@ function mountForeignStatePlaces(c,s,pack){
     const q=folded(query);
     const filtered=q?rows.filter(r=>[r.name,r.asciiName,r.admin1Name,r.admin2Name,r.admin3Code,r.admin4Code,r.admin5Code,r.featureCode].filter(Boolean).some(value=>folded(value).includes(q))):rows;
     const shown=filtered.slice(0,limit);
-    panel.innerHTML='<h2 class="section-title">Cities, towns and populated places</h2><p class="section-description">'+rows.length.toLocaleString()+' GeoNames populated-place records assigned to '+esc(s.name)+'. Historical and abandoned records are excluded from this list.</p><div class="directory-search" style="margin:12px 0"><span>⌕</span><input id="foreignPlaceFilter" type="search" placeholder="Filter places in '+esc(s.name)+'…" value="'+esc(query)+'"></div>'+
+    panel.innerHTML='<h2 class="section-title">Cities, towns and populated places</h2><p class="section-description">'+rows.length.toLocaleString()+' GeoNames populated-place records assigned to '+esc(s.name)+'. Historical and abandoned records are excluded from this list.</p><div class="directory-search"><span>⌕</span><input id="foreignPlaceFilter" type="search" placeholder="Filter places in '+esc(s.name)+'…" value="'+esc(query)+'"></div>'+
       (localAreas.length?'<h3 class="section-title">Second-level administrative areas</h3><div class="subdivision-grid">'+localAreas.map(d=>'<button class="subdivision-card" data-foreign-admin2="'+esc(d.code)+'"><strong>'+esc(d.name)+'</strong><small>Administrative area</small></button>').join("")+'</div>':'')+
       '<div class="continent-title"><span class="step-kicker">POPULATED PLACES</span><span class="muted-small">Showing '+shown.length.toLocaleString()+' of '+filtered.length.toLocaleString()+'</span></div>'+
       (shown.length?'<div class="subdivision-grid">'+shown.map(r=>'<button class="subdivision-card" data-world-place="'+esc(r.id)+'"><strong>'+esc(r.name)+'</strong><small>'+esc(r.admin2Name||r.featureCode||"Populated place")+'</small><span class="sub-meta">'+(r.population?'Population: '+Number(r.population).toLocaleString():'Population not stated')+'</span></button>').join("")+'</div>':'<div class="empty-panel"><strong>No matching places in this division</strong><p>Try a different spelling or use the global search bar.</p></div>')+
@@ -462,7 +467,7 @@ function mountForeignAdminDivision(c,s,d,pack){
       '</div>':'<div class="notice-panel"><p>No deeper administrative division layer is supplied for this area in the current source snapshot.</p></div>')+
       '<h2 class="section-title">Cities, towns and localities</h2>'+
       '<p class="section-description">'+rows.length.toLocaleString()+' populated-place and locality records within '+esc(d.name)+'.</p>'+
-      '<div class="directory-search" style="margin:12px 0"><span>⌕</span><input id="adminPlaceFilter" type="search" placeholder="Filter locations in '+esc(d.name)+'…" value="'+esc(query)+'"></div>'+
+      '<div class="directory-search"><span>⌕</span><input id="adminPlaceFilter" type="search" placeholder="Filter locations in '+esc(d.name)+'…" value="'+esc(query)+'"></div>'+
       '<div class="continent-title"><span class="step-kicker">LOCATIONS</span><span class="muted-small">Showing '+shown.length.toLocaleString()+' of '+filtered.length.toLocaleString()+'</span></div>'+
       (shown.length?'<div class="subdivision-grid">'+shown.map(r=>'<button class="subdivision-card" data-admin-place="'+esc(r.id)+'"><strong>'+esc(r.name)+'</strong><small>'+esc(r.featureCode||"Locality")+'</small><span class="sub-meta">'+(r.population?'Population: '+Number(r.population).toLocaleString():'Population not stated')+'</span></button>').join("")+'</div>':'<div class="empty-panel"><strong>No locations matched this filter</strong><p>Try a different name or search from the global finder.</p></div>')+
       (shown.length<filtered.length?'<div style="text-align:center;margin:18px 0"><button class="outline-button" id="adminLoadMore">Load more locations</button></div>':'');
@@ -479,6 +484,31 @@ function mountForeignAdminDivision(c,s,d,pack){
     }));
   }
   draw();
+}
+function jurisdictionContext(p,c){
+  const s=p.state||null;
+  if(p.type==="state")return {id:String(s?.id||s?.code||s?.name||""),name:s?.name||"State",kind:s?.name==="Federal Capital Territory"?"federal territory":"state / province / region",level:1,countryCode:c.alpha2,countryName:c.name,parentName:c.name};
+  if(p.type==="lga")return {id:String(p.lga?.id||p.lga?.name||""),name:p.lga?.name||"Local Government Area",kind:"local government area",level:2,countryCode:c.alpha2,countryName:c.name,parentName:s?.name||c.name,stateName:s?.name||""};
+  if(p.type==="ward")return {id:String(p.ward?.id||p.ward?.name||""),name:p.ward?.name||"Ward",kind:"ward / local community",level:3,countryCode:c.alpha2,countryName:c.name,parentName:p.lga?.name||s?.name||c.name,stateName:s?.name||"",lgaName:p.lga?.name||""};
+  if(p.type==="admin-division")return {id:String(p.division?.code||p.division?.id||p.division?.name||""),name:p.division?.name||"Administrative division",kind:"administrative division",level:Number(p.division?.level)||null,countryCode:c.alpha2,countryName:c.name,parentName:s?.name||c.name,stateName:s?.name||""};
+  if(p.type==="city")return {id:String(p.id||p.name||""),name:p.name||"City",kind:"city / local jurisdiction",level:null,countryCode:c.alpha2,countryName:c.name,parentName:s?.name||c.name,stateName:s?.name||""};
+  if(p.type==="place")return {id:String(p.place?.id||p.id||p.place?.name||""),name:p.place?.name||"Populated place",kind:"populated place",level:null,countryCode:c.alpha2,countryName:c.name,parentName:p.place?.admin2Name||s?.name||c.name,stateName:s?.name||p.place?.admin1Name||""};
+  return null;
+}
+function legalRegistryEntry(j){
+  return (S.legalRegistry?.jurisdictions||[]).find(item=>String(item.countryCode||"").toUpperCase()===String(j.countryCode||"").toUpperCase()&&String(item.jurisdictionId||"")===String(j.id||""))||null;
+}
+function safeLegalUrl(value){
+  const url=String(value||"").trim();
+  return /^https:\/\//i.test(url)?url:"";
+}
+function jurisdictionTools(p,c){
+  const j=jurisdictionContext(p,c);if(!j)return "";
+  return '<section class="jurisdiction-tools" aria-label="Jurisdiction legal resources">'+
+    '<div class="jurisdiction-tools-copy"><span class="step-kicker">LOCAL LEGAL RESEARCH</span><strong>Explore the laws that apply in '+esc(j.name)+'</strong><p>Open additional local laws and rules verified for this jurisdiction, or move to the country-wide legal framework.</p></div>'+
+    '<button class="primary-button" data-action="extra-laws">Extra Laws &amp; Rules <span aria-hidden="true">→</span></button>'+
+    '<div class="jurisdiction-national-links"><span>COUNTRY-WIDE LAW</span><button class="outline-button" data-action="constitution">Country Constitution</button><button class="outline-button" data-action="national-laws">National Laws &amp; Rules</button></div>'+
+    '</section>';
 }
 function renderLocation(){
   const p=S.pageData, c=p.country || country("NG"), root=$("page-location");
@@ -538,13 +568,33 @@ function renderLocation(){
     const s=p.state,l=p.lga,w=p.ward; bc.push({name:s.name,action:"open-state",id:s.id},{name:l.name,action:"open-lga",id:l.id},{name:w.name});
     h=hero("WARD / LOCAL COMMUNITY",w.name,"A ward-level administrative record within "+l.name+", "+s.name+", "+c.name+".",c.flag,[s.name,l.name]);
     body='<h2 class="section-title">Location record</h2><div class="detail-list"><div class="detail-row"><span>Country</span><span>'+esc(c.name)+'</span></div><div class="detail-row"><span>State</span><span>'+esc(s.name)+'</span></div><div class="detail-row"><span>Local Government Area</span><span>'+esc(l.name)+'</span></div><div class="detail-row"><span>Coordinates</span><span>'+(w.lat&&w.lon?esc(w.lat+", "+w.lon):"Not supplied")+'</span></div></div>'+notice("Ward-specific regulations and municipal legal instruments are not yet part of the legal collection.","Local legal data not loaded");
+  } else if(p.type==="extra-laws"){
+    const j=p.jurisdiction||{id:"",name:c.name,kind:"jurisdiction",countryCode:c.alpha2,countryName:c.name};
+    const entry=legalRegistryEntry(j);
+    const sources=Array.isArray(entry?.sources)?entry.sources:[];
+    const laws=(Array.isArray(entry?.laws)?entry.laws:[]).filter(law=>law&&law.verificationStatus==="verified"&&safeLegalUrl(law.sourceUrl));
+    const reviewedSource=sources.some(source=>source&&source.verified===true&&safeLegalUrl(source.url));
+    const reviewedNone=entry?.reviewStatus==="reviewed-none"&&reviewedSource;
+    bc.push({name:j.name,action:"back"},{name:"Extra Laws & Rules"});
+    h=hero("SUBNATIONAL LEGAL COLLECTION","Extra Laws & Rules","Additional laws, by-laws, regulations and local instruments for "+j.name+".",c.flag,[j.kind||"Subnational jurisdiction",j.parentName||c.name,c.name]);
+    const lawCards=laws.map(law=>'<article class="extra-law-record"><div class="extra-law-record-top"><strong>'+esc(law.title||"Untitled legal instrument")+'</strong><span>'+esc(law.documentType||"Legal instrument")+'</span></div><p>'+esc(law.summary||"Verified legal instrument from the issuing authority.")+'</p><div class="extra-law-meta">'+[law.issuingAuthority,law.effectiveDate?"Effective "+law.effectiveDate:"",law.currentStatus||""].filter(Boolean).map(value=>'<span>'+esc(value)+'</span>').join("")+'</div><a href="'+esc(safeLegalUrl(law.sourceUrl))+'" target="_blank" rel="noopener noreferrer">Open verified official source ↗</a></article>').join("");
+    const sourceLinks=sources.filter(source=>source&&source.verified===true&&safeLegalUrl(source.url)).map(source=>'<a href="'+esc(safeLegalUrl(source.url))+'" target="_blank" rel="noopener noreferrer">'+esc(source.title||source.authority||"Official source")+' ↗</a>').join("");
+    const emptyMessage=reviewedNone
+      ? notice("The latest documented official-source review ("+esc(entry.reviewedAt||"date not recorded")+") did not identify additional local laws or rules. The reviewed sources are listed below.","No additional local laws identified in reviewed sources")
+      : notice("No verified additional local laws or rules have been imported for this jurisdiction yet. This is a coverage gap in the Atlas, not proof that no local laws exist.","Local legal sources not yet verified");
+    body='<h2 class="section-title">Additional local laws and rules</h2>'+
+      (laws.length?'<div class="extra-law-list">'+lawCards+'</div>':emptyMessage)+
+      (sourceLinks?'<h3 class="section-title">Sources reviewed</h3><div class="extra-law-sources">'+sourceLinks+'</div>':"")+
+      '<h2 class="section-title">Country-wide legal framework</h2><p class="section-description">The country constitution and national legislation apply alongside any valid subnational rules.</p><div class="jurisdiction-national-links jurisdiction-national-links-page"><button class="outline-button" data-action="constitution">Country Constitution</button><button class="outline-button" data-action="national-laws">National Laws &amp; Rules</button></div>'+
+      notice("A legal instrument appears here only after its issuing authority, official source, jurisdiction, effective date and current status have been checked.","Verification policy");
   } else {
     const names={"constitution":"National constitution","national-laws":"National laws & regulations","state-constitution":"State constitution","state-laws":"State laws & regulations","local-places":"Cities & local areas","subdivisions":"States, provinces & regions"};
     const title=names[p.type]||"Legal collection"; bc.push({name:title});
     h=hero("LEGAL COLLECTION",title,"This collection belongs to "+(p.state?p.state.name:c.name)+", "+c.name+". Documents will appear after authoritative sources have been collected and verified.",c.flag,[]);
     body='<div class="empty-panel"><strong>Legal documents are not loaded yet</strong><p>No document for this selection has been imported and verified. Placeholder text will not be displayed as law.</p></div>'+notice("Production entries will include official source, effective date, legal status, language, version and amendment history.","Source verification required");
   }
-  root.innerHTML=breadcrumbs(bc)+h+body;
+  const toolsHtml=["state","city","admin-division","place","lga","ward"].includes(p.type)?jurisdictionTools(p,c):"";
+  root.innerHTML=breadcrumbs(bc)+h+toolsHtml+body;
   root.querySelectorAll("[data-action]").forEach(b=>b.addEventListener("click",()=>locationAction(b.dataset.action,b.dataset.id)));
   if(p.type==="country"){
     loadCountryPack(c.alpha2).then(pack=>{
@@ -586,14 +636,22 @@ function locationAction(action,id){
   else if(action==="open-ward"){const l=p.lga,w=l && l.wards.find(v=>v.id===id);if(w)openWard(c,s,l,w);}
   else if(action==="selected-state"){const x=stateById($("countryStateSelect").value);if(x)openState(c,x);else toast("Select a state first.");}
   else if(action==="selected-lga"){const x=s && s.lgas.find(v=>v.id===$("lgaSelect").value);if(x)openLga(c,s,x);else toast("Select an LGA first.");}
-  else if(["constitution","national-laws","state-constitution","state-laws","subdivisions","local-places"].includes(action)){
+  else if(action==="extra-laws"){
+    const jurisdiction=jurisdictionContext(p,c);
+    if(jurisdiction)navigate({type:"extra-laws",country:c,jurisdiction});
+    else toast("This page is not linked to a subnational jurisdiction.");
+  } else if(action==="constitution"||action==="national-laws"){
+    navigate({type:action,country:c});
+  } else if(action==="state-constitution"||action==="state-laws"){
+    navigate({type:action,country:c,state:s});
+  } else if(action==="subdivisions"||action==="local-places"){
     if(action==="subdivisions"&&c.alpha2==="NG"){toast("Choose one of the Nigerian states shown below.");return;}
     if(action==="local-places"&&c.alpha2==="NG"){toast("Choose a state to browse its capital and local areas.");return;}
-    if((action==="subdivisions"||action==="local-places")&&c.alpha2!=="NG"){
+    if(c.alpha2!=="NG"){
       $("foreignAdminPanel")?.scrollIntoView({behavior:"smooth",block:"start"});
       return;
     }
-    navigate({type:action,country:c,state:s});
+    navigate({type:action,country:c});
   } else if(action==="back-state")openState(c,s);
 }
 function renderRegion(region){
@@ -933,11 +991,8 @@ function chooseResult(x){
       const matched=S.ng?.states.find(s=>folded(s.name)===folded(x.name).replace(/\s+state$/,"") || folded(s.name)===folded(x.state?.name||"").replace(/\s+state$/,""));
       if(matched)openState(x.country,matched);else openState(x.country,x.state);
     }else{
-      loadCountryPack(x.country.alpha2).then(pack=>{
-        const d=getAdmin1Divisions(pack).find(v=>v.code===x.state?.code||folded(v.name)===folded(x.name));
-        if(d)openState(x.country,{id:d.code,code:d.code,name:d.name,geonameId:d.geonameId||null,cscId:d.cscId||null,cscStateCode:d.cscStateCode||null,iso3166_2:d.iso3166_2||null,externalSource:d.externalSource||null});
-        else openState(x.country,x.state);
-      }).catch(()=>openState(x.country,x.state));
+      if(x.state)openState(x.country,x.state);
+      else openCountry(x.country);
     }
   }
   else if(x.type==="world-place")openPlace(x.country,x.state,x.place);
@@ -947,45 +1002,52 @@ function chooseResult(x){
 function resultLabel(type){
   return ({country:"Country / area",continent:"Region",state:"State",city:"City",lga:"LGA",ward:"Ward",place:"Populated place","world-state":"State / province","world-place":"Location","world-admin":"Administrative area","world-csc-place":"City / town / locality"})[type]||"Location";
 }
-function renderSearchBox(query){
+function renderSearchBox(query,isLoading=false){
   const box=$("searchResults"),q=folded(query),arr=searchResults(query);
   S.searchCandidates=arr;
   if(q.length<3 && !arr.length){
     box.innerHTML='<div class="search-result"><span class="result-title">Search the whole world</span><span class="result-sub">Type at least 3 characters to search millions of locations.</span></div>';
+  }else if(arr.length){
+    box.innerHTML=arr.map((x,i)=>'<button class="search-result" data-result-index="'+i+'"><span><span class="result-title">'+esc(x.flag||"")+' '+esc(x.name)+'</span><span class="result-sub">'+esc(x.sub)+'</span></span><span class="result-tag">'+resultLabel(x.type)+'</span></button>').join("");
+  }else if(isLoading){
+    box.innerHTML='<div class="search-result"><span class="result-title">Searching worldwide locations…</span><span class="result-sub">Matches will appear as each place index loads.</span></div>';
   }else{
-    box.innerHTML=arr.length?arr.map((x,i)=>'<button class="search-result" data-result-index="'+i+'"><span><span class="result-title">'+esc(x.flag||"")+' '+esc(x.name)+'</span><span class="result-sub">'+esc(x.sub)+'</span></span><span class="result-tag">'+resultLabel(x.type)+'</span></button>').join(""):'<div class="search-result">No matching location in the loaded gazetteer. Try another spelling or search a country first.</div>';
+    box.innerHTML='<div class="search-result">No matching location in the available gazetteer. Try another spelling or search a country first.</div>';
   }
   box.classList.add("open");
 }
 function setupSearch(){
   const input=$("globalSearch"),box=$("searchResults");
   let sequence=0;
+  const isCurrent=(ticket,q)=>ticket===sequence&&input.value.trim()===q;
+  function loadIndexes(q,ticket){
+    const showMatches=()=>{if(isCurrent(ticket,q)&&searchResults(q).length)renderSearchBox(q,true);};
+    return Promise.allSettled([
+      loadSearchShard(q).then(showMatches).catch(error=>console.info("Global place index unavailable for this prefix",error)),
+      loadBoundarySearchShard(q).then(showMatches).catch(error=>console.info("Administrative index unavailable for this prefix",error)),
+      loadCSCSearchShard(q).then(showMatches).catch(error=>console.info("Supplementary city index unavailable for this prefix",error))
+    ]);
+  }
   async function updateResults(){
     const q=input.value.trim(),ticket=++sequence;
     if(!q){box.classList.remove("open");return;}
-    if(q.length>=3 || searchBucket(q)==="___"){
-      box.innerHTML='<div class="search-result"><span class="result-title">Searching the worldwide place index…</span><span class="result-sub">Loading matching place and administrative-area indexes</span></div>';
-      box.classList.add("open");
-      await Promise.allSettled([
-        loadSearchShard(q).catch(error=>console.warn("Global place search shard unavailable",error)),
-        loadBoundarySearchShard(q).catch(error=>console.warn("Administrative search shard unavailable",error)),
-        loadCSCSearchShard(q).catch(error=>console.warn("Supplementary state/city search shard unavailable",error))
-      ]);
-      if(ticket!==sequence||input.value.trim()!==q)return;
-    }
-    renderSearchBox(q);
+    const needsIndexes=q.length>=3||searchBucket(q)==="___";
+    renderSearchBox(q,needsIndexes&&searchResults(q).length===0);
+    if(needsIndexes){await loadIndexes(q,ticket);if(isCurrent(ticket,q))renderSearchBox(q,false);}
   }
   input.addEventListener("input",updateResults);
   const runFirstResult=async()=>{
     const q=input.value.trim();if(!q){input.focus();return;}
-    if(q.length>=3 || searchBucket(q)==="___"){
-      await Promise.allSettled([
-        loadSearchShard(q).catch(error=>console.warn(error)),
-        loadBoundarySearchShard(q).catch(error=>console.warn(error)),
-        loadCSCSearchShard(q).catch(error=>console.warn(error))
-      ]);
+    let results=searchResults(q);
+    if(results.length&&results[0].score>=120){chooseResult(results[0]);return;}
+    if(q.length>=3||searchBucket(q)==="___"){
+      const ticket=sequence;
+      box.innerHTML='<div class="search-result"><span class="result-title">Finding the best match…</span><span class="result-sub">Checking place and administrative indexes.</span></div>';
+      box.classList.add("open");
+      await loadIndexes(q,ticket);
+      if(input.value.trim()!==q)return;
+      results=searchResults(q);
     }
-    const results=searchResults(q);
     if(results.length)chooseResult(results[0]);else toast("No matching location found in the available gazetteer.");
   };
   input.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();runFirstResult();}if(e.key==="Escape")box.classList.remove("open");});
@@ -1060,9 +1122,10 @@ async function init(){
   try{
     const loaded=await Promise.all([
       fetch("./data/world-jurisdictions.json").then(r=>{if(!r.ok)throw Error("World data unavailable");return r.json();}),
-      fetch("./data/nigeria-administrative-divisions.json").then(r=>{if(!r.ok)throw Error("Nigeria data unavailable");return r.json();})
+      fetch("./data/nigeria-administrative-divisions.json").then(r=>{if(!r.ok)throw Error("Nigeria data unavailable");return r.json();}),
+      fetch("./data/legal/registry.json").then(r=>r.ok?r.json():{schemaVersion:1,jurisdictions:[]}).catch(()=>({schemaVersion:1,jurisdictions:[]}))
     ]);
-    S.countries=loaded[0];S.ng=loaded[1];
+    S.countries=loaded[0];S.ng=loaded[1];S.legalRegistry=loaded[2]||{schemaVersion:1,jurisdictions:[]};
     try{
       const manifestResponse=await fetch("./data/place-search/manifest.json");
       if(manifestResponse.ok)S.worldManifest=await manifestResponse.json();
