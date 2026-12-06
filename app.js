@@ -373,6 +373,7 @@ function mountForeignCountryPlaces(c,pack){
     panel.innerHTML='<div class="empty-panel"><strong>No country-level city or locality records are available in this source snapshot.</strong><p>Use global search to check other indexed sources and spellings.</p></div>';
     return;
   }
+  panel.dataset.loaded="true";
   panel.innerHTML='<h2 class="section-title">Cities, towns and localities across '+esc(c.name)+'</h2>'+
     '<p class="section-description">'+records.length.toLocaleString()+' populated-place and locality records across the available country sources. Source hierarchies are preserved separately.</p>'+
     '<div class="directory-search"><span>⌕</span><input id="countryPlaceFilter" type="search" placeholder="Search cities, towns and localities in '+esc(c.name)+'…"></div>'+
@@ -678,7 +679,6 @@ function renderLocation(){
       if(c.alpha2!=="NG")mountForeignAdminPanel(c,pack);
       mountBoundaryLevelExplorer(c,pack);
       mountCSCCountryExplorer(c,pack);
-      mountForeignCountryPlaces(c,pack);
     }).catch(error=>{
       const panel=$("foreignAdminPanel")||$("foreignBoundaryLevels");if(panel)panel.innerHTML='<div class="empty-panel"><strong>Country location pack unavailable</strong><p>'+esc(error.message)+'</p></div>';
     });
@@ -725,7 +725,16 @@ function locationAction(action,id){
   } else if(action==="subdivisions"||action==="local-places"){
     if(action==="subdivisions"&&c.alpha2==="NG"){toast("Choose one of the Nigerian states shown below.");return;}
     if(action==="local-places"){
-      $("foreignCountryPlaces")?.scrollIntoView({behavior:"smooth",block:"start"});
+      const panel=$("foreignCountryPlaces");
+      if(panel){
+        panel.scrollIntoView({behavior:"smooth",block:"start"});
+        if(panel.dataset.loaded!=="true"){
+          panel.innerHTML='<div class="empty-panel"><strong>Loading country-wide cities and localities…</strong><p>The list is built only when you open this section.</p></div>';
+          loadCountryPack(c.alpha2).then(pack=>mountForeignCountryPlaces(c,pack)).catch(error=>{
+            panel.innerHTML='<div class="empty-panel"><strong>Country locations unavailable</strong><p>'+esc(error.message)+'</p></div>';
+          });
+        }
+      }
       return;
     }
     if(c.alpha2!=="NG"){
