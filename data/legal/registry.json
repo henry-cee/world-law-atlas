@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-06",
+  "description": "Only verified legal instruments are listed. An empty jurisdiction list means no verified local-law record has been imported; it does not mean local laws do not exist.",
+  "jurisdictions": []
+}
