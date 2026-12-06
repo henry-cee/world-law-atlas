@@ -1,10 +1,10 @@
 const CACHE_PREFIX = "world-law-atlas-shell-";
-const CACHE_NAME = CACHE_PREFIX + "v7";
+const CACHE_NAME = CACHE_PREFIX + "v8";
 const APP_FILES = [
   "./",
   "./index.html",
   "./styles.css?v=5",
-  "./app.js?v=7",
+  "./app.js?v=8",
   "./manifest.webmanifest",
   "./icon.svg",
   "./data/world-jurisdictions.json",
