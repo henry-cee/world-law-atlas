@@ -1,0 +1,9 @@
+{
+  "source": "GeoNames administrative level 1 index",
+  "license": "CC-BY-4.0",
+  "attribution": "GeoNames geographical database (www.geonames.org), used under CC BY 4.0.",
+  "retrievedAt": "2026-12-06T23:40:01.503578+00:00",
+  "countryPacks": 250,
+  "countriesWithFirstLevelDivisions": 228,
+  "divisionCount": 3865
+}

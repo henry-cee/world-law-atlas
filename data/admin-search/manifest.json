@@ -1,0 +1,39 @@
+{
+  "source": "geoBoundaries gbOpen current API",
+  "api": "https://www.geoboundaries.org/api/current/gbOpen/ALL/ADM{level}/",
+  "retrievedAt": "2026-12-06T23:47:14.180636+00:00",
+  "countryPacks": 249,
+  "metadataRecords": 486,
+  "layersByLevel": {
+    "1": 196,
+    "2": 178,
+    "3": 82,
+    "4": 22,
+    "5": 4
+  },
+  "countriesByLevel": {
+    "1": 196,
+    "2": 178,
+    "3": 82,
+    "4": 22,
+    "5": 4
+  },
+  "unitsByLevel": {
+    "1": 3222,
+    "2": 48957,
+    "3": 105418,
+    "4": 94237,
+    "5": 699678
+  },
+  "countriesWithAnyLayer": 206,
+  "searchShardCount": 8610,
+  "unmatchedISO3": [
+    "NAM",
+    "XKX"
+  ],
+  "failedLayers": [],
+  "licensePolicy": "Original boundaryLicense, licenseDetail and licenseSource are retained per layer; licences are not homogenised.",
+  "attribution": "geoBoundaries (William & Mary geoLab); primary sources are recorded per boundary layer.",
+  "scope": "Named administrative units from available ADM1 through ADM5 gbOpen layers. Polygon geometry is not stored.",
+  "completeness": "Coverage varies by country and administrative level. The source catalogue is not a complete inventory of every local jurisdiction."
+}

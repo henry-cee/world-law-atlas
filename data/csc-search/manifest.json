@@ -1,0 +1,33 @@
+{
+  "source": "dr5hn/countries-states-cities-database",
+  "releaseVersion": "v6.3.0-export.1",
+  "sourceTag": "v6.3.0",
+  "publishedAt": "2026-11-25T08:31:12Z",
+  "retrievedAt": "2026-12-06T23:50:08.943408+00:00",
+  "license": "ODbL-1.0",
+  "counts": {
+    "states": 5327,
+    "counties": 14058,
+    "cities": 172237,
+    "countries": 230
+  },
+  "indexedRecords": {
+    "states": 5327,
+    "counties": 14058,
+    "cities": 172237
+  },
+  "countryPacks": 250,
+  "searchShardCount": 76780,
+  "nativeNameSearchRecords": 163693,
+  "scope": "Country, state/subnational unit, intermediate county-level administrative unit, municipality, city, town, locality and other place records as classified by the source.",
+  "completeness": "Source coverage and classification vary by jurisdiction. This collection supplements GeoNames and geoBoundaries; it does not prove that every locality or administrative unit exists in the source.",
+  "notices": [
+    "LICENSE-ODbL-1.0.txt",
+    "NOTICE-4-72-Clausula-Licencia-Abierta.txt",
+    "NOTICE-Posti-postal-code-terms.txt",
+    "NOTICE-SOURCES.txt",
+    "NOTICE-Unicode-3.0.txt",
+    "NOTICE-pc_rebuild_7-distribution-notices.txt"
+  ],
+  "changes": "Normalised, partitioned by country, and search-indexed; original upstream IDs and supplied hierarchy fields retained."
+}

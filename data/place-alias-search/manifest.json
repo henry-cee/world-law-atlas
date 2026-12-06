@@ -1,0 +1,19 @@
+{
+  "source": "GeoNames alternateNamesV2",
+  "sourceURL": "https://download.geonames.org/export/dump/alternateNamesV2.zip",
+  "license": "CC-BY-4.0",
+  "attribution": "GeoNames (www.geonames.org)",
+  "retrievedAt": "2026-12-06T23:50:09.686656+00:00",
+  "lastModified": "Sun, 06 Dec 2026 03:55:29 GMT",
+  "archiveBytes": 205218024,
+  "primaryGeoNamesRecordsIndexed": 5958161,
+  "languageTaggedSourceRows": 9677643,
+  "matchedAlternateNames": 3468225,
+  "primaryNativeScriptNames": 352,
+  "searchRecords": 3468577,
+  "matchedPlaceIDs": 1979248,
+  "languageCount": 609,
+  "searchShardCount": 280336,
+  "scope": "Language-coded alternate names, preferred names, short names, colloquial names, and historic names linked to GeoNames place IDs.",
+  "completeness": "Alternate-name coverage depends on GeoNames contributions and is not a guarantee that every local-language spelling is represented."
+}
