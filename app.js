@@ -248,7 +248,8 @@ function mountForeignAdminDivision(c,s,d,pack){
   if(d.externalSource==="geoBoundaries gbOpen"){
     const match=(pack.divisions||[]).find(item=>item.level===d.level && folded(item.name)===folded(d.name));
     if(!match){
-      const sourceHref=d.boundarySourceURL&&/^https?:\\/\\//i.test(d.boundarySourceURL)?d.boundarySourceURL:(d.boundarySourceURL?"https://"+d.boundarySourceURL:"");
+      const rawSource=d.boundarySourceURL||"";
+      const sourceHref=rawSource.startsWith("https://")||rawSource.startsWith("http://")?rawSource:(rawSource?"https://"+rawSource:"");
       panel.innerHTML='<div class="detail-list"><div class="detail-row"><span>Administrative level</span><span>ADM'+d.level+'</span></div><div class="detail-row"><span>Local designation</span><span>'+esc(d.boundaryCanonical||d.boundaryType||"Administrative area")+'</span></div><div class="detail-row"><span>Source</span><span>'+esc(d.boundarySource||"geoBoundaries gbOpen")+'</span></div><div class="detail-row"><span>Reference year</span><span>'+esc(d.boundaryYearRepresented||"Not stated")+'</span></div><div class="detail-row"><span>Licence</span><span>'+esc(d.boundaryLicense||"Not stated by source")+'</span></div></div>'+
         (sourceHref?'<p class="section-description"><a href="'+esc(sourceHref)+'" target="_blank" rel="noopener">Open original boundary source</a></p>':'')+
         notice("This administrative unit is recorded in geoBoundaries. It has not been assigned to a GeoNames parent or city list because a reliable parent match was not supplied.","Cross-source link not verified");
