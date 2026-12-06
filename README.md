@@ -11,7 +11,8 @@ The deployed first interface is organised around **two bottom tabs only: Home an
 - Search across the global country / area directory.
 - Continent and geographic-region browsing.
 - Country profile pages with national constitution, national laws, subnational jurisdictions and local-place entry points.
-- Nigeria test hierarchy: country → 36 states plus FCT → state capital / LGA → ward.
+- Nigeria test hierarchy: country → 36 states plus FCT → state capital / populated place / LGA → ward.
+- 929 GeoNames populated-place records, mapped to all 37 state-level entities and available in state pages, dropdown selection and global search.
 - Back navigation and breadcrumbs on location pages.
 - Country, state and city / local-area dropdown selection.
 
@@ -33,7 +34,7 @@ The deployed first interface is organised around **two bottom tabs only: Home an
 - `data/world-jurisdictions.json`: 250 country / area records. This includes territories and other country/area entries; it is not 250 sovereign states.
 - `data/nigeria-administrative-divisions.json`: 37 state-level entities (36 states plus FCT), 774 LGAs and 8,799 wards.
 
-**Nigeria terminology:** state capitals are listed separately. LGAs are not cities, and wards are administrative records, not a complete gazetteer of towns, villages or neighbourhoods. A separate 928-place GeoNames-derived Nigerian populated-places dataset has been identified, but is not yet imported into this repository.
+**Nigeria terminology:** state capitals are listed separately. The populated-place layer contains 929 GeoNames `cities500` entries (population above 500 or administrative seats down to PPLA4); it is not every settlement. LGAs are local-government areas, not cities, and wards are administrative records, not a complete gazetteer of towns, villages or neighbourhoods. See [DATA_SOURCES.md](DATA_SOURCES.md) for the source, licence, retrieval date and limitations.
 
 Full attribution and licensing details are in [DATA_SOURCES.md](DATA_SOURCES.md).
 
@@ -62,7 +63,7 @@ This is a static web application. Open `index.html` in a browser or serve the re
 ## GitHub Pages
 
 The repository includes:
-- `.github/workflows/pages.yml` — publishes the static application to GitHub Pages on pushes to `main`.
+- `.github/workflows/pages.yml` — periodically refreshes the GeoNames Nigeria populated-place index, publishes the static application to GitHub Pages on pushes to `main`, and supports manual data refresh through workflow dispatch.
 - `.github/workflows/validate.yml` — checks JavaScript syntax and confirms required app-shell files exist.
 
 GitHub Pages should use **Build and deployment → Source: GitHub Actions**.
@@ -73,4 +74,4 @@ World Law Atlas is a legal-information and research product, not a substitute fo
 
 ## Project status
 
-**Location-first interface and geographic directory — implemented.** The 2-tab UX and Nigeria's current administrative hierarchy are committed. City gazetteer expansion, verified legal document ingestion, live AI, authentication and production automation remain future implementation work.
+**Location-first interface and geographic directory — implemented.** The 2-tab UX, worldwide country/area directory, Nigeria's 37 state-level entities, 774 LGAs, 8,799 wards and 929 populated-place records are committed. Verified legal-document ingestion, live AI, authentication and production legal-source automation remain future implementation work.
