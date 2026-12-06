@@ -4,7 +4,7 @@ const S = { countries: [], ng: null, places: [], index: [], searchShards: {}, se
 const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const country = code => S.countries.find(x => x.alpha2 === code);
 const stateById = id => S.ng && S.ng.states.find(x => x.id === id);
-const folded = value => String(value || "").normalize("NFD").replace(/\\p{M}/gu,"").toLowerCase().trim();
+const folded = value => String(value || "").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().trim();
 function searchBucket(query) {
   const key=folded(query).replace(/^[^a-z0-9]+/,"");
   return key ? key[0] : "_";
