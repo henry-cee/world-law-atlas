@@ -1,9 +1,38 @@
 
 const $ = id => document.getElementById(id);
-const S = { countries: [], ng: null, places: [], index: [], page: "home", stack: [], chats: [], activeChat: null, theme: "system" };
+const S = { countries: [], ng: null, places: [], index: [], searchShards: {}, searchCandidates: [], countryPacks: {}, page: "home", stack: [], chats: [], activeChat: null, theme: "system" };
 const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const country = code => S.countries.find(x => x.alpha2 === code);
 const stateById = id => S.ng && S.ng.states.find(x => x.id === id);
+const folded = value => String(value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().trim();
+function searchBucket(query) {
+  const key=folded(query).replace(/^[^a-z0-9]+/,"");
+  return key ? key[0] : "_";
+}
+async function fetchGzipJson(path) {
+  const response=await fetch(path,{cache:"force-cache"});
+  if(!response.ok) throw new Error("Location data unavailable: "+path);
+  if(!("DecompressionStream" in window)) throw new Error("This browser does not support compressed gazetteer data.");
+  const stream=response.body.pipeThrough(new DecompressionStream("gzip"));
+  return await new Response(stream).json();
+}
+async function loadCountryPack(code) {
+  if(S.countryPacks[code]) return S.countryPacks[code];
+  const pack=await fetchGzipJson("./data/places/"+code+".json.gz");
+  S.countryPacks[code]=pack;
+  return pack;
+}
+async function loadSearchShard(query) {
+  const key=searchBucket(query);
+  if(S.searchShards[key]) return S.searchShards[key];
+  if(!S.loadingSearchShards) S.loadingSearchShards={};
+  if(!S.loadingSearchShards[key]) {
+    S.loadingSearchShards[key]=fetchGzipJson("./data/place-search/"+key+".json.gz")
+      .then(rows=>(S.searchShards[key]=rows))
+      .finally(()=>{delete S.loadingSearchShards[key];});
+  }
+  return await S.loadingSearchShards[key];
+}
 const toast = message => { const n=$("toast"); n.textContent=message; n.classList.add("show"); clearTimeout(window.atlasToast); window.atlasToast=setTimeout(()=>n.classList.remove("show"),2600); };
 const save = (k,v) => { try { localStorage.setItem(k,JSON.stringify(v)); } catch(e) {} };
 const load = (k,d) => { try { const v=localStorage.getItem(k); return v?JSON.parse(v):d; } catch(e) { return d; } };
