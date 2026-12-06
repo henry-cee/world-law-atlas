@@ -4,7 +4,7 @@ const S = { countries: [], ng: null, places: [], index: [], searchShards: {}, se
 const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const country = code => S.countries.find(x => x.alpha2 === code);
 const stateById = id => S.ng && S.ng.states.find(x => x.id === id);
-const folded = value => String(value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().trim();
+const folded = value => String(value || "").normalize("NFD").replace(/\\p{M}/gu,"").toLowerCase().trim();
 function searchBucket(query) {
   const key=folded(query).replace(/^[^a-z0-9]+/,"");
   return key ? key[0] : "_";
@@ -200,6 +200,11 @@ function renderLocation(){
       const panel=$("foreignStatePlaces");if(panel)panel.innerHTML='<div class="empty-panel"><strong>State location pack unavailable</strong><p>'+esc(error.message)+'</p></div>';
     });
   }
+  if(p.type==="state" && c.alpha2==="NG"){
+    loadCountryPack("NG").then(pack=>mountForeignStatePlaces(c,p.state,pack)).catch(error=>{
+      const panel=$("countryGazetteerPlaces");if(panel)panel.innerHTML='<div class="empty-panel"><strong>Global Nigeria place data unavailable</strong><p>'+esc(error.message)+'</p></div>';
+    });
+  }
 }
 function locationAction(action,id){
   const p=S.pageData,c=p.country||country("NG"),s=p.state;
@@ -216,6 +221,10 @@ function locationAction(action,id){
   else if(["constitution","national-laws","state-constitution","state-laws","subdivisions","local-places"].includes(action)){
     if(action==="subdivisions"&&c.alpha2==="NG"){toast("Choose one of the Nigerian states shown below.");return;}
     if(action==="local-places"&&c.alpha2==="NG"){toast("Choose a state to browse its capital and local areas.");return;}
+    if((action==="subdivisions"||action==="local-places")&&c.alpha2!=="NG"){
+      $("foreignAdminPanel")?.scrollIntoView({behavior:"smooth",block:"start"});
+      return;
+    }
     navigate({type:action,country:c,state:s});
   } else if(action==="back-state")openState(c,s);
 }
