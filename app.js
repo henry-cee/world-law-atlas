@@ -433,7 +433,15 @@ function worldRecordCandidate(row){
   const codes=[row.admin1Code||"",row.admin2Code||"",row.admin3Code||"",row.admin4Code||""];
   const divisionCode=codes.slice(0,adminLevel).filter(Boolean).join(".");
   const parentCode=codes.slice(0,Math.max(0,adminLevel-1)).filter(Boolean).join(".");
-  const state=row.admin1Name?{id:row.admin1Code||row.id,name:row.admin1Name,code:row.admin1Code||"",countryCode:row.countryCode}:null;
+  let state=null;
+  if(row.admin1Name){
+    if(c.alpha2==="NG" && S.ng){
+      const key=folded(row.admin1Name).replace(/\\s+state$/,"");
+      state=S.ng.states.find(x=>folded(x.name)===key)||{id:row.admin1Code||row.id,name:row.admin1Name,code:row.admin1Code||"",countryCode:row.countryCode};
+    }else{
+      state={id:row.admin1Code||row.id,name:row.admin1Name,code:row.admin1Code||"",countryCode:row.countryCode};
+    }
+  }
   const division=adminLevel>1?{level:adminLevel,code:divisionCode,shortCode:codes[adminLevel-1]||"",parentCode,name:row.name,asciiName:row.asciiName,geonameId:row.id}:null;
   const type=isAdmin1?"world-state":adminLevel>1?"world-admin":"world-place";
   const sub=[row.featureCode||"Geographic record",row.admin1Name,row.admin2Name,c.name].filter(Boolean).join(" · ");
@@ -465,7 +473,18 @@ function chooseResult(x){
   else if(x.type==="lga")openLga(x.country,x.state,x.lga);
   else if(x.type==="ward")openWard(x.country,x.state,x.lga,x.ward);
   else if(x.type==="place")openPlace(x.country,x.state,x.place);
-  else if(x.type==="world-state"){loadCountryPack(x.country.alpha2).then(pack=>{const d=getAdmin1Divisions(pack).find(v=>v.code===x.state.code||folded(v.name)===folded(x.name));if(d)openState(x.country,{id:d.code,code:d.code,name:d.name,geonameId:d.geonameId||null});else openPlace(x.country,null,x.place||{id:x.id,name:x.name,featureClass:"A",featureCode:"ADM1"});}).catch(()=>openPlace(x.country,null,x.place||{id:x.id,name:x.name,featureClass:"A",featureCode:"ADM1"}));}
+  else if(x.type==="world-state"){
+    if(x.country.alpha2==="NG"){
+      const matched=S.ng?.states.find(s=>folded(s.name)===folded(x.name).replace(/\\s+state$/,"") || folded(s.name)===folded(x.state?.name||"").replace(/\\s+state$/,""));
+      if(matched)openState(x.country,matched);else openPlace(x.country,x.state,x.place);
+    }else{
+      loadCountryPack(x.country.alpha2).then(pack=>{
+        const d=getAdmin1Divisions(pack).find(v=>v.code===x.state?.code||folded(v.name)===folded(x.name));
+        if(d)openState(x.country,{id:d.code,code:d.code,name:d.name,geonameId:d.geonameId||null});
+        else openPlace(x.country,null,x.place||{id:x.id,name:x.name,featureClass:"A",featureCode:"ADM1"});
+      }).catch(()=>openPlace(x.country,null,x.place||{id:x.id,name:x.name,featureClass:"A",featureCode:"ADM1"}));
+    }
+  }
   else if(x.type==="world-place")openPlace(x.country,x.state,x.place);
   else if(x.type==="world-admin")openAdminDivision(x.country,x.state,x.division);
 }
