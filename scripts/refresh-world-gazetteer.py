@@ -53,8 +53,8 @@ def ascii_key(value: str) -> str:
     return value
 
 
-def read_admin_table(path: Path, level: int) -> dict[tuple[str, str], dict[str, str]]:
-    result: dict[tuple[str, str], dict[str, str]] = {}
+def read_admin_table(path: Path, level: int) -> dict[tuple[str, ...], dict[str, str]]:
+    result: dict[tuple[str, ...], dict[str, str]] = {}
     with path.open("r", encoding="utf-8") as source:
         for line in source:
             fields = line.rstrip("\n").split("\t")
@@ -67,12 +67,14 @@ def read_admin_table(path: Path, level: int) -> dict[tuple[str, str], dict[str, 
             if len(country_code) != 2:
                 continue
             code = parts[level]
-            result[(country_code, code)] = {
+            parent = parts[1] if level == 2 and len(parts) > 2 else ""
+            key = (country_code, parent, code) if level == 2 else (country_code, code)
+            result[key] = {
                 "code": code,
                 "name": fields[1],
                 "asciiName": fields[2] if len(fields) > 2 else fields[1],
                 "geonameId": fields[3] if len(fields) > 3 else None,
-                "parentCode": parts[1] if level == 2 and len(parts) > 2 else None,
+                "parentCode": parent or None,
             }
     return result
 
@@ -99,7 +101,7 @@ def decode_geonames(row: list[str], admin1: dict, admin2: dict):
         return None
 
     a1rec = admin1.get((cc, a1), {})
-    a2rec = admin2.get((cc, a2), {})
+    a2rec = admin2.get((cc, a1, a2), {})
     historical = (
         feature_code.endswith("H")
         or feature_code in {"PPLQ", "PPLW", "PPLCH", "PCLH"}
