@@ -202,6 +202,8 @@ def load_alternate_names(db: sqlite3.Connection, archive: Path) -> tuple[int, in
 
 def write_shards(db: sqlite3.Connection) -> tuple[int, int, int]:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+    for old_file in OUT_DIR.glob("*.json.gz"):
+        old_file.unlink()
     cursor = db.execute("""
         SELECT bucket, alt_id, geoid, language, alt_name, preferred, short_name,
                colloquial, historic, from_date, to_date, primary_name, primary_ascii,
@@ -210,7 +212,8 @@ def write_shards(db: sqlite3.Connection) -> tuple[int, int, int]:
         ORDER BY bucket, lower(alt_name), geoid
     """)
     current_bucket = None
-    output = None
+    raw_output = None
+    gzip_output = None
     text_output = None
     shard_count = 0
     record_count = 0
@@ -222,10 +225,12 @@ def write_shards(db: sqlite3.Connection) -> tuple[int, int, int]:
                 if text_output:
                     text_output.write("]")
                     text_output.close()
+                    raw_output.close()
                 current_bucket = bucket
                 path = OUT_DIR / f"{bucket}.json.gz"
-                output = gzip.GzipFile(filename="", mode="wb", fileobj=path.open("wb"), mtime=0)
-                text_output = io.TextIOWrapper(output, encoding="utf-8")
+                raw_output = path.open("wb")
+                gzip_output = gzip.GzipFile(filename="", mode="wb", fileobj=raw_output, mtime=0)
+                text_output = io.TextIOWrapper(gzip_output, encoding="utf-8")
                 text_output.write("[")
                 shard_count += 1
                 comma = False
@@ -250,9 +255,12 @@ def write_shards(db: sqlite3.Connection) -> tuple[int, int, int]:
         if text_output:
             text_output.write("]")
             text_output.close()
+            raw_output.close()
     finally:
         if text_output and not text_output.closed:
             text_output.close()
+        if raw_output and not raw_output.closed:
+            raw_output.close()
     languages = db.execute("SELECT COUNT(DISTINCT language) FROM aliases").fetchone()[0]
     geonames = db.execute("SELECT COUNT(DISTINCT geoid) FROM aliases").fetchone()[0]
     return record_count, shard_count, languages
