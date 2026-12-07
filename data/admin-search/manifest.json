@@ -1,7 +1,7 @@
 {
   "source": "geoBoundaries gbOpen current API",
   "api": "https://www.geoboundaries.org/api/current/gbOpen/ALL/ADM{level}/",
-  "retrievedAt": "2026-12-06T23:47:14.180636+00:00",
+  "retrievedAt": "2026-12-07T05:35:25.351629+00:00",
   "countryPacks": 249,
   "metadataRecords": 486,
   "layersByLevel": {
