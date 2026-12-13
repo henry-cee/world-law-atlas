@@ -37,7 +37,7 @@ PATH_HINT = re.compile(
     r"konstitutsia|constitucion|constituicao|costituzione|fundamental[-_ ]law)",
     re.I,
 )
-NONCOMMERCIAL = re.compile(r"\bnon[- ]commercial\b|\bCC\s*BY\s*[- ]?NC\b|\bNC\s*4\.0\b", re.I)
+NONCOMMERCIAL = re.compile(r"\\bnon[- ]commercial(?:e)?\\b|\\bno\\s+comercial\\b|\\buso\\s+no\\s+comercial\\b|\\buso\\s+n[aã]o\\s+comercial\\b|\\bCC\\s*BY\\s*[- ]?NC\\b|\\bNC\\s*4\\.0\\b", re.I)
 ALLOW_PHRASES = [
     "not protected by copyright",
     "not subject to copyright",
