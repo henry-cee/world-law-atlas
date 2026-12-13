@@ -46,7 +46,15 @@ ALLOW_PHRASES = [
     "public domain",
     "in the public domain",
     "no copyright in",
-    "official legal texts",
+    "no protegidos por derechos de autor",
+    "no están protegidos por derechos de autor",
+    "não são protegidos por direitos de autor",
+    "não estão protegidos por direitos de autor",
+    "ne sont pas protégés par le droit d’auteur",
+    "ne sont pas protégés par le droit d auteur",
+    "textes officiels non protégés par le droit d’auteur",
+    "domaine public",
+    "dominio publico",
     "official texts are excluded from copyright",
     "official texts are not subject to copyright",
     "normative acts and official translations",
@@ -118,7 +126,7 @@ def get_text(url: str) -> str | None:
 def rights_section(readme: str) -> str:
     lines = readme.splitlines()
     for i, line in enumerate(lines):
-        if re.match(r"^#{1,4}\s+.*(?:copyright|licen[cs]e|reuse|rights).*", line, re.I):
+        if re.match(r"^#{1,4}\s+.*(?:copyright|licen[cs]e|reuse|rights|droits|derechos|direito[s]?|droit d.?auteur|propriete intellectuelle|propiedad intelectual|dominio publico|domaine public|legal notice|terms of use|conditions of use).*", line, re.I):
             end = i + 1
             while end < len(lines) and not re.match(r"^#{1,4}\s+", lines[end]):
                 end += 1
