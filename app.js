@@ -764,7 +764,7 @@ async function openConstitutionDocument(countryCode,documentId){
       '<div class="constitution-reader-tools"><label><span>SEARCH THIS CONSTITUTION</span><input type="search" id="constitutionTextSearch" placeholder="Search words, articles or sections…"></label><span id="constitutionSearchCount">'+sections.length+' sections</span></div>'+
       '<nav class="constitution-toc" aria-label="Constitution table of contents"><strong>CONTENTS</strong><div>'+sections.map((section,index)=>'<a href="#constitution-section-'+index+'">'+esc(section.title||section.reference||("Section "+(index+1)))+'</a>').join("")+'</div></nav>'+
       '<div class="constitution-full-text">'+sectionMarkup+'</div>'+
-      '<div class="constitution-source-note"><strong>Source:</strong> '+esc(doc.issuingAuthority||"Not recorded")+'<br><strong>Official source record:</strong> '+esc(doc.officialSourceUrl||"Not recorded")+'<br><strong>Last verified:</strong> '+esc(doc.lastVerified||"Not recorded")+'</div>';
+      '<div class="constitution-source-note"><strong>Issuing authority:</strong> '+esc(doc.issuingAuthority||"Not recorded")+'<br><strong>Source record:</strong> Retained in the Atlas document metadata; this reader has no external reading link.<br><strong>Last verified:</strong> '+esc(doc.lastVerified||"Not yet verified")+'</div>';
     const search=$("constitutionTextSearch");
     search.addEventListener("input",()=>{
       const query=folded(search.value);
