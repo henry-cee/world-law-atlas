@@ -1,0 +1,5075 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-13",
+  "title": "World Law Atlas Constitution Catalogue",
+  "coveragePolicy": {
+    "equalTreatment": true,
+    "directoryEntries": 250,
+    "rule": "Every country and area in the World Law Atlas directory is tracked using the same verification, currency, language, source and reuse standards. No jurisdiction receives a higher evidence standard or priority.",
+    "important": "A missing document record means the constitutional source has not yet been verified and loaded. It does not mean the jurisdiction has no constitution or constitutional framework.",
+    "constitutionalSystems": "Where a jurisdiction does not have one consolidated written constitution, record its constitutional framework and the authoritative constitutional instruments that collectively form it. For dependent territories, record the instruments and parent-jurisdiction relationship that legally apply."
+  },
+  "acceptedStatuses": [
+    "research-pending",
+    "source-candidate-found",
+    "official-text-verified",
+    "framework-verified-no-single-text",
+    "source-unavailable-after-review",
+    "conflicting-authoritative-sources"
+  ],
+  "documentRequirements": [
+    "Jurisdiction and document title",
+    "Official issuing authority and HTTPS source URL",
+    "Document type and original language",
+    "Adoption, commencement, consolidation and amendment dates where applicable",
+    "Current, historical, repealed or draft status",
+    "Verification date and reviewer/source provenance",
+    "Reuse permission or link-only restriction",
+    "Amendment and replacement relationships"
+  ],
+  "publicationRules": [
+    "Do not infer that no constitution exists from an empty search result.",
+    "Do not call a document current based only on a secondary index.",
+    "Verify the latest consolidated text and all amendments against an authoritative source.",
+    "Keep original-language text distinct from translations and record the translator.",
+    "Do not publish a full-text copy unless reuse is permitted; otherwise link to the official source.",
+    "Keep historical, draft, suspended, repealed and current instruments separately labelled.",
+    "A non-codified constitutional system must be represented by its authoritative constituent instruments, not by an invented single-text document."
+  ],
+  "discoverySources": [
+    {
+      "id": "constitute-project",
+      "name": "Comparative Constitutions Project — Constitute",
+      "url": "https://www.constituteproject.org/constitutions",
+      "role": "Constitution discovery and comparative reference",
+      "sourceClass": "secondary-index",
+      "usePolicy": "Link to the source. Do not mirror full text or translated materials by default. The site states that some third-party copyrighted material is included and that its own content is provided under CC BY-NC 3.0."
+    },
+    {
+      "id": "icl-project",
+      "name": "International Constitutional Law Project",
+      "url": "https://www.servat.unibe.ch/icl/",
+      "role": "Supplementary constitutional text discovery",
+      "sourceClass": "secondary-reference",
+      "usePolicy": "Verify every entry against the current official jurisdiction source before marking it current."
+    },
+    {
+      "id": "constitutionnet",
+      "name": "ConstitutionNet — International IDEA",
+      "url": "https://constitutionnet.org/",
+      "role": "Constitution-making resources and primary-source discovery",
+      "sourceClass": "research-reference",
+      "usePolicy": "Use as a discovery aid; not a substitute for an official current text."
+    },
+    {
+      "id": "yale-foreign-law-research",
+      "name": "Yale Law Library — Researching World Constitutions",
+      "url": "https://library.law.yale.edu/news/researching-world-constitutions",
+      "role": "Research guide to official gazettes and comparative constitutional sources",
+      "sourceClass": "research-guide",
+      "usePolicy": "Use to locate official gazettes and national legal repositories."
+    }
+  ],
+  "entries": [
+    {
+      "countryCode": "AF",
+      "alpha3": "AFG",
+      "name": "Afghanistan",
+      "officialName": "Islamic Republic of Afghanistan",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Asia",
+        "subregion": "Southern Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "AX",
+      "alpha3": "ALA",
+      "name": "Åland Islands",
+      "officialName": "Åland Islands",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Europe",
+        "subregion": "Northern Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "AL",
+      "alpha3": "ALB",
+      "name": "Albania",
+      "officialName": "Republic of Albania",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Europe",
+        "subregion": "Southeast Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "DZ",
+      "alpha3": "DZA",
+      "name": "Algeria",
+      "officialName": "People's Democratic Republic of Algeria",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Northern Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "AS",
+      "alpha3": "ASM",
+      "name": "American Samoa",
+      "officialName": "American Samoa",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Oceania",
+        "subregion": "Polynesia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "AD",
+      "alpha3": "AND",
+      "name": "Andorra",
+      "officialName": "Principality of Andorra",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Europe",
+        "subregion": "Southern Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "AO",
+      "alpha3": "AGO",
+      "name": "Angola",
+      "officialName": "Republic of Angola",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Middle Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "AI",
+      "alpha3": "AIA",
+      "name": "Anguilla",
+      "officialName": "Anguilla",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Americas",
+        "subregion": "Caribbean"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "AQ",
+      "alpha3": "ATA",
+      "name": "Antarctica",
+      "officialName": "Antarctica",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Antarctic",
+        "subregion": ""
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "AG",
+      "alpha3": "ATG",
+      "name": "Antigua and Barbuda",
+      "officialName": "Antigua and Barbuda",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Americas",
+        "subregion": "Caribbean"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "AR",
+      "alpha3": "ARG",
+      "name": "Argentina",
+      "officialName": "Argentine Republic",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Americas",
+        "subregion": "South America"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "AM",
+      "alpha3": "ARM",
+      "name": "Armenia",
+      "officialName": "Republic of Armenia",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Asia",
+        "subregion": "Western Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "AW",
+      "alpha3": "ABW",
+      "name": "Aruba",
+      "officialName": "Aruba",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Americas",
+        "subregion": "Caribbean"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "AU",
+      "alpha3": "AUS",
+      "name": "Australia",
+      "officialName": "Commonwealth of Australia",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Oceania",
+        "subregion": "Australia and New Zealand"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "AT",
+      "alpha3": "AUT",
+      "name": "Austria",
+      "officialName": "Republic of Austria",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Europe",
+        "subregion": "Central Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "AZ",
+      "alpha3": "AZE",
+      "name": "Azerbaijan",
+      "officialName": "Republic of Azerbaijan",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Asia",
+        "subregion": "Western Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "BS",
+      "alpha3": "BHS",
+      "name": "Bahamas",
+      "officialName": "Commonwealth of the Bahamas",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Americas",
+        "subregion": "Caribbean"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "BH",
+      "alpha3": "BHR",
+      "name": "Bahrain",
+      "officialName": "Kingdom of Bahrain",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Asia",
+        "subregion": "Western Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "BD",
+      "alpha3": "BGD",
+      "name": "Bangladesh",
+      "officialName": "People's Republic of Bangladesh",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Asia",
+        "subregion": "Southern Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "BB",
+      "alpha3": "BRB",
+      "name": "Barbados",
+      "officialName": "Barbados",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Americas",
+        "subregion": "Caribbean"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "BY",
+      "alpha3": "BLR",
+      "name": "Belarus",
+      "officialName": "Republic of Belarus",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Europe",
+        "subregion": "Eastern Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "BE",
+      "alpha3": "BEL",
+      "name": "Belgium",
+      "officialName": "Kingdom of Belgium",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Europe",
+        "subregion": "Western Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "BZ",
+      "alpha3": "BLZ",
+      "name": "Belize",
+      "officialName": "Belize",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Americas",
+        "subregion": "Central America"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "BJ",
+      "alpha3": "BEN",
+      "name": "Benin",
+      "officialName": "Republic of Benin",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Western Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "BM",
+      "alpha3": "BMU",
+      "name": "Bermuda",
+      "officialName": "Bermuda",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Americas",
+        "subregion": "North America"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "BT",
+      "alpha3": "BTN",
+      "name": "Bhutan",
+      "officialName": "Kingdom of Bhutan",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Asia",
+        "subregion": "Southern Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "BO",
+      "alpha3": "BOL",
+      "name": "Bolivia",
+      "officialName": "Plurinational State of Bolivia",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Americas",
+        "subregion": "South America"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "BA",
+      "alpha3": "BIH",
+      "name": "Bosnia and Herzegovina",
+      "officialName": "Bosnia and Herzegovina",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Europe",
+        "subregion": "Southeast Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "BW",
+      "alpha3": "BWA",
+      "name": "Botswana",
+      "officialName": "Republic of Botswana",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Southern Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "BV",
+      "alpha3": "BVT",
+      "name": "Bouvet Island",
+      "officialName": "Bouvet Island",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Antarctic",
+        "subregion": ""
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "BR",
+      "alpha3": "BRA",
+      "name": "Brazil",
+      "officialName": "Federative Republic of Brazil",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Americas",
+        "subregion": "South America"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "IO",
+      "alpha3": "IOT",
+      "name": "British Indian Ocean Territory",
+      "officialName": "British Indian Ocean Territory",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Africa",
+        "subregion": "Eastern Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "VG",
+      "alpha3": "VGB",
+      "name": "British Virgin Islands",
+      "officialName": "Virgin Islands",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Americas",
+        "subregion": "Caribbean"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "BN",
+      "alpha3": "BRN",
+      "name": "Brunei",
+      "officialName": "Nation of Brunei, Abode of Peace",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Asia",
+        "subregion": "South-Eastern Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "BG",
+      "alpha3": "BGR",
+      "name": "Bulgaria",
+      "officialName": "Republic of Bulgaria",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Europe",
+        "subregion": "Southeast Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "BF",
+      "alpha3": "BFA",
+      "name": "Burkina Faso",
+      "officialName": "Burkina Faso",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Western Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "BI",
+      "alpha3": "BDI",
+      "name": "Burundi",
+      "officialName": "Republic of Burundi",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Eastern Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "KH",
+      "alpha3": "KHM",
+      "name": "Cambodia",
+      "officialName": "Kingdom of Cambodia",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Asia",
+        "subregion": "South-Eastern Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "CM",
+      "alpha3": "CMR",
+      "name": "Cameroon",
+      "officialName": "Republic of Cameroon",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Middle Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "CA",
+      "alpha3": "CAN",
+      "name": "Canada",
+      "officialName": "Canada",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Americas",
+        "subregion": "North America"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "CV",
+      "alpha3": "CPV",
+      "name": "Cape Verde",
+      "officialName": "Republic of Cabo Verde",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Western Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "BQ",
+      "alpha3": "BES",
+      "name": "Caribbean Netherlands",
+      "officialName": "Bonaire, Sint Eustatius and Saba",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Americas",
+        "subregion": "Caribbean"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "KY",
+      "alpha3": "CYM",
+      "name": "Cayman Islands",
+      "officialName": "Cayman Islands",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Americas",
+        "subregion": "Caribbean"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "CF",
+      "alpha3": "CAF",
+      "name": "Central African Republic",
+      "officialName": "Central African Republic",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Middle Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "TD",
+      "alpha3": "TCD",
+      "name": "Chad",
+      "officialName": "Republic of Chad",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Middle Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "CL",
+      "alpha3": "CHL",
+      "name": "Chile",
+      "officialName": "Republic of Chile",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Americas",
+        "subregion": "South America"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "CN",
+      "alpha3": "CHN",
+      "name": "China",
+      "officialName": "People's Republic of China",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Asia",
+        "subregion": "Eastern Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "CX",
+      "alpha3": "CXR",
+      "name": "Christmas Island",
+      "officialName": "Territory of Christmas Island",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Oceania",
+        "subregion": "Australia and New Zealand"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "CC",
+      "alpha3": "CCK",
+      "name": "Cocos (Keeling) Islands",
+      "officialName": "Territory of the Cocos (Keeling) Islands",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Oceania",
+        "subregion": "Australia and New Zealand"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "CO",
+      "alpha3": "COL",
+      "name": "Colombia",
+      "officialName": "Republic of Colombia",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Americas",
+        "subregion": "South America"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "KM",
+      "alpha3": "COM",
+      "name": "Comoros",
+      "officialName": "Union of the Comoros",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Eastern Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "CG",
+      "alpha3": "COG",
+      "name": "Congo",
+      "officialName": "Republic of the Congo",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Middle Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "CK",
+      "alpha3": "COK",
+      "name": "Cook Islands",
+      "officialName": "Cook Islands",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Oceania",
+        "subregion": "Polynesia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "CR",
+      "alpha3": "CRI",
+      "name": "Costa Rica",
+      "officialName": "Republic of Costa Rica",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Americas",
+        "subregion": "Central America"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "HR",
+      "alpha3": "HRV",
+      "name": "Croatia",
+      "officialName": "Republic of Croatia",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Europe",
+        "subregion": "Southeast Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "CU",
+      "alpha3": "CUB",
+      "name": "Cuba",
+      "officialName": "Republic of Cuba",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Americas",
+        "subregion": "Caribbean"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "CW",
+      "alpha3": "CUW",
+      "name": "Curaçao",
+      "officialName": "Country of Curaçao",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Americas",
+        "subregion": "Caribbean"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "CY",
+      "alpha3": "CYP",
+      "name": "Cyprus",
+      "officialName": "Republic of Cyprus",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Europe",
+        "subregion": "Southern Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "CZ",
+      "alpha3": "CZE",
+      "name": "Czechia",
+      "officialName": "Czech Republic",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Europe",
+        "subregion": "Central Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "DK",
+      "alpha3": "DNK",
+      "name": "Denmark",
+      "officialName": "Kingdom of Denmark",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Europe",
+        "subregion": "Northern Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "DJ",
+      "alpha3": "DJI",
+      "name": "Djibouti",
+      "officialName": "Republic of Djibouti",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Eastern Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "DM",
+      "alpha3": "DMA",
+      "name": "Dominica",
+      "officialName": "Commonwealth of Dominica",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Americas",
+        "subregion": "Caribbean"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "DO",
+      "alpha3": "DOM",
+      "name": "Dominican Republic",
+      "officialName": "Dominican Republic",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Americas",
+        "subregion": "Caribbean"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "CD",
+      "alpha3": "COD",
+      "name": "DR Congo",
+      "officialName": "Democratic Republic of the Congo",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Middle Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "EC",
+      "alpha3": "ECU",
+      "name": "Ecuador",
+      "officialName": "Republic of Ecuador",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Americas",
+        "subregion": "South America"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "EG",
+      "alpha3": "EGY",
+      "name": "Egypt",
+      "officialName": "Arab Republic of Egypt",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Northern Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "SV",
+      "alpha3": "SLV",
+      "name": "El Salvador",
+      "officialName": "Republic of El Salvador",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Americas",
+        "subregion": "Central America"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "GQ",
+      "alpha3": "GNQ",
+      "name": "Equatorial Guinea",
+      "officialName": "Republic of Equatorial Guinea",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Middle Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "ER",
+      "alpha3": "ERI",
+      "name": "Eritrea",
+      "officialName": "State of Eritrea",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Eastern Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "EE",
+      "alpha3": "EST",
+      "name": "Estonia",
+      "officialName": "Republic of Estonia",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Europe",
+        "subregion": "Northern Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "SZ",
+      "alpha3": "SWZ",
+      "name": "Eswatini",
+      "officialName": "Kingdom of Eswatini",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Southern Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "ET",
+      "alpha3": "ETH",
+      "name": "Ethiopia",
+      "officialName": "Federal Democratic Republic of Ethiopia",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Eastern Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "FK",
+      "alpha3": "FLK",
+      "name": "Falkland Islands",
+      "officialName": "Falkland Islands",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Americas",
+        "subregion": "South America"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "FO",
+      "alpha3": "FRO",
+      "name": "Faroe Islands",
+      "officialName": "Faroe Islands",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Europe",
+        "subregion": "Northern Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "FJ",
+      "alpha3": "FJI",
+      "name": "Fiji",
+      "officialName": "Republic of Fiji",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Oceania",
+        "subregion": "Melanesia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "FI",
+      "alpha3": "FIN",
+      "name": "Finland",
+      "officialName": "Republic of Finland",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Europe",
+        "subregion": "Northern Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "FR",
+      "alpha3": "FRA",
+      "name": "France",
+      "officialName": "French Republic",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Europe",
+        "subregion": "Western Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "GF",
+      "alpha3": "GUF",
+      "name": "French Guiana",
+      "officialName": "Guiana",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Americas",
+        "subregion": "South America"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "PF",
+      "alpha3": "PYF",
+      "name": "French Polynesia",
+      "officialName": "French Polynesia",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Oceania",
+        "subregion": "Polynesia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "TF",
+      "alpha3": "ATF",
+      "name": "French Southern and Antarctic Lands",
+      "officialName": "Territory of the French Southern and Antarctic Lands",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Antarctic",
+        "subregion": ""
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "GA",
+      "alpha3": "GAB",
+      "name": "Gabon",
+      "officialName": "Gabonese Republic",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Middle Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "GM",
+      "alpha3": "GMB",
+      "name": "Gambia",
+      "officialName": "Republic of the Gambia",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Western Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "GE",
+      "alpha3": "GEO",
+      "name": "Georgia",
+      "officialName": "Georgia",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Asia",
+        "subregion": "Western Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "DE",
+      "alpha3": "DEU",
+      "name": "Germany",
+      "officialName": "Federal Republic of Germany",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Europe",
+        "subregion": "Western Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "GH",
+      "alpha3": "GHA",
+      "name": "Ghana",
+      "officialName": "Republic of Ghana",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Western Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "GI",
+      "alpha3": "GIB",
+      "name": "Gibraltar",
+      "officialName": "Gibraltar",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Europe",
+        "subregion": "Southern Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "GR",
+      "alpha3": "GRC",
+      "name": "Greece",
+      "officialName": "Hellenic Republic",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Europe",
+        "subregion": "Southern Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "GL",
+      "alpha3": "GRL",
+      "name": "Greenland",
+      "officialName": "Greenland",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Americas",
+        "subregion": "North America"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "GD",
+      "alpha3": "GRD",
+      "name": "Grenada",
+      "officialName": "Grenada",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Americas",
+        "subregion": "Caribbean"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "GP",
+      "alpha3": "GLP",
+      "name": "Guadeloupe",
+      "officialName": "Guadeloupe",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Americas",
+        "subregion": "Caribbean"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "GU",
+      "alpha3": "GUM",
+      "name": "Guam",
+      "officialName": "Guam",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Oceania",
+        "subregion": "Micronesia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "GT",
+      "alpha3": "GTM",
+      "name": "Guatemala",
+      "officialName": "Republic of Guatemala",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Americas",
+        "subregion": "Central America"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "GG",
+      "alpha3": "GGY",
+      "name": "Guernsey",
+      "officialName": "Bailiwick of Guernsey",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Europe",
+        "subregion": "Northern Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "GN",
+      "alpha3": "GIN",
+      "name": "Guinea",
+      "officialName": "Republic of Guinea",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Western Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "GW",
+      "alpha3": "GNB",
+      "name": "Guinea-Bissau",
+      "officialName": "Republic of Guinea-Bissau",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Western Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "GY",
+      "alpha3": "GUY",
+      "name": "Guyana",
+      "officialName": "Co-operative Republic of Guyana",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Americas",
+        "subregion": "South America"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "HT",
+      "alpha3": "HTI",
+      "name": "Haiti",
+      "officialName": "Republic of Haiti",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Americas",
+        "subregion": "Caribbean"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "HM",
+      "alpha3": "HMD",
+      "name": "Heard Island and McDonald Islands",
+      "officialName": "Heard Island and McDonald Islands",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Antarctic",
+        "subregion": ""
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "HN",
+      "alpha3": "HND",
+      "name": "Honduras",
+      "officialName": "Republic of Honduras",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Americas",
+        "subregion": "Central America"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "HK",
+      "alpha3": "HKG",
+      "name": "Hong Kong",
+      "officialName": "Hong Kong Special Administrative Region of the People's Republic of China",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Asia",
+        "subregion": "Eastern Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "HU",
+      "alpha3": "HUN",
+      "name": "Hungary",
+      "officialName": "Hungary",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Europe",
+        "subregion": "Central Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "IS",
+      "alpha3": "ISL",
+      "name": "Iceland",
+      "officialName": "Iceland",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Europe",
+        "subregion": "Northern Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "IN",
+      "alpha3": "IND",
+      "name": "India",
+      "officialName": "Republic of India",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Asia",
+        "subregion": "Southern Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "ID",
+      "alpha3": "IDN",
+      "name": "Indonesia",
+      "officialName": "Republic of Indonesia",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Asia",
+        "subregion": "South-Eastern Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "IR",
+      "alpha3": "IRN",
+      "name": "Iran",
+      "officialName": "Islamic Republic of Iran",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Asia",
+        "subregion": "Southern Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "IQ",
+      "alpha3": "IRQ",
+      "name": "Iraq",
+      "officialName": "Republic of Iraq",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Asia",
+        "subregion": "Western Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "IE",
+      "alpha3": "IRL",
+      "name": "Ireland",
+      "officialName": "Republic of Ireland",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Europe",
+        "subregion": "Northern Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "IM",
+      "alpha3": "IMN",
+      "name": "Isle of Man",
+      "officialName": "Isle of Man",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Europe",
+        "subregion": "Northern Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "IL",
+      "alpha3": "ISR",
+      "name": "Israel",
+      "officialName": "State of Israel",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Asia",
+        "subregion": "Western Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "IT",
+      "alpha3": "ITA",
+      "name": "Italy",
+      "officialName": "Italian Republic",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Europe",
+        "subregion": "Southern Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "CI",
+      "alpha3": "CIV",
+      "name": "Ivory Coast",
+      "officialName": "Republic of Côte d'Ivoire",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Western Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "JM",
+      "alpha3": "JAM",
+      "name": "Jamaica",
+      "officialName": "Jamaica",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Americas",
+        "subregion": "Caribbean"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "JP",
+      "alpha3": "JPN",
+      "name": "Japan",
+      "officialName": "Japan",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Asia",
+        "subregion": "Eastern Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "JE",
+      "alpha3": "JEY",
+      "name": "Jersey",
+      "officialName": "Bailiwick of Jersey",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Europe",
+        "subregion": "Northern Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "JO",
+      "alpha3": "JOR",
+      "name": "Jordan",
+      "officialName": "Hashemite Kingdom of Jordan",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Asia",
+        "subregion": "Western Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "KZ",
+      "alpha3": "KAZ",
+      "name": "Kazakhstan",
+      "officialName": "Republic of Kazakhstan",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Asia",
+        "subregion": "Central Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "KE",
+      "alpha3": "KEN",
+      "name": "Kenya",
+      "officialName": "Republic of Kenya",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Eastern Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "KI",
+      "alpha3": "KIR",
+      "name": "Kiribati",
+      "officialName": "Independent and Sovereign Republic of Kiribati",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Oceania",
+        "subregion": "Micronesia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "XK",
+      "alpha3": "UNK",
+      "name": "Kosovo",
+      "officialName": "Republic of Kosovo",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Europe",
+        "subregion": "Southeast Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "KW",
+      "alpha3": "KWT",
+      "name": "Kuwait",
+      "officialName": "State of Kuwait",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Asia",
+        "subregion": "Western Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "KG",
+      "alpha3": "KGZ",
+      "name": "Kyrgyzstan",
+      "officialName": "Kyrgyz Republic",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Asia",
+        "subregion": "Central Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "LA",
+      "alpha3": "LAO",
+      "name": "Laos",
+      "officialName": "Lao People's Democratic Republic",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Asia",
+        "subregion": "South-Eastern Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "LV",
+      "alpha3": "LVA",
+      "name": "Latvia",
+      "officialName": "Republic of Latvia",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Europe",
+        "subregion": "Northern Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "LB",
+      "alpha3": "LBN",
+      "name": "Lebanon",
+      "officialName": "Lebanese Republic",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Asia",
+        "subregion": "Western Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "LS",
+      "alpha3": "LSO",
+      "name": "Lesotho",
+      "officialName": "Kingdom of Lesotho",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Southern Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "LR",
+      "alpha3": "LBR",
+      "name": "Liberia",
+      "officialName": "Republic of Liberia",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Western Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "LY",
+      "alpha3": "LBY",
+      "name": "Libya",
+      "officialName": "State of Libya",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Northern Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "LI",
+      "alpha3": "LIE",
+      "name": "Liechtenstein",
+      "officialName": "Principality of Liechtenstein",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Europe",
+        "subregion": "Western Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "LT",
+      "alpha3": "LTU",
+      "name": "Lithuania",
+      "officialName": "Republic of Lithuania",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Europe",
+        "subregion": "Northern Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "LU",
+      "alpha3": "LUX",
+      "name": "Luxembourg",
+      "officialName": "Grand Duchy of Luxembourg",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Europe",
+        "subregion": "Western Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "MO",
+      "alpha3": "MAC",
+      "name": "Macau",
+      "officialName": "Macao Special Administrative Region of the People's Republic of China",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Asia",
+        "subregion": "Eastern Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "MG",
+      "alpha3": "MDG",
+      "name": "Madagascar",
+      "officialName": "Republic of Madagascar",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Eastern Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "MW",
+      "alpha3": "MWI",
+      "name": "Malawi",
+      "officialName": "Republic of Malawi",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Eastern Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "MY",
+      "alpha3": "MYS",
+      "name": "Malaysia",
+      "officialName": "Malaysia",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Asia",
+        "subregion": "South-Eastern Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "MV",
+      "alpha3": "MDV",
+      "name": "Maldives",
+      "officialName": "Republic of the Maldives",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Asia",
+        "subregion": "Southern Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "ML",
+      "alpha3": "MLI",
+      "name": "Mali",
+      "officialName": "Republic of Mali",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Western Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "MT",
+      "alpha3": "MLT",
+      "name": "Malta",
+      "officialName": "Republic of Malta",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Europe",
+        "subregion": "Southern Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "MH",
+      "alpha3": "MHL",
+      "name": "Marshall Islands",
+      "officialName": "Republic of the Marshall Islands",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Oceania",
+        "subregion": "Micronesia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "MQ",
+      "alpha3": "MTQ",
+      "name": "Martinique",
+      "officialName": "Martinique",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Americas",
+        "subregion": "Caribbean"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "MR",
+      "alpha3": "MRT",
+      "name": "Mauritania",
+      "officialName": "Islamic Republic of Mauritania",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Western Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "MU",
+      "alpha3": "MUS",
+      "name": "Mauritius",
+      "officialName": "Republic of Mauritius",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Eastern Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "YT",
+      "alpha3": "MYT",
+      "name": "Mayotte",
+      "officialName": "Department of Mayotte",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Africa",
+        "subregion": "Eastern Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "MX",
+      "alpha3": "MEX",
+      "name": "Mexico",
+      "officialName": "United Mexican States",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Americas",
+        "subregion": "North America"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "FM",
+      "alpha3": "FSM",
+      "name": "Micronesia",
+      "officialName": "Federated States of Micronesia",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Oceania",
+        "subregion": "Micronesia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "MD",
+      "alpha3": "MDA",
+      "name": "Moldova",
+      "officialName": "Republic of Moldova",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Europe",
+        "subregion": "Eastern Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "MC",
+      "alpha3": "MCO",
+      "name": "Monaco",
+      "officialName": "Principality of Monaco",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Europe",
+        "subregion": "Western Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "MN",
+      "alpha3": "MNG",
+      "name": "Mongolia",
+      "officialName": "Mongolia",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Asia",
+        "subregion": "Eastern Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "ME",
+      "alpha3": "MNE",
+      "name": "Montenegro",
+      "officialName": "Montenegro",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Europe",
+        "subregion": "Southeast Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "MS",
+      "alpha3": "MSR",
+      "name": "Montserrat",
+      "officialName": "Montserrat",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Americas",
+        "subregion": "Caribbean"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "MA",
+      "alpha3": "MAR",
+      "name": "Morocco",
+      "officialName": "Kingdom of Morocco",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Northern Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "MZ",
+      "alpha3": "MOZ",
+      "name": "Mozambique",
+      "officialName": "Republic of Mozambique",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Eastern Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "MM",
+      "alpha3": "MMR",
+      "name": "Myanmar",
+      "officialName": "Republic of the Union of Myanmar",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Asia",
+        "subregion": "South-Eastern Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "NA",
+      "alpha3": "NAM",
+      "name": "Namibia",
+      "officialName": "Republic of Namibia",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Southern Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "NR",
+      "alpha3": "NRU",
+      "name": "Nauru",
+      "officialName": "Republic of Nauru",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Oceania",
+        "subregion": "Micronesia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "NP",
+      "alpha3": "NPL",
+      "name": "Nepal",
+      "officialName": "Federal Democratic Republic of Nepal",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Asia",
+        "subregion": "Southern Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "NL",
+      "alpha3": "NLD",
+      "name": "Netherlands",
+      "officialName": "Kingdom of the Netherlands",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Europe",
+        "subregion": "Western Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "NC",
+      "alpha3": "NCL",
+      "name": "New Caledonia",
+      "officialName": "New Caledonia",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Oceania",
+        "subregion": "Melanesia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "NZ",
+      "alpha3": "NZL",
+      "name": "New Zealand",
+      "officialName": "New Zealand",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Oceania",
+        "subregion": "Australia and New Zealand"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "NI",
+      "alpha3": "NIC",
+      "name": "Nicaragua",
+      "officialName": "Republic of Nicaragua",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Americas",
+        "subregion": "Central America"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "NE",
+      "alpha3": "NER",
+      "name": "Niger",
+      "officialName": "Republic of Niger",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Western Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "NG",
+      "alpha3": "NGA",
+      "name": "Nigeria",
+      "officialName": "Federal Republic of Nigeria",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Western Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "NU",
+      "alpha3": "NIU",
+      "name": "Niue",
+      "officialName": "Niue",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Oceania",
+        "subregion": "Polynesia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "NF",
+      "alpha3": "NFK",
+      "name": "Norfolk Island",
+      "officialName": "Territory of Norfolk Island",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Oceania",
+        "subregion": "Australia and New Zealand"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "KP",
+      "alpha3": "PRK",
+      "name": "North Korea",
+      "officialName": "Democratic People's Republic of Korea",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Asia",
+        "subregion": "Eastern Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "MK",
+      "alpha3": "MKD",
+      "name": "North Macedonia",
+      "officialName": "Republic of North Macedonia",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Europe",
+        "subregion": "Southeast Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "MP",
+      "alpha3": "MNP",
+      "name": "Northern Mariana Islands",
+      "officialName": "Commonwealth of the Northern Mariana Islands",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Oceania",
+        "subregion": "Micronesia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "NO",
+      "alpha3": "NOR",
+      "name": "Norway",
+      "officialName": "Kingdom of Norway",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Europe",
+        "subregion": "Northern Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "OM",
+      "alpha3": "OMN",
+      "name": "Oman",
+      "officialName": "Sultanate of Oman",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Asia",
+        "subregion": "Western Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "PK",
+      "alpha3": "PAK",
+      "name": "Pakistan",
+      "officialName": "Islamic Republic of Pakistan",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Asia",
+        "subregion": "Southern Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "PW",
+      "alpha3": "PLW",
+      "name": "Palau",
+      "officialName": "Republic of Palau",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Oceania",
+        "subregion": "Micronesia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "PS",
+      "alpha3": "PSE",
+      "name": "Palestine",
+      "officialName": "State of Palestine",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Asia",
+        "subregion": "Western Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "PA",
+      "alpha3": "PAN",
+      "name": "Panama",
+      "officialName": "Republic of Panama",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Americas",
+        "subregion": "Central America"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "PG",
+      "alpha3": "PNG",
+      "name": "Papua New Guinea",
+      "officialName": "Independent State of Papua New Guinea",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Oceania",
+        "subregion": "Melanesia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "PY",
+      "alpha3": "PRY",
+      "name": "Paraguay",
+      "officialName": "Republic of Paraguay",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Americas",
+        "subregion": "South America"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "PE",
+      "alpha3": "PER",
+      "name": "Peru",
+      "officialName": "Republic of Peru",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Americas",
+        "subregion": "South America"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "PH",
+      "alpha3": "PHL",
+      "name": "Philippines",
+      "officialName": "Republic of the Philippines",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Asia",
+        "subregion": "South-Eastern Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "PN",
+      "alpha3": "PCN",
+      "name": "Pitcairn Islands",
+      "officialName": "Pitcairn Group of Islands",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Oceania",
+        "subregion": "Polynesia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "PL",
+      "alpha3": "POL",
+      "name": "Poland",
+      "officialName": "Republic of Poland",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Europe",
+        "subregion": "Central Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "PT",
+      "alpha3": "PRT",
+      "name": "Portugal",
+      "officialName": "Portuguese Republic",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Europe",
+        "subregion": "Southern Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "PR",
+      "alpha3": "PRI",
+      "name": "Puerto Rico",
+      "officialName": "Commonwealth of Puerto Rico",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Americas",
+        "subregion": "Caribbean"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "QA",
+      "alpha3": "QAT",
+      "name": "Qatar",
+      "officialName": "State of Qatar",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Asia",
+        "subregion": "Western Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "RE",
+      "alpha3": "REU",
+      "name": "Réunion",
+      "officialName": "Réunion Island",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Africa",
+        "subregion": "Eastern Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "RO",
+      "alpha3": "ROU",
+      "name": "Romania",
+      "officialName": "Romania",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Europe",
+        "subregion": "Southeast Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "RU",
+      "alpha3": "RUS",
+      "name": "Russia",
+      "officialName": "Russian Federation",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Europe",
+        "subregion": "Eastern Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "RW",
+      "alpha3": "RWA",
+      "name": "Rwanda",
+      "officialName": "Republic of Rwanda",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Eastern Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "BL",
+      "alpha3": "BLM",
+      "name": "Saint Barthélemy",
+      "officialName": "Collectivity of Saint Barthélemy",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Americas",
+        "subregion": "Caribbean"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "SH",
+      "alpha3": "SHN",
+      "name": "Saint Helena, Ascension and Tristan da Cunha",
+      "officialName": "Saint Helena, Ascension and Tristan da Cunha",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Africa",
+        "subregion": "Western Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "KN",
+      "alpha3": "KNA",
+      "name": "Saint Kitts and Nevis",
+      "officialName": "Federation of Saint Christopher and Nevis",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Americas",
+        "subregion": "Caribbean"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "LC",
+      "alpha3": "LCA",
+      "name": "Saint Lucia",
+      "officialName": "Saint Lucia",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Americas",
+        "subregion": "Caribbean"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "MF",
+      "alpha3": "MAF",
+      "name": "Saint Martin",
+      "officialName": "Saint Martin",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Americas",
+        "subregion": "Caribbean"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "PM",
+      "alpha3": "SPM",
+      "name": "Saint Pierre and Miquelon",
+      "officialName": "Saint Pierre and Miquelon",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Americas",
+        "subregion": "North America"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "VC",
+      "alpha3": "VCT",
+      "name": "Saint Vincent and the Grenadines",
+      "officialName": "Saint Vincent and the Grenadines",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Americas",
+        "subregion": "Caribbean"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "WS",
+      "alpha3": "WSM",
+      "name": "Samoa",
+      "officialName": "Independent State of Samoa",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Oceania",
+        "subregion": "Polynesia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "SM",
+      "alpha3": "SMR",
+      "name": "San Marino",
+      "officialName": "Most Serene Republic of San Marino",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Europe",
+        "subregion": "Southern Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "ST",
+      "alpha3": "STP",
+      "name": "São Tomé and Príncipe",
+      "officialName": "Democratic Republic of São Tomé and Príncipe",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Middle Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "SA",
+      "alpha3": "SAU",
+      "name": "Saudi Arabia",
+      "officialName": "Kingdom of Saudi Arabia",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Asia",
+        "subregion": "Western Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "SN",
+      "alpha3": "SEN",
+      "name": "Senegal",
+      "officialName": "Republic of Senegal",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Western Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "RS",
+      "alpha3": "SRB",
+      "name": "Serbia",
+      "officialName": "Republic of Serbia",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Europe",
+        "subregion": "Southeast Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "SC",
+      "alpha3": "SYC",
+      "name": "Seychelles",
+      "officialName": "Republic of Seychelles",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Eastern Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "SL",
+      "alpha3": "SLE",
+      "name": "Sierra Leone",
+      "officialName": "Republic of Sierra Leone",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Western Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "SG",
+      "alpha3": "SGP",
+      "name": "Singapore",
+      "officialName": "Republic of Singapore",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Asia",
+        "subregion": "South-Eastern Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "SX",
+      "alpha3": "SXM",
+      "name": "Sint Maarten",
+      "officialName": "Sint Maarten",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Americas",
+        "subregion": "Caribbean"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "SK",
+      "alpha3": "SVK",
+      "name": "Slovakia",
+      "officialName": "Slovak Republic",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Europe",
+        "subregion": "Central Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "SI",
+      "alpha3": "SVN",
+      "name": "Slovenia",
+      "officialName": "Republic of Slovenia",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Europe",
+        "subregion": "Central Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "SB",
+      "alpha3": "SLB",
+      "name": "Solomon Islands",
+      "officialName": "Solomon Islands",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Oceania",
+        "subregion": "Melanesia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "SO",
+      "alpha3": "SOM",
+      "name": "Somalia",
+      "officialName": "Federal Republic of Somalia",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Eastern Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "ZA",
+      "alpha3": "ZAF",
+      "name": "South Africa",
+      "officialName": "Republic of South Africa",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Southern Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "GS",
+      "alpha3": "SGS",
+      "name": "South Georgia",
+      "officialName": "South Georgia and the South Sandwich Islands",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Antarctic",
+        "subregion": ""
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "KR",
+      "alpha3": "KOR",
+      "name": "South Korea",
+      "officialName": "Republic of Korea",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Asia",
+        "subregion": "Eastern Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "SS",
+      "alpha3": "SSD",
+      "name": "South Sudan",
+      "officialName": "Republic of South Sudan",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Middle Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "ES",
+      "alpha3": "ESP",
+      "name": "Spain",
+      "officialName": "Kingdom of Spain",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Europe",
+        "subregion": "Southern Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "LK",
+      "alpha3": "LKA",
+      "name": "Sri Lanka",
+      "officialName": "Democratic Socialist Republic of Sri Lanka",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Asia",
+        "subregion": "Southern Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "SD",
+      "alpha3": "SDN",
+      "name": "Sudan",
+      "officialName": "Republic of the Sudan",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Northern Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "SR",
+      "alpha3": "SUR",
+      "name": "Suriname",
+      "officialName": "Republic of Suriname",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Americas",
+        "subregion": "South America"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "SJ",
+      "alpha3": "SJM",
+      "name": "Svalbard and Jan Mayen",
+      "officialName": "Svalbard og Jan Mayen",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Europe",
+        "subregion": "Northern Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "SE",
+      "alpha3": "SWE",
+      "name": "Sweden",
+      "officialName": "Kingdom of Sweden",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Europe",
+        "subregion": "Northern Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "CH",
+      "alpha3": "CHE",
+      "name": "Switzerland",
+      "officialName": "Swiss Confederation",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Europe",
+        "subregion": "Western Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "SY",
+      "alpha3": "SYR",
+      "name": "Syria",
+      "officialName": "Syrian Arab Republic",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Asia",
+        "subregion": "Western Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "TW",
+      "alpha3": "TWN",
+      "name": "Taiwan",
+      "officialName": "Republic of China (Taiwan)",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Asia",
+        "subregion": "Eastern Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "TJ",
+      "alpha3": "TJK",
+      "name": "Tajikistan",
+      "officialName": "Republic of Tajikistan",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Asia",
+        "subregion": "Central Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "TZ",
+      "alpha3": "TZA",
+      "name": "Tanzania",
+      "officialName": "United Republic of Tanzania",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Eastern Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "TH",
+      "alpha3": "THA",
+      "name": "Thailand",
+      "officialName": "Kingdom of Thailand",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Asia",
+        "subregion": "South-Eastern Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "TL",
+      "alpha3": "TLS",
+      "name": "Timor-Leste",
+      "officialName": "Democratic Republic of Timor-Leste",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Asia",
+        "subregion": "South-Eastern Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "TG",
+      "alpha3": "TGO",
+      "name": "Togo",
+      "officialName": "Togolese Republic",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Western Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "TK",
+      "alpha3": "TKL",
+      "name": "Tokelau",
+      "officialName": "Tokelau",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Oceania",
+        "subregion": "Polynesia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "TO",
+      "alpha3": "TON",
+      "name": "Tonga",
+      "officialName": "Kingdom of Tonga",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Oceania",
+        "subregion": "Polynesia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "TT",
+      "alpha3": "TTO",
+      "name": "Trinidad and Tobago",
+      "officialName": "Republic of Trinidad and Tobago",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Americas",
+        "subregion": "Caribbean"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "TN",
+      "alpha3": "TUN",
+      "name": "Tunisia",
+      "officialName": "Tunisian Republic",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Northern Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "TR",
+      "alpha3": "TUR",
+      "name": "Türkiye",
+      "officialName": "Republic of Türkiye",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Asia",
+        "subregion": "Western Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "TM",
+      "alpha3": "TKM",
+      "name": "Turkmenistan",
+      "officialName": "Turkmenistan",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Asia",
+        "subregion": "Central Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "TC",
+      "alpha3": "TCA",
+      "name": "Turks and Caicos Islands",
+      "officialName": "Turks and Caicos Islands",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Americas",
+        "subregion": "Caribbean"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "TV",
+      "alpha3": "TUV",
+      "name": "Tuvalu",
+      "officialName": "Tuvalu",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Oceania",
+        "subregion": "Polynesia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "UG",
+      "alpha3": "UGA",
+      "name": "Uganda",
+      "officialName": "Republic of Uganda",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Eastern Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "UA",
+      "alpha3": "UKR",
+      "name": "Ukraine",
+      "officialName": "Ukraine",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Europe",
+        "subregion": "Eastern Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "AE",
+      "alpha3": "ARE",
+      "name": "United Arab Emirates",
+      "officialName": "United Arab Emirates",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Asia",
+        "subregion": "Western Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "GB",
+      "alpha3": "GBR",
+      "name": "United Kingdom",
+      "officialName": "United Kingdom of Great Britain and Northern Ireland",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Europe",
+        "subregion": "Northern Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "US",
+      "alpha3": "USA",
+      "name": "United States",
+      "officialName": "United States of America",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Americas",
+        "subregion": "North America"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "UM",
+      "alpha3": "UMI",
+      "name": "United States Minor Outlying Islands",
+      "officialName": "United States Minor Outlying Islands",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Americas",
+        "subregion": "North America"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "VI",
+      "alpha3": "VIR",
+      "name": "United States Virgin Islands",
+      "officialName": "Virgin Islands of the United States",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Americas",
+        "subregion": "Caribbean"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "UY",
+      "alpha3": "URY",
+      "name": "Uruguay",
+      "officialName": "Oriental Republic of Uruguay",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Americas",
+        "subregion": "South America"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "UZ",
+      "alpha3": "UZB",
+      "name": "Uzbekistan",
+      "officialName": "Republic of Uzbekistan",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Asia",
+        "subregion": "Central Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "VU",
+      "alpha3": "VUT",
+      "name": "Vanuatu",
+      "officialName": "Republic of Vanuatu",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Oceania",
+        "subregion": "Melanesia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "VA",
+      "alpha3": "VAT",
+      "name": "Vatican City",
+      "officialName": "Vatican City State",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Europe",
+        "subregion": "Southern Europe"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "VE",
+      "alpha3": "VEN",
+      "name": "Venezuela",
+      "officialName": "Bolivarian Republic of Venezuela",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Americas",
+        "subregion": "South America"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "VN",
+      "alpha3": "VNM",
+      "name": "Vietnam",
+      "officialName": "Socialist Republic of Vietnam",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Asia",
+        "subregion": "South-Eastern Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "WF",
+      "alpha3": "WLF",
+      "name": "Wallis and Futuna",
+      "officialName": "Territory of the Wallis and Futuna Islands",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Oceania",
+        "subregion": "Polynesia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "EH",
+      "alpha3": "ESH",
+      "name": "Western Sahara",
+      "officialName": "Sahrawi Arab Democratic Republic",
+      "directoryClassification": {
+        "independent": false,
+        "unMember": false,
+        "region": "Africa",
+        "subregion": "Northern Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "YE",
+      "alpha3": "YEM",
+      "name": "Yemen",
+      "officialName": "Republic of Yemen",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Asia",
+        "subregion": "Western Asia"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "ZM",
+      "alpha3": "ZMB",
+      "name": "Zambia",
+      "officialName": "Republic of Zambia",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Eastern Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    },
+    {
+      "countryCode": "ZW",
+      "alpha3": "ZWE",
+      "name": "Zimbabwe",
+      "officialName": "Republic of Zimbabwe",
+      "directoryClassification": {
+        "independent": true,
+        "unMember": true,
+        "region": "Africa",
+        "subregion": "Eastern Africa"
+      },
+      "constitutionalSystemType": "not-yet-classified",
+      "coverageStatus": "research-pending",
+      "officialSourceReview": "not-started",
+      "lastVerified": null,
+      "notes": "Research pending. This empty document list is a data-collection gap, not evidence that no constitution or constitutional framework exists.",
+      "documents": [],
+      "officialSources": [],
+      "relatedJurisdictions": []
+    }
+  ]
+}
