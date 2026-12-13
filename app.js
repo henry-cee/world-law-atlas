@@ -689,6 +689,65 @@ function safeLegalUrl(value){
 function constitutionCatalogEntry(c){
   return (S.constitutionCatalog?.entries||[]).find(item=>String(item.countryCode||"").toUpperCase()===String(c?.alpha2||"").toUpperCase())||null;
 }
+async function loadConstituteReference(c){
+  const slot=$("constituteReference");
+  if(!slot)return;
+  const base="https://www.constituteproject.org";
+  const discoveryLink=base+"/constitutions";
+  const stillCurrent=()=>S.pageData?.type==="constitution"&&S.pageData.country?.alpha2===c.alpha2&&$("constituteReference");
+  slot.innerHTML='<div class="empty-panel"><strong>Looking up reference records…</strong><p>Checking the Constitute index for '+esc(c.name)+'. This is a secondary discovery source, not official legal verification.</p></div>';
+  try{
+    if(!S.constituteLookups)S.constituteLookups={};
+    if(!S.constituteLookups[c.alpha2]){
+      S.constituteLookups[c.alpha2]=(async()=>{
+        const locationsResponse=await fetch(base+"/service/locations?lang=en",{mode:"cors",cache:"force-cache"});
+        if(!locationsResponse.ok)throw new Error("Constitute location index returned "+locationsResponse.status);
+        const regions=await locationsResponse.json();
+        const locationRows=(Array.isArray(regions)?regions:[]).flatMap(region=>Array.isArray(region.countries)?region.countries:[]);
+        const names=[c.name,c.official,...(Array.isArray(c.aliases)?c.aliases:[])].filter(Boolean).map(searchNormalized);
+        const match=locationRows.find(row=>[row.name,row.id].filter(Boolean).some(value=>names.includes(searchNormalized(value))));
+        if(!match)return {countryId:null,documents:[]};
+        const langs=["en","es","ar"];
+        const responses=await Promise.all(langs.map(async lang=>{
+          const url=base+"/service/constitutions?country="+encodeURIComponent(match.id)+"&lang="+lang+"&historic=false";
+          const response=await fetch(url,{mode:"cors",cache:"no-store"});
+          if(!response.ok)return [];
+          const records=await response.json();
+          return (Array.isArray(records)?records:[]).map(record=>({...record,lookupLanguage:lang}));
+        }));
+        const unique=new Map();
+        responses.flat().forEach(record=>{
+          const key=String(record.id||"");
+          if(!key)return;
+          if(!unique.has(key))unique.set(key,record);
+          else if(!unique.get(key).title&&record.title)unique.set(key,record);
+        });
+        return {countryId:match.id,documents:[...unique.values()].sort((a,b)=>(Number(b.in_force===true)-Number(a.in_force===true))||(Number(b.year_updated||b.year_enacted||0)-Number(a.year_updated||a.year_enacted||0)))};
+      })();
+    }
+    const found=await S.constituteLookups[c.alpha2];
+    if(!stillCurrent())return;
+    const rows=found.documents||[];
+    if(!rows.length){
+      slot.innerHTML='<div class="empty-panel"><strong>No matching entry was returned by the Constitute index.</strong><p>This is not evidence that '+esc(c.name)+' has no constitution. The Atlas still needs an official-source review for this jurisdiction.</p><a href="'+discoveryLink+'" target="_blank" rel="noopener noreferrer">Open Constitute’s full directory ↗</a></div>';
+      return;
+    }
+    const cards=rows.map(record=>{
+      const state=record.in_force===true?"Marked in force by Constitute":record.is_draft===true||record.in_draft===true?"Draft record":record.is_historic===true||record.in_force===false?"Historical record":"Status not supplied";
+      const dates=[record.year_enacted?"Enacted "+record.year_enacted:"",record.year_updated?"Updated "+record.year_updated:"",record.year_revised?"Revised "+record.year_revised:""].filter(Boolean);
+      const lang=record.language||record.lookupLanguage||"Not supplied";
+      const link=base+"/constitution/"+encodeURIComponent(record.id)+"?lang="+encodeURIComponent(record.lookupLanguage||"en");
+      return '<article class="extra-law-record constitution-record constitution-reference-record"><div class="extra-law-record-top"><strong>'+esc(record.title_long||record.title||record.id)+'</strong><span>Reference record</span></div>'+
+        '<div class="extra-law-meta"><span>'+esc(state)+'</span><span>Text language: '+esc(lang)+'</span>'+dates.map(x=>'<span>'+esc(x)+'</span>').join("")+'</div>'+
+        (record.translator?'<p>Translation credit: '+esc(record.translator)+'</p>':"")+
+        '<a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">Read on Constitute ↗</a></article>';
+    }).join("");
+    slot.innerHTML='<div class="extra-law-list">'+cards+'</div><p class="section-description constitution-reference-warning">These are candidate reference records from Constitute. Their listing status is not proof of the current law. Atlas must verify the latest text and amendments against the jurisdiction’s official legal source before marking a document verified.</p>';
+  }catch(error){
+    if(!stillCurrent())return;
+    slot.innerHTML='<div class="empty-panel"><strong>Live reference lookup is unavailable right now.</strong><p>'+esc(error?.message||"The external source could not be reached.")+' The Atlas will not infer that a constitution is missing.</p><a href="'+discoveryLink+'" target="_blank" rel="noopener noreferrer">Open Constitute’s directory manually ↗</a></div>';
+  }
+}
 function renderConstitutionCollection(c){
   const entry=constitutionCatalogEntry(c);
   const docs=Array.isArray(entry?.documents)?entry.documents:[];
@@ -720,6 +779,7 @@ function renderConstitutionCollection(c){
     '<h2 class="section-title">Research references</h2>'+
     '<p class="section-description">These are discovery and research references, not proof that a current official text has been verified for this jurisdiction.</p>'+
     (sources?'<div class="extra-law-sources constitution-sources">'+sources+'</div>':"")+
+    '<h2 class="section-title">Live constitution discovery</h2><div id="constituteReference"><div class="empty-panel"><strong>Constitute reference lookup has not run.</strong></div></div>'+
     '<div class="notice-panel constitution-rights-note"><span class="notice-icon">ⓘ</span><p>World Law Atlas links to third-party constitutional collections where appropriate. It does not copy or republish a source text unless the text’s reuse rights permit it. Official source, amendments, current status and language must be recorded before publication.</p></div>';
 }
 function jurisdictionTools(p,c){
@@ -821,6 +881,7 @@ function renderLocation(){
   const toolsHtml=["state","city","admin-division","place","lga","ward"].includes(p.type)?jurisdictionTools(p,c):"";
   root.innerHTML=breadcrumbs(bc)+h+toolsHtml+body;
   root.querySelectorAll("[data-action]").forEach(b=>b.addEventListener("click",()=>locationAction(b.dataset.action,b.dataset.id)));
+  if(p.type==="constitution")loadConstituteReference(c);
   if(p.type==="country"){
     const isCurrent=()=>S.pageData?.type==="country"&&S.pageData.country?.alpha2===c.alpha2;
     loadCountryAdminIndex(c.alpha2).then(index=>{
