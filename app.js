@@ -696,9 +696,11 @@ function safeConstitutionPath(value){
 function renderConstitutionCollection(c){
   const entry=constitutionCatalogEntry(c);
   const docs=Array.isArray(entry?.documents)?entry.documents:[];
-  const localDocs=docs.filter(doc=>doc&&doc.verificationStatus==="verified"&&safeConstitutionPath(doc.localTextPath));
+  const localDocs=docs.filter(doc=>doc&&doc.documentId&&safeConstitutionPath(doc.localTextPath));
   const docsHtml=localDocs.map(doc=>{
-    const details=[doc.originalLanguage?"Original language: "+doc.originalLanguage:"",doc.effectiveDate?"Effective: "+doc.effectiveDate:"",doc.currentStatus||"",doc.lastVerified?"Verified: "+doc.lastVerified:""].filter(Boolean);
+    const verified=doc.verificationStatus==="verified";
+    const evidenceLabel=verified?"Verified local text":"Imported source text · verification pending";
+    const details=[doc.originalLanguage?"Original language: "+doc.originalLanguage:"",doc.effectiveDate?"Effective: "+doc.effectiveDate:"",doc.currentStatus||"Status not recorded",doc.lastAmended?"Amended through: "+doc.lastAmended:"",doc.lastVerified?"Verified: "+doc.lastVerified:"",evidenceLabel].filter(Boolean);
     return '<article class="extra-law-record constitution-record"><div class="extra-law-record-top"><strong>'+esc(doc.title||"Constitutional instrument")+'</strong><span>'+esc(doc.documentType||"Constitution")+'</span></div>'+
       '<div class="extra-law-meta">'+details.map(x=>'<span>'+esc(x)+'</span>').join("")+'</div>'+
       '<button class="primary-button constitution-read-button" type="button" data-read-constitution="'+esc(doc.documentId||"")+'">Read inside World Law Atlas →</button></article>';
@@ -722,7 +724,7 @@ async function openConstitutionDocument(countryCode,documentId){
   const c=country(countryCode);
   const entry=constitutionCatalogEntry(c);
   const doc=(entry?.documents||[]).find(item=>String(item.documentId||"")===String(documentId||""));
-  if(!doc||doc.verificationStatus!=="verified"||!safeConstitutionPath(doc.localTextPath)){
+  if(!doc||!safeConstitutionPath(doc.localTextPath)){
     toast("This constitutional text is not available as a verified local Atlas document.");
     return;
   }
@@ -744,7 +746,10 @@ async function openConstitutionDocument(countryCode,documentId){
       const paragraphs=section.text.split(/\n{2,}/).map(part=>'<p>'+esc(part).replace(/\n/g,"<br>")+'</p>').join("");
       return '<section class="constitution-article" id="constitution-section-'+index+'" data-constitution-section><div class="constitution-section-ref">'+esc(section.reference||section.id||("Section "+(index+1)))+'</div>'+heading+paragraphs+'</section>';
     }).join("");
-    reader.innerHTML='<div class="constitution-reader-head"><div><span class="step-kicker">'+esc(c.name.toUpperCase())+'</span><h2>'+esc(title)+'</h2><p>'+esc(payload.originalLanguage||doc.originalLanguage||"Language not recorded")+' · '+esc(doc.currentStatus||"Status not recorded")+'</p></div><button type="button" class="outline-button constitution-close" data-close-constitution>Close reader</button></div>'+
+    const verified=doc.verificationStatus==="verified";
+    const sourceStatus=verified?"Verified text":"Imported text · verification pending";
+    reader.innerHTML='<div class="constitution-reader-head"><div><span class="step-kicker">'+esc(c.name.toUpperCase())+'</span><h2>'+esc(title)+'</h2><p>'+esc(payload.originalLanguage||doc.originalLanguage||"Language not recorded")+' · '+esc(doc.currentStatus||"Status not recorded")+' · '+sourceStatus+'</p></div><button type="button" class="outline-button constitution-close" data-close-constitution>Close reader</button></div>'+
+      (!verified?'<div class="notice-panel"><span class="notice-icon">ⓘ</span><p>This text has been imported into World Law Atlas, but its present-day legal status or official consolidation has not yet been independently confirmed. Read the source notes before relying on it.</p></div>':"")+
       '<div class="constitution-reader-tools"><label><span>SEARCH THIS CONSTITUTION</span><input type="search" id="constitutionTextSearch" placeholder="Search words, articles or sections…"></label><span id="constitutionSearchCount">'+sections.length+' sections</span></div>'+
       '<nav class="constitution-toc" aria-label="Constitution table of contents"><strong>CONTENTS</strong><div>'+sections.map((section,index)=>'<a href="#constitution-section-'+index+'">'+esc(section.title||section.reference||("Section "+(index+1)))+'</a>').join("")+'</div></nav>'+
       '<div class="constitution-full-text">'+sectionMarkup+'</div>'+
