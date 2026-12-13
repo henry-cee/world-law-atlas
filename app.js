@@ -689,98 +689,83 @@ function safeLegalUrl(value){
 function constitutionCatalogEntry(c){
   return (S.constitutionCatalog?.entries||[]).find(item=>String(item.countryCode||"").toUpperCase()===String(c?.alpha2||"").toUpperCase())||null;
 }
-async function loadConstituteReference(c){
-  const slot=$("constituteReference");
-  if(!slot)return;
-  const base="https://www.constituteproject.org";
-  const discoveryLink=base+"/constitutions";
-  const stillCurrent=()=>S.pageData?.type==="constitution"&&S.pageData.country?.alpha2===c.alpha2&&$("constituteReference");
-  slot.innerHTML='<div class="empty-panel"><strong>Looking up reference records…</strong><p>Checking the Constitute index for '+esc(c.name)+'. This is a secondary discovery source, not official legal verification.</p></div>';
-  try{
-    if(!S.constituteLookups)S.constituteLookups={};
-    if(!S.constituteLookups[c.alpha2]){
-      S.constituteLookups[c.alpha2]=(async()=>{
-        const locationsResponse=await fetch(base+"/service/locations?lang=en",{mode:"cors",cache:"force-cache"});
-        if(!locationsResponse.ok)throw new Error("Constitute location index returned "+locationsResponse.status);
-        const regions=await locationsResponse.json();
-        const locationRows=(Array.isArray(regions)?regions:[]).flatMap(region=>Array.isArray(region.countries)?region.countries:[]);
-        const names=[c.name,c.official,...(Array.isArray(c.aliases)?c.aliases:[])].filter(Boolean).map(searchNormalized);
-        const match=locationRows.find(row=>[row.name,row.id].filter(Boolean).some(value=>names.includes(searchNormalized(value))));
-        if(!match)return {countryId:null,documents:[]};
-        const langs=["en","es","ar"];
-        const responses=await Promise.all(langs.map(async lang=>{
-          const url=base+"/service/constitutions?country="+encodeURIComponent(match.id)+"&lang="+lang+"&historic=false";
-          const response=await fetch(url,{mode:"cors",cache:"no-store"});
-          if(!response.ok)return [];
-          const records=await response.json();
-          return (Array.isArray(records)?records:[]).map(record=>({...record,lookupLanguage:lang}));
-        }));
-        const unique=new Map();
-        responses.flat().forEach(record=>{
-          const key=String(record.id||"");
-          if(!key)return;
-          if(!unique.has(key))unique.set(key,record);
-          else if(!unique.get(key).title&&record.title)unique.set(key,record);
-        });
-        return {countryId:match.id,documents:[...unique.values()].sort((a,b)=>(Number(b.in_force===true)-Number(a.in_force===true))||(Number(b.year_updated||b.year_enacted||0)-Number(a.year_updated||a.year_enacted||0)))};
-      })();
-    }
-    const found=await S.constituteLookups[c.alpha2];
-    if(!stillCurrent())return;
-    const rows=found.documents||[];
-    if(!rows.length){
-      slot.innerHTML='<div class="empty-panel"><strong>No matching entry was returned by the Constitute index.</strong><p>This is not evidence that '+esc(c.name)+' has no constitution. The Atlas still needs an official-source review for this jurisdiction.</p><a href="'+discoveryLink+'" target="_blank" rel="noopener noreferrer">Open Constitute’s full directory ↗</a></div>';
-      return;
-    }
-    const cards=rows.map(record=>{
-      const state=record.in_force===true?"Marked in force by Constitute":record.is_draft===true||record.in_draft===true?"Draft record":record.is_historic===true||record.in_force===false?"Historical record":"Status not supplied";
-      const dates=[record.year_enacted?"Enacted "+record.year_enacted:"",record.year_updated?"Updated "+record.year_updated:"",record.year_revised?"Revised "+record.year_revised:""].filter(Boolean);
-      const lang=record.language||record.lookupLanguage||"Not supplied";
-      const link=base+"/constitution/"+encodeURIComponent(record.id)+"?lang="+encodeURIComponent(record.lookupLanguage||"en");
-      return '<article class="extra-law-record constitution-record constitution-reference-record"><div class="extra-law-record-top"><strong>'+esc(record.title_long||record.title||record.id)+'</strong><span>Reference record</span></div>'+
-        '<div class="extra-law-meta"><span>'+esc(state)+'</span><span>Text language: '+esc(lang)+'</span>'+dates.map(x=>'<span>'+esc(x)+'</span>').join("")+'</div>'+
-        (record.translator?'<p>Translation credit: '+esc(record.translator)+'</p>':"")+
-        '<a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">Read on Constitute ↗</a></article>';
-    }).join("");
-    slot.innerHTML='<div class="extra-law-list">'+cards+'</div><p class="section-description constitution-reference-warning">These are candidate reference records from Constitute. Their listing status is not proof of the current law. Atlas must verify the latest text and amendments against the jurisdiction’s official legal source before marking a document verified.</p>';
-  }catch(error){
-    if(!stillCurrent())return;
-    slot.innerHTML='<div class="empty-panel"><strong>Live reference lookup is unavailable right now.</strong><p>'+esc(error?.message||"The external source could not be reached.")+' The Atlas will not infer that a constitution is missing.</p><a href="'+discoveryLink+'" target="_blank" rel="noopener noreferrer">Open Constitute’s directory manually ↗</a></div>';
-  }
+function safeConstitutionPath(value){
+  const path=String(value||"");
+  return /^\.\/data\/legal\/constitutions\/[A-Za-z0-9._/-]+\.json$/.test(path)&&!path.includes("..");
 }
 function renderConstitutionCollection(c){
   const entry=constitutionCatalogEntry(c);
   const docs=Array.isArray(entry?.documents)?entry.documents:[];
-  const verified=docs.filter(doc=>doc&&doc.verificationStatus==="verified"&&safeLegalUrl(doc.officialSourceUrl));
-  const docCards=verified.map(doc=>{
-    const metadata=[doc.originalLanguage?"Original language: "+doc.originalLanguage:"",doc.effectiveDate?"Effective: "+doc.effectiveDate:"",doc.currentStatus||"",doc.lastVerified?"Verified: "+doc.lastVerified:""].filter(Boolean);
-    const localPath=String(doc.localTextPath||"");
-    const canReadLocal=/^\.\/data\/legal\/constitutions\/[A-Za-z0-9._/-]+$/.test(localPath)&&!localPath.includes("..")&&doc.reusePermission&&doc.reusePermission!=="link-only";
-    return '<article class="extra-law-record constitution-record"><div class="extra-law-record-top"><strong>'+esc(doc.title||"Constitutional instrument")+'</strong><span>'+esc(doc.documentType||"Constitutional document")+'</span></div>'+
-      '<p>'+esc(doc.summary||"Verified constitutional instrument.")+'</p>'+
-      '<div class="extra-law-meta">'+metadata.map(x=>'<span>'+esc(x)+'</span>').join("")+'</div>'+
-      (canReadLocal?'<a href="'+esc(localPath)+'">Read text in World Law Atlas ↗</a> ':"")+
-      '<a href="'+esc(safeLegalUrl(doc.officialSourceUrl))+'" target="_blank" rel="noopener noreferrer">Open official source ↗</a></article>';
+  const localDocs=docs.filter(doc=>doc&&doc.verificationStatus==="verified"&&safeConstitutionPath(doc.localTextPath));
+  const docsHtml=localDocs.map(doc=>{
+    const details=[doc.originalLanguage?"Original language: "+doc.originalLanguage:"",doc.effectiveDate?"Effective: "+doc.effectiveDate:"",doc.currentStatus||"",doc.lastVerified?"Verified: "+doc.lastVerified:""].filter(Boolean);
+    return '<article class="extra-law-record constitution-record"><div class="extra-law-record-top"><strong>'+esc(doc.title||"Constitutional instrument")+'</strong><span>'+esc(doc.documentType||"Constitution")+'</span></div>'+
+      '<div class="extra-law-meta">'+details.map(x=>'<span>'+esc(x)+'</span>').join("")+'</div>'+
+      '<button class="primary-button constitution-read-button" type="button" data-read-constitution="'+esc(doc.documentId||"")+'">Read inside World Law Atlas →</button></article>';
   }).join("");
-  const sources=(S.constitutionCatalog?.discoverySources||[]).filter(source=>safeLegalUrl(source.url)).map(source=>
-    '<a href="'+esc(safeLegalUrl(source.url))+'" target="_blank" rel="noopener noreferrer">'+esc(source.name||"Research source")+' ↗</a>'
-  ).join("");
   const status=entry?.coverageStatus||"research-pending";
-  const statusLabel=status==="official-text-verified"?"Official text verified":status==="framework-verified-no-single-text"?"Constitutional framework verified":status==="conflicting-authoritative-sources"?"Conflicting sources require review":status==="source-unavailable-after-review"?"Authoritative source unavailable after review":status==="source-candidate-found"?"Candidate source found":"Research pending";
-  const intro=verified.length
-    ? '<div class="extra-law-list">'+docCards+'</div>'
-    : '<div class="empty-panel"><strong>No verified constitutional text is published for '+esc(c.name)+' yet.</strong><p>This is an outstanding research and verification task. It does not mean that '+esc(c.name)+' has no constitution or constitutional framework.</p></div>';
-  return '<h2 class="section-title">Current constitutional instruments</h2>'+
-    '<p class="section-description">Only instruments verified against an authoritative source are displayed as verified. Historical texts, drafts and translations must be labelled separately.</p>'+
-    '<div class="detail-list constitution-status-list"><div class="detail-row"><span>Coverage status</span><span>'+esc(statusLabel)+'</span></div>'+
-    '<div class="detail-row"><span>Constitutional system</span><span>'+esc(entry?.constitutionalSystemType&&entry.constitutionalSystemType!=="not-yet-classified"?entry.constitutionalSystemType:"Not yet classified")+'</span></div>'+
-    '<div class="detail-row"><span>Last official-source review</span><span>'+esc(entry?.lastVerified||"Not yet reviewed")+'</span></div></div>'+
+  const statusLabel=status==="official-text-verified"?"Official text verified":status==="framework-verified-no-single-text"?"Constitutional framework verified":status==="conflicting-authoritative-sources"?"Conflicting sources require review":status==="source-unavailable-after-review"?"Official source unavailable after review":status==="source-candidate-found"?"Candidate source found":"Research pending";
+  const intro=localDocs.length
+    ?'<div class="extra-law-list">'+docsHtml+'</div>'
+    :'<div class="empty-panel"><strong>The Constitution text for '+esc(c.name)+' has not yet been stored in World Law Atlas.</strong><p>This is an unfinished collection task. The Atlas will show the complete text here once a verified, locally stored document has been added.</p></div>';
+  const framework=entry?.constitutionalSystemType&&entry.constitutionalSystemType!=="not-yet-classified"?entry.constitutionalSystemType:"Not yet established";
+  return '<h2 class="section-title">Constitution reader</h2>'+
+    '<p class="section-description">Read the full text inside this page. The reader uses Constitution files stored in the World Law Atlas repository; it does not send you to another website.</p>'+
+    '<div class="detail-list constitution-status-list"><div class="detail-row"><span>Collection status</span><span>'+esc(statusLabel)+'</span></div>'+
+    '<div class="detail-row"><span>Constitutional system</span><span>'+esc(framework)+'</span></div>'+
+    '<div class="detail-row"><span>Last verified</span><span>'+esc(entry?.lastVerified||"Not yet verified")+'</span></div></div>'+
     intro+
-    '<h2 class="section-title">Research references</h2>'+
-    '<p class="section-description">These are discovery and research references, not proof that a current official text has been verified for this jurisdiction.</p>'+
-    (sources?'<div class="extra-law-sources constitution-sources">'+sources+'</div>':"")+
-    '<h2 class="section-title">Live constitution discovery</h2><div id="constituteReference"><div class="empty-panel"><strong>Constitute reference lookup has not run.</strong></div></div>'+
-    '<div class="notice-panel constitution-rights-note"><span class="notice-icon">ⓘ</span><p>World Law Atlas links to third-party constitutional collections where appropriate. It does not copy or republish a source text unless the text’s reuse rights permit it. Official source, amendments, current status and language must be recorded before publication.</p></div>';
+    '<div id="constitutionReader" class="constitution-reader" hidden></div>'+
+    '<div class="notice-panel constitution-rights-note"><span class="notice-icon">ⓘ</span><p>Only complete texts with verified source, current legal status, language, amendment information and permission for local publication can be shown as verified. Historical documents must be clearly labelled.</p></div>';
+}
+async function openConstitutionDocument(countryCode,documentId){
+  const c=country(countryCode);
+  const entry=constitutionCatalogEntry(c);
+  const doc=(entry?.documents||[]).find(item=>String(item.documentId||"")===String(documentId||""));
+  if(!doc||doc.verificationStatus!=="verified"||!safeConstitutionPath(doc.localTextPath)){
+    toast("This constitutional text is not available as a verified local Atlas document.");
+    return;
+  }
+  const reader=$("constitutionReader");
+  if(!reader)return;
+  reader.hidden=false;
+  reader.innerHTML='<div class="empty-panel"><strong>Loading Constitution…</strong><p>Opening the locally stored text.</p></div>';
+  try{
+    const response=await fetch(doc.localTextPath,{cache:"force-cache"});
+    if(!response.ok)throw new Error("Local Constitution file not found.");
+    const payload=await response.json();
+    if(payload.countryCode!==c.alpha2||payload.documentId!==doc.documentId||!Array.isArray(payload.sections))throw new Error("The local document failed its identity or structure check.");
+    const sections=payload.sections.filter(section=>section&&typeof section.text==="string");
+    if(!sections.length)throw new Error("The local Constitution file contains no readable sections.");
+    const title=payload.title||doc.title||c.name+" Constitution";
+    const sectionMarkup=sections.map((section,index)=>{
+      const level=Math.min(4,Math.max(1,Number(section.level)||1));
+      const heading=section.title?'<h'+(level+1)+'>'+esc(section.title)+'</h'+(level+1)+'>':"";
+      const paragraphs=section.text.split(/\n{2,}/).map(part=>'<p>'+esc(part).replace(/\n/g,"<br>")+'</p>').join("");
+      return '<section class="constitution-article" id="constitution-section-'+index+'" data-constitution-section><div class="constitution-section-ref">'+esc(section.reference||section.id||("Section "+(index+1)))+'</div>'+heading+paragraphs+'</section>';
+    }).join("");
+    reader.innerHTML='<div class="constitution-reader-head"><div><span class="step-kicker">'+esc(c.name.toUpperCase())+'</span><h2>'+esc(title)+'</h2><p>'+esc(payload.originalLanguage||doc.originalLanguage||"Language not recorded")+' · '+esc(doc.currentStatus||"Status not recorded")+'</p></div><button type="button" class="outline-button constitution-close" data-close-constitution>Close reader</button></div>'+
+      '<div class="constitution-reader-tools"><label><span>SEARCH THIS CONSTITUTION</span><input type="search" id="constitutionTextSearch" placeholder="Search words, articles or sections…"></label><span id="constitutionSearchCount">'+sections.length+' sections</span></div>'+
+      '<nav class="constitution-toc" aria-label="Constitution table of contents"><strong>CONTENTS</strong><div>'+sections.map((section,index)=>'<a href="#constitution-section-'+index+'">'+esc(section.title||section.reference||("Section "+(index+1)))+'</a>').join("")+'</div></nav>'+
+      '<div class="constitution-full-text">'+sectionMarkup+'</div>'+
+      '<div class="constitution-source-note"><strong>Source:</strong> '+esc(doc.issuingAuthority||"Not recorded")+'<br><strong>Official source record:</strong> '+esc(doc.officialSourceUrl||"Not recorded")+'<br><strong>Last verified:</strong> '+esc(doc.lastVerified||"Not recorded")+'</div>';
+    const search=$("constitutionTextSearch");
+    search.addEventListener("input",()=>{
+      const query=folded(search.value);
+      let visible=0;
+      reader.querySelectorAll("[data-constitution-section]").forEach(section=>{
+        const match=!query||folded(section.textContent).includes(query);
+        section.hidden=!match;
+        if(match)visible++;
+      });
+      $("constitutionSearchCount").textContent=visible+" of "+sections.length+" sections";
+    });
+    const close=reader.querySelector("[data-close-constitution]");
+    close?.addEventListener("click",()=>{reader.hidden=true;reader.innerHTML="";});
+    reader.scrollIntoView({behavior:"smooth",block:"start"});
+  }catch(error){
+    reader.innerHTML='<div class="empty-panel"><strong>Constitution could not be opened.</strong><p>'+esc(error.message||"Local document unavailable.")+'</p></div>';
+  }
 }
 function jurisdictionTools(p,c){
   const j=jurisdictionContext(p,c);if(!j)return "";
@@ -881,7 +866,9 @@ function renderLocation(){
   const toolsHtml=["state","city","admin-division","place","lga","ward"].includes(p.type)?jurisdictionTools(p,c):"";
   root.innerHTML=breadcrumbs(bc)+h+toolsHtml+body;
   root.querySelectorAll("[data-action]").forEach(b=>b.addEventListener("click",()=>locationAction(b.dataset.action,b.dataset.id)));
-  if(p.type==="constitution")loadConstituteReference(c);
+  if(p.type==="constitution"){
+    root.querySelectorAll("[data-read-constitution]").forEach(button=>button.addEventListener("click",()=>openConstitutionDocument(c.alpha2,button.dataset.readConstitution)));
+  }
   if(p.type==="country"){
     const isCurrent=()=>S.pageData?.type==="country"&&S.pageData.country?.alpha2===c.alpha2;
     loadCountryAdminIndex(c.alpha2).then(index=>{
