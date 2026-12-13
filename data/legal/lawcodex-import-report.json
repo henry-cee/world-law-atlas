@@ -1,0 +1,1605 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-13",
+  "source": "LawCodex public GitHub repositories",
+  "method": "Discover candidate Markdown documents with type: constitution; import only where the repository README explicitly states public-domain status or a redistributable licence. All imports remain candidates until Atlas verifies current legal status and text quality.",
+  "repositoriesScanned": 197,
+  "importedDocuments": [
+    {
+      "countryCode": "CA",
+      "country": "Canada",
+      "documentId": "ca-canada-act-1982-81071ffa",
+      "title": "Canada Act 1982",
+      "sourceRepository": "LawCodex/ca",
+      "sourcePath": "en/constitution/canada-act-1982.md",
+      "status": "in-force",
+      "reusePermission": "open-license"
+    },
+    {
+      "countryCode": "CA",
+      "country": "Canada",
+      "documentId": "ca-constitution-act-1867-ab730f86",
+      "title": "Constitution Act, 1867",
+      "sourceRepository": "LawCodex/ca",
+      "sourcePath": "en/constitution/constitution-act-1867.md",
+      "status": "in-force",
+      "reusePermission": "open-license"
+    },
+    {
+      "countryCode": "CA",
+      "country": "Canada",
+      "documentId": "ca-constitution-act-1982-8571600c",
+      "title": "Constitution Act, 1982",
+      "sourceRepository": "LawCodex/ca",
+      "sourcePath": "en/constitution/constitution-act-1982.md",
+      "status": "in-force",
+      "reusePermission": "open-license"
+    },
+    {
+      "countryCode": "CA",
+      "country": "Canada",
+      "documentId": "ca-canada-act-1982-8cce4466",
+      "title": "Loi de 1982 sur le Canada",
+      "sourceRepository": "LawCodex/ca",
+      "sourcePath": "fr/constitution/canada-act-1982.md",
+      "status": "in-force",
+      "reusePermission": "open-license"
+    },
+    {
+      "countryCode": "CA",
+      "country": "Canada",
+      "documentId": "ca-constitution-act-1867-5aa3b549",
+      "title": "Loi constitutionnelle de 1867",
+      "sourceRepository": "LawCodex/ca",
+      "sourcePath": "fr/constitution/constitution-act-1867.md",
+      "status": "in-force",
+      "reusePermission": "open-license"
+    },
+    {
+      "countryCode": "CA",
+      "country": "Canada",
+      "documentId": "ca-constitution-act-1982-d6edb8f6",
+      "title": "Loi constitutionnelle de 1982",
+      "sourceRepository": "LawCodex/ca",
+      "sourcePath": "fr/constitution/constitution-act-1982.md",
+      "status": "in-force",
+      "reusePermission": "open-license"
+    },
+    {
+      "countryCode": "US",
+      "country": "United States",
+      "documentId": "us-1789-joint-resolution-bill-of-rights-9f8f8af7",
+      "title": "Joint Resolution of Congress Proposing 12 Amendments to the U.S. Constitution (1789)",
+      "sourceRepository": "LawCodex/us",
+      "sourcePath": "constitution/1789-joint-resolution-bill-of-rights.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "US",
+      "country": "United States",
+      "documentId": "us-amendments-0e9cfe40",
+      "title": "Constitution of the United States — Amendments I–XXVII",
+      "sourceRepository": "LawCodex/us",
+      "sourcePath": "constitution/amendments.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "US",
+      "country": "United States",
+      "documentId": "us-constitution-07a641eb",
+      "title": "Constitution of the United States",
+      "sourceRepository": "LawCodex/us",
+      "sourcePath": "constitution/constitution.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "DE",
+      "country": "Germany",
+      "documentId": "de-gg-8cce5020",
+      "title": "Grundgesetz für die Bundesrepublik Deutschland",
+      "sourceRepository": "LawCodex/de",
+      "sourcePath": "grundgesetz/gg.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "FR",
+      "country": "France",
+      "documentId": "fr-constitution-du-27-octobre-1946-e9ff8677",
+      "title": "Constitution du 27 octobre 1946",
+      "sourceRepository": "LawCodex/fr",
+      "sourcePath": "constitution/constitution-du-27-octobre-1946.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "FR",
+      "country": "France",
+      "documentId": "fr-constitution-du-4-novembre-1848-0e90e28e",
+      "title": "Constitution du 4 novembre 1848",
+      "sourceRepository": "LawCodex/fr",
+      "sourcePath": "constitution/constitution-du-4-novembre-1848.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "FR",
+      "country": "France",
+      "documentId": "fr-constitution-du-4-octobre-1958-44aa070c",
+      "title": "Constitution du 4 octobre 1958",
+      "sourceRepository": "LawCodex/fr",
+      "sourcePath": "constitution/constitution-du-4-octobre-1958.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "FR",
+      "country": "France",
+      "documentId": "fr-declaration-du-26-aout-1789-d47e5a8c",
+      "title": "Déclaration du 26 août 1789 des droits de l'homme et du citoyen.",
+      "sourceRepository": "LawCodex/fr",
+      "sourcePath": "constitution/declaration-du-26-aout-1789.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "AT",
+      "country": "Austria",
+      "documentId": "at-b-vg-e32e4814",
+      "title": "Bundes-Verfassungsgesetz",
+      "sourceRepository": "LawCodex/at",
+      "sourcePath": "bundesrecht/verfassung/b-vg.md",
+      "status": "in-force",
+      "reusePermission": "open-license"
+    },
+    {
+      "countryCode": "JP",
+      "country": "Japan",
+      "documentId": "jp-321constitution-74e86ea4",
+      "title": "日本国憲法",
+      "sourceRepository": "LawCodex/jp",
+      "sourcePath": "constitution/321CONSTITUTION.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "AU",
+      "country": "Australia",
+      "documentId": "au-commonwealth-of-australia-constitution-act-dfe29409",
+      "title": "Commonwealth of Australia Constitution Act",
+      "sourceRepository": "LawCodex/au",
+      "sourcePath": "constitution/commonwealth-of-australia-constitution-act.md",
+      "status": "in-force",
+      "reusePermission": "open-license"
+    },
+    {
+      "countryCode": "BE",
+      "country": "Belgium",
+      "documentId": "be-1994021048-la-constitution-coordonnee-c37c6078",
+      "title": "La Constitution coordonnée.",
+      "sourceRepository": "LawCodex/be",
+      "sourcePath": "fr/constitution/1994021048-la-constitution-coordonnee.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "IT",
+      "country": "Italy",
+      "documentId": "it-costituzione-5d47dfb3",
+      "title": "Costituzione della Repubblica Italiana",
+      "sourceRepository": "LawCodex/it",
+      "sourcePath": "costituzione/costituzione.md",
+      "status": "in-force",
+      "reusePermission": "open-license"
+    },
+    {
+      "countryCode": "PT",
+      "country": "Portugal",
+      "documentId": "pt-constituicao-da-republica-portuguesa-83cd4bfc",
+      "title": "Constituição da República Portuguesa",
+      "sourceRepository": "LawCodex/pt",
+      "sourcePath": "constituicao/constituicao-da-republica-portuguesa.md",
+      "status": "in-force",
+      "reusePermission": "open-license"
+    },
+    {
+      "countryCode": "KR",
+      "country": "South Korea",
+      "documentId": "kr-001444-daehanmingukheonbeop-43264d6f",
+      "title": "대한민국헌법",
+      "sourceRepository": "LawCodex/kr",
+      "sourcePath": "constitution/001444-daehanmingukheonbeop.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "BR",
+      "country": "Brazil",
+      "documentId": "br-constituicao-1988-086788b1",
+      "title": "Constituição da República Federativa do Brasil de 1988",
+      "sourceRepository": "LawCodex/br",
+      "sourcePath": "constituicao/constituicao-1988.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "CZ",
+      "country": "Czechia",
+      "documentId": "cz-1-1993-ustava-ceske-republiky-3aeb0926",
+      "title": "Ústavní zákon České národní rady č. 1/1993 Sb., Ústava České republiky",
+      "sourceRepository": "LawCodex/cz",
+      "sourcePath": "ustava/1-1993-ustava-ceske-republiky.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "SK",
+      "country": "Slovakia",
+      "documentId": "sk-460-1992-ustava-slovenskej-republiky-2d39e093",
+      "title": "Ústava Slovenskej republiky",
+      "sourceRepository": "LawCodex/sk",
+      "sourcePath": "ustava/460-1992-ustava-slovenskej-republiky.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "SI",
+      "country": "Slovenia",
+      "documentId": "si-usta1-ustava-republike-slovenije-urs-7df669d1",
+      "title": "Ustava Republike Slovenije (URS)",
+      "sourceRepository": "LawCodex/si",
+      "sourcePath": "ustava/USTA1-ustava-republike-slovenije-urs.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "LV",
+      "country": "Latvia",
+      "documentId": "lv-the-constitution-of-the-republic-of-latvia-88f07279",
+      "title": "THE CONSTITUTION OF THE REPUBLIC OF LATVIA",
+      "sourceRepository": "LawCodex/lv",
+      "sourcePath": "en/satversme/the-constitution-of-the-republic-of-latvia.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "BG",
+      "country": "Bulgaria",
+      "documentId": "bg-konstitutsia-na-republika-balgaria-ee2c0e89",
+      "title": "КОНСТИТУЦИЯ на Република България",
+      "sourceRepository": "LawCodex/bg",
+      "sourcePath": "konstitutsiya/konstitutsia-na-republika-balgaria.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "RO",
+      "country": "Romania",
+      "documentId": "ro-constitutia-romaniei-9cf7e448",
+      "title": "Constituția României",
+      "sourceRepository": "LawCodex/ro",
+      "sourcePath": "constitutie/constitutia-romaniei.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "LT",
+      "country": "Lithuania",
+      "documentId": "lt-konstitucija-1e707d7b",
+      "title": "Lietuvos Respublikos Konstitucija",
+      "sourceRepository": "LawCodex/lt",
+      "sourcePath": "konstitucija/konstitucija.md",
+      "status": "in-force",
+      "reusePermission": "open-license"
+    },
+    {
+      "countryCode": "HR",
+      "country": "Croatia",
+      "documentId": "hr-ustav-republike-hrvatske-ebbd4e2b",
+      "title": "Ustav Republike Hrvatske",
+      "sourceRepository": "LawCodex/hr",
+      "sourcePath": "ustav/ustav-republike-hrvatske.md",
+      "status": "in-force",
+      "reusePermission": "open-license"
+    },
+    {
+      "countryCode": "MX",
+      "country": "Mexico",
+      "documentId": "mx-constitucion-politica-de-los-estados-unidos-mexicanos-8fbdd200",
+      "title": "CONSTITUCIÓN Política de los Estados Unidos Mexicanos",
+      "sourceRepository": "LawCodex/mx",
+      "sourcePath": "constitucion/constitucion-politica-de-los-estados-unidos-mexicanos.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "CO",
+      "country": "Colombia",
+      "documentId": "co-constitucion-politica-de-1991-97b9a8d3",
+      "title": "Constitución Política de Colombia de 1991",
+      "sourceRepository": "LawCodex/co",
+      "sourcePath": "constitucion/constitucion-politica-de-1991.md",
+      "status": "in-force",
+      "reusePermission": "open-license"
+    },
+    {
+      "countryCode": "TW",
+      "country": "Taiwan",
+      "documentId": "tw-a0000001-constitution-of-the-republic-of-china-taiwan-656238df",
+      "title": "Constitution of the Republic of China (Taiwan)",
+      "sourceRepository": "LawCodex/tw",
+      "sourcePath": "en/constitution/A0000001-constitution-of-the-republic-of-china-taiwan.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "TW",
+      "country": "Taiwan",
+      "documentId": "tw-a0000002-additional-articles-of-the-constitution-of-the-repu-fd337137",
+      "title": "Additional Articles of the Constitution of the Republic of China",
+      "sourceRepository": "LawCodex/tw",
+      "sourcePath": "en/constitution/A0000002-additional-articles-of-the-constitution-of-the-republic-of-china.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "TW",
+      "country": "Taiwan",
+      "documentId": "tw-a0000001-constitution-of-the-republic-of-china-taiwan-580d97fb",
+      "title": "中華民國憲法",
+      "sourceRepository": "LawCodex/tw",
+      "sourcePath": "zh/constitution/A0000001-constitution-of-the-republic-of-china-taiwan.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "TW",
+      "country": "Taiwan",
+      "documentId": "tw-a0000002-additional-articles-of-the-constitution-of-the-repu-cffb1b7f",
+      "title": "中華民國憲法增修條文",
+      "sourceRepository": "LawCodex/tw",
+      "sourcePath": "zh/constitution/A0000002-additional-articles-of-the-constitution-of-the-republic-of-china.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "TW",
+      "country": "Taiwan",
+      "documentId": "tw-a0000003-67d79ff6",
+      "title": "憲法實施之準備程序",
+      "sourceRepository": "LawCodex/tw",
+      "sourcePath": "zh/constitution/A0000003.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "TW",
+      "country": "Taiwan",
+      "documentId": "tw-a0000004-da909fbc",
+      "title": "訓政結束程序法",
+      "sourceRepository": "LawCodex/tw",
+      "sourcePath": "zh/constitution/A0000004.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "TW",
+      "country": "Taiwan",
+      "documentId": "tw-a0000015-02f7f457",
+      "title": "全國戒嚴令",
+      "sourceRepository": "LawCodex/tw",
+      "sourcePath": "zh/constitution/A0000015.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "TW",
+      "country": "Taiwan",
+      "documentId": "tw-a0000016-4183e062",
+      "title": "臺灣地區解嚴令",
+      "sourceRepository": "LawCodex/tw",
+      "sourcePath": "zh/constitution/A0000016.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "TW",
+      "country": "Taiwan",
+      "documentId": "tw-a0000017-c2847ac1",
+      "title": "宣告動員戡亂時期終止",
+      "sourceRepository": "LawCodex/tw",
+      "sourcePath": "zh/constitution/A0000017.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "ID",
+      "country": "Indonesia",
+      "documentId": "id-uud-1945-naskah-asli-91192c6b",
+      "title": "Undang-Undang Dasar 1945 (naskah asli)",
+      "sourceRepository": "LawCodex/id",
+      "sourcePath": "uud-1945/uud-1945-naskah-asli.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "ID",
+      "country": "Indonesia",
+      "documentId": "id-uud-1945-perubahan-kedua-977871b6",
+      "title": "Perubahan Kedua Undang-Undang Dasar Negara Republik Indonesia Tahun 1945",
+      "sourceRepository": "LawCodex/id",
+      "sourcePath": "uud-1945/uud-1945-perubahan-kedua.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "ID",
+      "country": "Indonesia",
+      "documentId": "id-uud-1945-perubahan-keempat-c4c96b63",
+      "title": "Perubahan Keempat Undang-Undang Dasar Negara Republik Indonesia Tahun 1945",
+      "sourceRepository": "LawCodex/id",
+      "sourcePath": "uud-1945/uud-1945-perubahan-keempat.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "ID",
+      "country": "Indonesia",
+      "documentId": "id-uud-1945-perubahan-ketiga-a0c321f3",
+      "title": "Perubahan Ketiga Undang-Undang Dasar Negara Republik Indonesia Tahun 1945",
+      "sourceRepository": "LawCodex/id",
+      "sourcePath": "uud-1945/uud-1945-perubahan-ketiga.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "ID",
+      "country": "Indonesia",
+      "documentId": "id-uud-1945-perubahan-pertama-365d4f7a",
+      "title": "Perubahan Pertama Undang-Undang Dasar Negara Republik Indonesia Tahun 1945",
+      "sourceRepository": "LawCodex/id",
+      "sourcePath": "uud-1945/uud-1945-perubahan-pertama.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "ID",
+      "country": "Indonesia",
+      "documentId": "id-uud-1945-4fe01bf0",
+      "title": "Undang-Undang Dasar Negara Republik Indonesia Tahun 1945 (dalam satu naskah)",
+      "sourceRepository": "LawCodex/id",
+      "sourcePath": "uud-1945/uud-1945.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "BA",
+      "country": "Bosnia and Herzegovina",
+      "documentId": "ba-ustav-bosne-i-hercegovine-70d046f0",
+      "title": "Ustav Bosne i Hercegovine",
+      "sourceRepository": "LawCodex/ba",
+      "sourcePath": "bs/ustav/ustav-bosne-i-hercegovine.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "BA",
+      "country": "Bosnia and Herzegovina",
+      "documentId": "ba-ustav-bosne-i-hercegovine-3fd6e25d",
+      "title": "Ustav Bosne i Hercegovine",
+      "sourceRepository": "LawCodex/ba",
+      "sourcePath": "hr/ustav/ustav-bosne-i-hercegovine.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "BA",
+      "country": "Bosnia and Herzegovina",
+      "documentId": "ba-ustav-bosne-i-hercegovine-04323426",
+      "title": "Устав Босне и Херцеговине",
+      "sourceRepository": "LawCodex/ba",
+      "sourcePath": "sr/ustav/ustav-bosne-i-hercegovine.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "ME",
+      "country": "Montenegro",
+      "documentId": "me-ustav-crne-gore-14cf45ac",
+      "title": "Ustav Crne Gore",
+      "sourceRepository": "LawCodex/me",
+      "sourcePath": "ustav/ustav-crne-gore.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "AF",
+      "country": "Afghanistan",
+      "documentId": "af-constitution-2004-en-8a984be9",
+      "title": "The Constitution of the Islamic Republic of Afghanistan",
+      "sourceRepository": "LawCodex/af",
+      "sourcePath": "constitution/constitution-2004-en.md",
+      "status": "unknown",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "AL",
+      "country": "Albania",
+      "documentId": "al-1998-10-21-8417-kushtetuta-e-republikes-se-shqiperise-c366194b",
+      "title": "Kushtetuta e Republikës së Shqipërisë",
+      "sourceRepository": "LawCodex/al",
+      "sourcePath": "kushtetuta/1998-10-21-8417-kushtetuta-e-republikes-se-shqiperise.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "MK",
+      "country": "North Macedonia",
+      "documentId": "mk-1991-52-42-ustav-na-republika-makedonija-7323fcf0",
+      "title": "Устав на Република Македонија",
+      "sourceRepository": "LawCodex/mk",
+      "sourcePath": "ustav/1991-52-42-ustav-na-republika-makedonija.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "JO",
+      "country": "Jordan",
+      "documentId": "jo-1928-constitution-8-513af9c4",
+      "title": "القانون الاساسي لشرق الاردن",
+      "sourceRepository": "LawCodex/jo",
+      "sourcePath": "ar/constitution/1928-constitution-8.md",
+      "status": "repealed",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "JO",
+      "country": "Jordan",
+      "documentId": "jo-1947-constitution-9-bbe21991",
+      "title": "قانون رقم 3 لسنة 1947 - الدستور الاردني",
+      "sourceRepository": "LawCodex/jo",
+      "sourcePath": "ar/constitution/1947-constitution-9.md",
+      "status": "repealed",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "JO",
+      "country": "Jordan",
+      "documentId": "jo-1952-constitution-36-c5bf8f07",
+      "title": "دستور المملكة الاردنية الهاشمية",
+      "sourceRepository": "LawCodex/jo",
+      "sourcePath": "ar/constitution/1952-constitution-36.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "LI",
+      "country": "Liechtenstein",
+      "documentId": "li-101-verfassung-des-furstentums-liechtenstein-vom-5-oktober-1-a6f9682d",
+      "title": "Verfassung des Fürstentums Liechtenstein vom 5. Oktober 1921",
+      "sourceRepository": "LawCodex/li",
+      "sourcePath": "1/10/101-verfassung-des-furstentums-liechtenstein-vom-5-oktober-1921.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "MC",
+      "country": "Monaco",
+      "documentId": "mc-constitution-f96ca9bf",
+      "title": "Constitution du 17 décembre 1962 de la Principauté",
+      "sourceRepository": "LawCodex/mc",
+      "sourcePath": "constitution/constitution.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "IR",
+      "country": "Iran",
+      "documentId": "ir-1358-constitution-023d1087",
+      "title": "قانون اساسی جمهوری اسلامی ایران",
+      "sourceRepository": "LawCodex/ir",
+      "sourcePath": "fa/constitution/1358-constitution.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "KW",
+      "country": "Kuwait",
+      "documentId": "kw-1962-constitution-dc2df5e1",
+      "title": "دستور دولة الكويت",
+      "sourceRepository": "LawCodex/kw",
+      "sourcePath": "ar/constitution/1962-constitution.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "BH",
+      "country": "Bahrain",
+      "documentId": "bh-2002-constitution-23da54cd",
+      "title": "دستور مملكة البحرين",
+      "sourceRepository": "LawCodex/bh",
+      "sourcePath": "ar/constitution/2002-constitution.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "MA",
+      "country": "Morocco",
+      "documentId": "ma-constitution-2011-17971c9b",
+      "title": "دستور المملكة المغربية",
+      "sourceRepository": "LawCodex/ma",
+      "sourcePath": "ar/constitution/constitution-2011.md",
+      "status": "in-force",
+      "reusePermission": "open-license"
+    },
+    {
+      "countryCode": "MA",
+      "country": "Morocco",
+      "documentId": "ma-constitution-2011-52960ba0",
+      "title": "Constitution du Royaume du Maroc",
+      "sourceRepository": "LawCodex/ma",
+      "sourcePath": "fr/constitution/constitution-2011.md",
+      "status": "in-force",
+      "reusePermission": "open-license"
+    },
+    {
+      "countryCode": "DZ",
+      "country": "Algeria",
+      "documentId": "dz-constitution-2020-1148e7cb",
+      "title": "Constitution de la République algérienne démocratique et populaire",
+      "sourceRepository": "LawCodex/dz",
+      "sourcePath": "fr/constitution/constitution-2020.md",
+      "status": "in-force",
+      "reusePermission": "open-license"
+    },
+    {
+      "countryCode": "EG",
+      "country": "Egypt",
+      "documentId": "eg-constitution-2014-0709c86a",
+      "title": "دستور جمهورية مصر العربية",
+      "sourceRepository": "LawCodex/eg",
+      "sourcePath": "ar/constitution/constitution-2014.md",
+      "status": "in-force",
+      "reusePermission": "open-license"
+    },
+    {
+      "countryCode": "LY",
+      "country": "Libya",
+      "documentId": "ly-constitutional-declaration-2011-724255f1",
+      "title": "الإعلان الدستوري الصادر عن المجلس الوطني الانتقالي المؤقت (2011) مع تعديلاته",
+      "sourceRepository": "LawCodex/ly",
+      "sourcePath": "ar/constitution/constitutional-declaration-2011.md",
+      "status": "in-force",
+      "reusePermission": "open-license"
+    },
+    {
+      "countryCode": "MR",
+      "country": "Mauritania",
+      "documentId": "mr-constitution-1991-12809aa2",
+      "title": "دستور الجمهورية الإسلامية الموريتانية",
+      "sourceRepository": "LawCodex/mr",
+      "sourcePath": "ar/constitution/constitution-1991.md",
+      "status": "in-force",
+      "reusePermission": "open-license"
+    },
+    {
+      "countryCode": "CM",
+      "country": "Cameroon",
+      "documentId": "cm-constitution-d4a23720",
+      "title": "Constitution of the Republic of Cameroon",
+      "sourceRepository": "LawCodex/cm",
+      "sourcePath": "en/constitution/constitution.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "CM",
+      "country": "Cameroon",
+      "documentId": "cm-constitution-422af1d1",
+      "title": "Constitution de la République du Cameroun",
+      "sourceRepository": "LawCodex/cm",
+      "sourcePath": "fr/constitution/constitution.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "CD",
+      "country": "DR Congo",
+      "documentId": "cd-constitution-8383fa54",
+      "title": "Constitution de la République Démocratique du Congo",
+      "sourceRepository": "LawCodex/cd",
+      "sourcePath": "constitution/constitution.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "CG",
+      "country": "Congo",
+      "documentId": "cg-constitution-2d8310c8",
+      "title": "Constitution de la République du Congo",
+      "sourceRepository": "LawCodex/cg",
+      "sourcePath": "constitution/constitution.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "PE",
+      "country": "Peru",
+      "documentId": "pe-constitucion-politica-del-peru-1993-7965f967",
+      "title": "Constitución Política del Perú",
+      "sourceRepository": "LawCodex/pe",
+      "sourcePath": "constitucion/constitucion-politica-del-peru-1993.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "TD",
+      "country": "Chad",
+      "documentId": "td-constitution-2023-0c4deb42",
+      "title": "Constitution de la République du Tchad",
+      "sourceRepository": "LawCodex/td",
+      "sourcePath": "constitution/constitution-2023.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "CF",
+      "country": "Central African Republic",
+      "documentId": "cf-constitution-2023-24fd4407",
+      "title": "Constitution de la République centrafricaine",
+      "sourceRepository": "LawCodex/cf",
+      "sourcePath": "constitution/constitution-2023.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "GQ",
+      "country": "Equatorial Guinea",
+      "documentId": "gq-ley-fundamental-2012-ac2cb171",
+      "title": "Ley Fundamental de Guinea Ecuatorial",
+      "sourceRepository": "LawCodex/gq",
+      "sourcePath": "constitucion/ley-fundamental-2012.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "ST",
+      "country": "São Tomé and Príncipe",
+      "documentId": "st-constituicao-5c86a2d0",
+      "title": "Constituição da República Democrática de São Tomé e Príncipe",
+      "sourceRepository": "LawCodex/st",
+      "sourcePath": "constituicao/constituicao.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "GW",
+      "country": "Guinea-Bissau",
+      "documentId": "gw-constituicao-603ffe10",
+      "title": "Constituição da República da Guiné-Bissau",
+      "sourceRepository": "LawCodex/gw",
+      "sourcePath": "constituicao/constituicao.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "GN",
+      "country": "Guinea",
+      "documentId": "gn-constitution-2025-4382f525",
+      "title": "Constitution",
+      "sourceRepository": "LawCodex/gn",
+      "sourcePath": "constitution/constitution-2025.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "LR",
+      "country": "Liberia",
+      "documentId": "lr-constitution-1986-5db6e0b6",
+      "title": "Constitution of the Republic of Liberia (1986)",
+      "sourceRepository": "LawCodex/lr",
+      "sourcePath": "constitution/constitution-1986.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "GM",
+      "country": "Gambia",
+      "documentId": "gm-constitution-1997-339cba78",
+      "title": "Constitution of the Republic of The Gambia, 1997 (2002 reprint)",
+      "sourceRepository": "LawCodex/gm",
+      "sourcePath": "constitution/constitution-1997.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "EC",
+      "country": "Ecuador",
+      "documentId": "ec-constitucion-de-la-republica-del-ecuador-2008-575938e4",
+      "title": "Constitución de la República del Ecuador",
+      "sourceRepository": "LawCodex/ec",
+      "sourcePath": "constitucion/constitucion-de-la-republica-del-ecuador-2008.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "FM",
+      "country": "Micronesia",
+      "documentId": "fm-constitution-of-the-federated-states-of-micronesia-9b12fd76",
+      "title": "Constitution of the Federated States of Micronesia",
+      "sourceRepository": "LawCodex/fm",
+      "sourcePath": "constitution/constitution-of-the-federated-states-of-micronesia.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "GA",
+      "country": "Gabon",
+      "documentId": "ga-constitution-b9fa491c",
+      "title": "Constitution de la République gabonaise",
+      "sourceRepository": "LawCodex/ga",
+      "sourcePath": "constitution/constitution.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    },
+    {
+      "countryCode": "SL",
+      "country": "Sierra Leone",
+      "documentId": "sl-constitution-1991-20ca13f3",
+      "title": "The Constitution of Sierra Leone, 1991",
+      "sourceRepository": "LawCodex/sl",
+      "sourcePath": "constitution/constitution-1991.md",
+      "status": "in-force",
+      "reusePermission": "public-domain"
+    }
+  ],
+  "skippedRights": [
+    {
+      "countryCode": "es",
+      "repository": "LawCodex/es",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Licence\n\nThe texts come from the Agencia Estatal Boletín Oficial del Estado. Legislative and regulatory\ntexts are excluded from copyright under Spanish law (art. 13 of the *Ley de Propiedad Intelectual*,\nReal Decreto Legislativo 1/1996). The BOE's documents and open data may be reused for commercial\nand non-commercial purposes under the BOE\n[conditions of reuse](https://www.boe.es/informacion/a"
+    },
+    {
+      "countryCode": "pl",
+      "repository": "LawCodex/pl",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Licence\n\nUnder art. 4 of the Polish Copyright Act (*ustawa z dnia 4 lutego 1994 r. o prawie autorskim\ni prawach pokrewnych*), normative acts and their official drafts are not subject to\ncopyright. The ELI API is an open public service of the Kancelaria Sejmu.\n"
+    },
+    {
+      "countryCode": "ie",
+      "repository": "LawCodex/ie",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Licence\n\nText from the eISB is re-used under the **Oireachtas (Open Data) PSI Licence**, which incorporates the\nCreative Commons Attribution 4.0 International licence (see\n<https://www.irishstatutebook.ie/eli/open-data.html> and\n<https://www.oireachtas.ie/parliament/about/copyrightandre-use/>): © Government of Ireland; Oireachtas copyright material\nreproduced with the permission of the Houses o"
+    },
+    {
+      "countryCode": "lu",
+      "repository": "LawCodex/lu",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Licence\n\nThe texts are official legislation. Legilux manifestations are published under the\n**Creative Commons Attribution 4.0** licence (`jolux:license` = `http://creativecommons.org/licenses/by/4.0/`),\n\"Copyright : Ministère d'État du Grand-Duché de Luxembourg – Service central de législation\".\nAttribution: *Source: Legilux — Journal officiel du Grand-Duché de Luxembourg, Service central de\nl"
+    },
+    {
+      "countryCode": "cy",
+      "repository": "LawCodex/cy",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Licence / copyright\n\n- **Greek constitution text:** legislative texts are official acts of the Republic.\n  - CyLaw's [terms of use](https://www.cylaw.org/terms.html) allow material on the site,\n    including legislation, to be \"copied, printed and used by users free of charge and without\n    any other authorisation from ΚΙΝΟΠ\". The condition is that CyLaw is identified and cited as\n    the sour"
+    },
+    {
+      "countryCode": "mt",
+      "repository": "LawCodex/mt",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "### Copyright / licence\n\nMaltese legislation is published by the Government of Malta on legislation.mt for free public access; the\nsite states no specific open licence. Statutory texts are official public documents and are reproduced here\nfor public information. Only the official PDF (and the Government Gazette) is authoritative — this\nMarkdown conversion is **not** an official version.\n"
+    },
+    {
+      "countryCode": "ua",
+      "repository": "LawCodex/ua",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Licence\n\nThe open-data portal of the Verkhovna Rada publishes its data under the\n[Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)\nlicence. Its terms of use say: «Дані Порталу є доступними для їх подальшого вільного використання\nта поширення ... з обов'язковим посиланням на джерело отримання такої інформації». In other words,\nthe data may be freely u"
+    },
+    {
+      "countryCode": "in",
+      "repository": "LawCodex/in",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Copyright and licence\n\nUnder section 52(1)(q) of the Copyright Act, 1957, reproducing or publishing an Act of a Legislature, together\nwith commentary or other original matter, and any matter published in the Official Gazette (other than an\nAct) does not infringe copyright. The Legislative Department's website copyright policy states that its\nmaterial \"may be reproduced free of charge after taki"
+    },
+    {
+      "countryCode": "ar",
+      "repository": "LawCodex/ar",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Licence\n\nThe InfoLEG database is published by the Ministerio de Justicia under **Creative Commons Attribution 4.0** ([datos.jus.gob.ar](https://datos.jus.gob.ar/dataset/base-de-datos-legislativos-infoleg)).\n\nOfficial legislative texts are generally treated as freely reproducible public acts. The texts here are faithful conversions. They are **not** the official publication: only the Boletín Ofi"
+    },
+    {
+      "countryCode": "cl",
+      "repository": "LawCodex/cl",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Licence / copyright\n\nPer Ley Chile's terms of use (section 9 \"Licencia y propiedad intelectual\"), the legal,\nregulatory, administrative and judicial texts disseminated through Ley Chile are outside the scope\nof copyright (\"los textos oficiales de carácter público no son objeto de propiedad intelectual\");\nthe BCN claims no copyright over them. BCN's own metadata, schemas, descriptors and compila"
+    },
+    {
+      "countryCode": "za",
+      "repository": "LawCodex/za",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Licence / copyright\n\n- **Legislation itself is not protected by copyright in South Africa:** section 12(8)(a) of the\n  Copyright Act 98 of 1978 provides that *\"no copyright shall subsist in official texts of a\n  legislative, administrative or legal nature, or in official translations of such texts\"*.\n- gov.za [terms of use](https://www.gov.za/terms-and-conditions-use-0) allow users to *\"view,\n "
+    },
+    {
+      "countryCode": "sg",
+      "repository": "LawCodex/sg",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": ""
+    },
+    {
+      "countryCode": "tr",
+      "repository": "LawCodex/tr",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Source and licence\n\n- Source: Mevzuat Bilgi Sistemi, https://www.mevzuat.gov.tr (official, Presidency of the\n  Republic of Türkiye). MBS describes its service as offered \"ücretsiz ve koşulsuz olarak herkesin\n  kullanımına\" (free and unconditionally to everyone). See https://www.mevzuat.gov.tr/hakkimizda.\n  The site's robots.txt contains no `Disallow` rules and no crawl delay.\n- Copyright: under"
+    },
+    {
+      "countryCode": "cn",
+      "repository": "LawCodex/cn",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Copyright\n\nUnder Article 5 of the Copyright Law of the PRC (著作权法), laws, regulations, resolutions, decisions and orders\nof state organs and other documents of a legislative, administrative or judicial nature, and their official\ntranslations, are not protected by copyright. The texts here are reproduced unchanged for non-commercial\nreference; the formatting and scripts in this repository are off"
+    },
+    {
+      "countryCode": "ph",
+      "repository": "LawCodex/ph",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "### Copyright and licence\n\n- Statutes, decrees and executive issuances are works of the Government of the Philippines. Under\n  **Section 176.1 of the Intellectual Property Code (RA 8293)**, \"no copyright shall subsist in any\n  work of the Government of the Philippines\" (prior approval is required only for exploitation of\n  such works for profit). The legal texts in this repository are therefore fr"
+    },
+    {
+      "countryCode": "md",
+      "repository": "LawCodex/md",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": ""
+    },
+    {
+      "countryCode": "rs",
+      "repository": "LawCodex/rs",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Licence\n\nUnder Article 6 of the Serbian Law on Copyright and Related Rights (Закон о ауторском и\nсродним правима), laws, other regulations and official materials of state bodies are not\nsubject to copyright. The editorial consolidation is made by the official publisher.\n"
+    },
+    {
+      "countryCode": "ge",
+      "repository": "LawCodex/ge",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": ""
+    },
+    {
+      "countryCode": "am",
+      "repository": "LawCodex/am",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": ""
+    },
+    {
+      "countryCode": "az",
+      "repository": "LawCodex/az",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": ""
+    },
+    {
+      "countryCode": "by",
+      "repository": "LawCodex/by",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": ""
+    },
+    {
+      "countryCode": "xk",
+      "repository": "LawCodex/xk",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Licence\n\nKosovo copyright law excludes official texts of a legislative, administrative or judicial nature\nfrom protection. Texts reproduced as published by the Official Gazette.\n"
+    },
+    {
+      "countryCode": "pk",
+      "repository": "LawCodex/pk",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Licence\n\nLaws of Pakistan are official public texts. This compilation adds no copyrightable content.\n"
+    },
+    {
+      "countryCode": "bd",
+      "repository": "LawCodex/bd",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Licence\n\nLaws of Bangladesh are official public texts. This compilation adds no copyrightable content.\n"
+    },
+    {
+      "countryCode": "kz",
+      "repository": "LawCodex/kz",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Licence\n\nUnder art. 8 of the Law of the Republic of Kazakhstan \"On Copyright and Related Rights\", official\ndocuments (laws and other normative legal acts, court decisions and other texts of a legislative,\nadministrative and judicial nature) are not objects of copyright. The Markdown conversion is\npublished without additional restrictions.\n"
+    },
+    {
+      "countryCode": "uz",
+      "repository": "LawCodex/uz",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": ""
+    },
+    {
+      "countryCode": "mv",
+      "repository": "LawCodex/mv",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Licence\n\nLaws of the Maldives are official public texts. This compilation adds no copyrightable content.\n"
+    },
+    {
+      "countryCode": "np",
+      "repository": "LawCodex/np",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Licence\n\nLaws of Nepal and their official translations are public documents of the Government of Nepal.\nThis compilation adds no copyrightable content.\n"
+    },
+    {
+      "countryCode": "mn",
+      "repository": "LawCodex/mn",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": ""
+    },
+    {
+      "countryCode": "tm",
+      "repository": "LawCodex/tm",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": ""
+    },
+    {
+      "countryCode": "lk",
+      "repository": "LawCodex/lk",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Licence\n\nActs of Parliament are official public texts. This compilation adds no copyrightable content.\n"
+    },
+    {
+      "countryCode": "tj",
+      "repository": "LawCodex/tj",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": ""
+    },
+    {
+      "countryCode": "kg",
+      "repository": "LawCodex/kg",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Licence\n\nUnder art. 8 of the Law of the Kyrgyz Republic \"On Copyright and Related Rights\", official documents\n(laws, court decisions and other texts of a legislative, administrative and judicial nature) and\ntheir official translations are not objects of copyright.\n"
+    },
+    {
+      "countryCode": "bt",
+      "repository": "LawCodex/bt",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Licence\n\nLaws of Bhutan are official public texts. This compilation adds no copyrightable content.\n"
+    },
+    {
+      "countryCode": "th",
+      "repository": "LawCodex/th",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Copyright\n\nUnder section 7 of the Thai Copyright Act B.E. 2537 (1994), the Constitution and laws, royal\ndecrees, regulations and similar official texts are **not copyright works**. The texts here are\nreproduced for public information; the OCS consolidations are not themselves authoritative —\nthe Royal Gazette is.\n"
+    },
+    {
+      "countryCode": "my",
+      "repository": "LawCodex/my",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Copyright\n\nThe portal states \"Copyright … Attorney General's Chambers, Malaysia, all rights reserved\"\nand that federal legislation \"can be accessed and downloaded at no charge\". These Markdown files\nare an unofficial, non-authoritative rendering for public information. Per the portal's terms,\nonline texts are not the reprints under s.14 of the Revision of Laws Act 1968 and are not copies\nof the"
+    },
+    {
+      "countryCode": "sa",
+      "repository": "LawCodex/sa",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Licence\n\nThese are official legislative texts of the Kingdom of Saudi Arabia, published by a\ngovernment body so that the public can know the law. Article 4(1) of the Saudi Copyright Law (Royal Decree\nM/41 of 1424 AH, [`ar/laws/1424/1424-royal-decree-m-41.md`](ar/laws/1424/1424-royal-decree-m-41.md))\nexcludes from protection \"laws, judicial decisions, decisions of administrative bodies,\ninternat"
+    },
+    {
+      "countryCode": "bn",
+      "repository": "LawCodex/bn",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Source and licence\n\nAttorney General's Chambers, Brunei Darussalam — BRULAW, https://www.agc.gov.bn/\n(retrieved 2026-10-12/13; no robots.txt published; sequential requests, 1 s delay, descriptive\nUser-Agent). The texts are official publications of the Government of Brunei Darussalam;\nno licence is stated on the site. They are reproduced here for public information — the\nofficial PDFs and the Go"
+    },
+    {
+      "countryCode": "qa",
+      "repository": "LawCodex/qa",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Licence\n\nThese are official texts of the State of Qatar. Under Article 4(1) of Qatar's copyright law (Law No. 7 of 2002 on\nthe Protection of Copyright and Neighbouring Rights,\n[`ar/laws/2002/2002-7.md`](ar/laws/2002/2002-7.md)), \"legislation, judicial rulings, decisions\nof administrative bodies, international agreements and all other official documents, as well as\ntheir official translations\" a"
+    },
+    {
+      "countryCode": "kh",
+      "repository": "LawCodex/kh",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": ""
+    },
+    {
+      "countryCode": "lb",
+      "repository": "LawCodex/lb",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Licence / copyright\n\nThese are official texts of the Lebanese State, published by the Lebanese Parliament for\npublic information. Lebanese copyright law (Law 75/1999 on literary and artistic property)\ndoes not protect official texts such as laws, decrees and court decisions.\n"
+    },
+    {
+      "countryCode": "mm",
+      "repository": "LawCodex/mm",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": ""
+    },
+    {
+      "countryCode": "jm",
+      "repository": "LawCodex/jm",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Source and licence\n\nOfficial texts of the Government of Jamaica published by the Ministry of Justice. The site has no\nrobots.txt and no published terms of use. This is an unofficial conversion; the official PDFs remain\nauthoritative. Note: the server does not send its intermediate TLS certificate; the fetcher adds\nDigiCert's published intermediate (\"DigiCert Global G2 TLS RSA SHA256 2020 CA1\") "
+    },
+    {
+      "countryCode": "tt",
+      "repository": "LawCodex/tt",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Source and licence\n\nOfficial legislative texts of the Republic of Trinidad and Tobago published by the Ministry of the\nAttorney General and Legal Affairs for public access; no robots.txt restrictions or terms of use\nprohibiting reuse were found. This repository is an unofficial conversion — refer to the official\npublication for authoritative text.\n"
+    },
+    {
+      "countryCode": "bb",
+      "repository": "LawCodex/bb",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Source, robots and licence\n\nrobots.txt of barbadoslawcourts.gov.bb sets `Crawl-delay: 10`; the fetcher waits 10 s between requests.\nNo terms of use restricting reuse were found (the site's \"Terms & Conditions\" link is empty). Official\ntexts of the Government of Barbados; this is an unofficial conversion — the official publication\nremains authoritative.\n"
+    },
+    {
+      "countryCode": "om",
+      "repository": "LawCodex/om",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Licence\n\nThese are official legislative texts of the Sultanate of Oman. Under Article 4 of the Omani Law\non Copyright and Related Rights (Royal Decree 65/2008,\n[`ar/royal-decrees/2008/rd2008065.md`](ar/royal-decrees/2008/rd2008065.md)), protection does\nnot extend to \"official documents such as laws, regulations, decisions, international\nagreements and treaties, judicial rulings … and official t"
+    },
+    {
+      "countryCode": "ad",
+      "repository": "LawCodex/ad",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Licence / copyright\n\nThe texts are official legislative acts of the Principality of Andorra published in the official\ngazette. The BOPA legal notice (https://www.bopa.ad/AvisLegal) reserves the BOPA's intellectual\nproperty rights over the *structure, selection, arrangement and presentation* of its site; this\nrepository reproduces only the text of the legal acts (re-formatted), not the site's pr"
+    },
+    {
+      "countryCode": "bs",
+      "repository": "LawCodex/bs",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Source and licence\n\nThe site's copyright notice states: \"The legislation contained on this website is subject to Government\nof The Bahamas Copyright protection. Any reproduction shall ensure its accuracy, and the source and\ncopyright status of the material is made evident to users. The website may only be used for\ninformational non-commercial purposes and must not be used in a derogatory or def"
+    },
+    {
+      "countryCode": "ps",
+      "repository": "LawCodex/ps",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Licence / copyright\n\nThe Basic Law is an official legislative text. Official texts are generally not subject to\ncopyright, and the text is reproduced here unchanged for public information.\n"
+    },
+    {
+      "countryCode": "bz",
+      "repository": "LawCodex/bz",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Source and licence\n\nOfficial texts of the Government of Belize, published by the Attorney General's Ministry. Legislation is\npublished for public information; no restrictive terms of use were found on the portal. This repository\nis an unofficial conversion — the official PDFs remain authoritative.\n"
+    },
+    {
+      "countryCode": "iq",
+      "repository": "LawCodex/iq",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Licence / copyright\n\nThese are official legislative texts of the Republic of Iraq, published by the Higher Judicial\nCouncil for public information. Official legislative texts are generally not subject to\ncopyright, and they are reproduced unchanged.\n"
+    },
+    {
+      "countryCode": "ye",
+      "repository": "LawCodex/ye",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Licence / terms of use\n\nThe NIC's terms of use (http://www.yemen-nic.info/personal/site_use.php) allow its content to\nbe quoted and republished for non-commercial informational purposes. Material must be reused\nin its original form, with any changes clearly indicated, and attributed to the NIC with a link\nto the site. Each file therefore links to its NIC page (`source`) and names the publisher."
+    },
+    {
+      "countryCode": "gy",
+      "repository": "LawCodex/gy",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Source and licence\n\nOfficial texts of the Government of Guyana, published by the Ministry of Legal Affairs for public access;\nno restrictive terms of use were found (robots.txt allows all). This is an unofficial conversion — the\nofficial PDFs remain authoritative.\n"
+    },
+    {
+      "countryCode": "tl",
+      "repository": "LawCodex/tl",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": ""
+    },
+    {
+      "countryCode": "la",
+      "repository": "LawCodex/la",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": ""
+    },
+    {
+      "countryCode": "kn",
+      "repository": "LawCodex/kn",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Copyright, terms of use and why the Law Commission site was crawled\n\nAn earlier build skipped lawcommission.gov.kn because of its Terms of Use. The LawCodex project\nowner later reviewed the question and approved crawling the site, for these reasons:\n\n- The site's [Terms of Use](https://lawcommission.gov.kn/home/terms-of-use/) are an unadapted\n  generic website template (they even refer to \"The "
+    },
+    {
+      "countryCode": "ae",
+      "repository": "LawCodex/ae",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Licence\n\nUnder Article 3 of Federal Decree-Law No. 38 of 2021 on Copyright and Neighbouring Rights\n([`ar/federal-decree-laws/2021/2021-38.md`](ar/federal-decree-laws/2021/2021-38.md)), copyright\ndoes not protect \"official documents, whatever their original language or the language into\nwhich they have been translated, such as texts of laws, regulations, decisions, international\nagreements, judi"
+    },
+    {
+      "countryCode": "vc",
+      "repository": "LawCodex/vc",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Licence / copyright\n\nThese are official legislative texts of Saint Vincent and the Grenadines, published by the\nGovernment for public access. This is not an official publication.\n"
+    },
+    {
+      "countryCode": "ng",
+      "repository": "LawCodex/ng",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Copyright\n\nNigerian Acts and the Constitution are official texts of the Federal Republic of Nigeria, published by the\nNational Assembly and the Federal Ministry of Justice for public information; neither website states terms\nrestricting reuse. The Markdown conversion is provided as is, for information; the authoritative texts are the\nofficial printed versions.\n"
+    },
+    {
+      "countryCode": "ht",
+      "repository": "LawCodex/ht",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Licence / copyright\n\nThese are official texts of the Republic of Haiti, published by the State. This is not an\nofficial publication. Consult *Le Moniteur* for authoritative text.\n"
+    },
+    {
+      "countryCode": "va",
+      "repository": "LawCodex/va",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": ""
+    },
+    {
+      "countryCode": "ag",
+      "repository": "LawCodex/ag",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Licence / copyright\n\nOfficial legislative texts of Antigua and Barbuda, published by the Government for free public\naccess. The site states no terms restricting reuse. This is not an official publication.\n"
+    },
+    {
+      "countryCode": "dm",
+      "repository": "LawCodex/dm",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Licence / copyright\n\nOfficial legislative texts of the Commonwealth of Dominica, published by the Government for\npublic access. The portal's disclaimer notes that electronic versions are not the official\nversions. This is not an official publication.\n"
+    },
+    {
+      "countryCode": "gd",
+      "repository": "LawCodex/gd",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Licence / copyright\n\nOfficial legislative texts of Grenada, published by the Government of Grenada for free public\naccess. No terms restricting reuse were found on the site. This is not an official\npublication.\n"
+    },
+    {
+      "countryCode": "lc",
+      "repository": "LawCodex/lc",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Licence / copyright\n\nOfficial legislative texts of Saint Lucia, published by the Government of Saint Lucia\n(Attorney General's Chambers) for free public access. No terms of use restricting reuse were\nfound on the site. This is not an official publication.\n"
+    },
+    {
+      "countryCode": "sr",
+      "repository": "LawCodex/sr",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Licence / copyright\n\nThe DNA's [copyright notice](https://www.dna.sr/copyright/auteursrechten/) allows parts of the\nsite's content to be reused on condition that the source is cited, with a link. Every file\ncites its source URL. Laws are official texts of the Republic of Suriname. This is not an\nofficial publication; consult the *Staatsblad van de Republiek Suriname*.\n"
+    },
+    {
+      "countryCode": "sy",
+      "repository": "LawCodex/sy",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Licence / copyright\n\nThese are official legislative texts of the Syrian State. The archived parliament site's\n\"terms of use\" page had no content. Official legislative texts are generally not subject to\ncopyright, and they are reproduced unchanged for public information.\n"
+    },
+    {
+      "countryCode": "sn",
+      "repository": "LawCodex/sn",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Copyright\n\nOfficial texts of the Republic of Senegal, published in the Journal officiel and by the Conseil constitutionnel; no\nreuse restriction is stated on these sites. The Markdown conversion is provided as is; the authoritative text is the\nprinted Journal officiel.\n"
+    },
+    {
+      "countryCode": "ci",
+      "repository": "LawCodex/ci",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Copyright\n\nOfficial texts (laws, constitution) of Côte d'Ivoire are published by public institutions for public information;\nthe sites used state no restriction on reuse. The Markdown conversion is provided as is; the authoritative texts are\nthose published in the Journal officiel de la République de Côte d'Ivoire.\n"
+    },
+    {
+      "countryCode": "bj",
+      "repository": "LawCodex/bj",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Copyright\n\nThe texts are official legislative texts of the Republic of Benin. See the restriction above regarding the SGG\nwebsite. The Markdown conversion is provided as is; the authoritative texts are those published in the Journal\nofficiel de la République du Bénin.\n"
+    },
+    {
+      "countryCode": "ml",
+      "repository": "LawCodex/ml",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Copyright\n\nThe Constitution is an official text of the Republic of Mali. The Markdown conversion is provided as is; the\nauthoritative text is the one published in the Journal officiel de la République du Mali.\n"
+    },
+    {
+      "countryCode": "ne",
+      "repository": "LawCodex/ne",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Copyright\n\nOfficial texts of the Republic of Niger, published on government websites without stated reuse restrictions. The\nMarkdown conversion is provided as is; the authoritative text is the one published in the Journal officiel de la\nRépublique du Niger.\n"
+    },
+    {
+      "countryCode": "sm",
+      "repository": "LawCodex/sm",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Licence / copyright\n\nSan Marino copyright law (Legge 25 gennaio 1991 n.8, *Tutela del diritto d'autore*, art. 98\nlett. f) allows free reproduction, even in full, of «atti dello Stato o delle Pubbliche\nAmministrazioni». For authentic texts refer to the Segreteria Istituzionale / Bollettino Ufficiale.\n"
+    },
+    {
+      "countryCode": "bf",
+      "repository": "LawCodex/bf",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Copyright\n\nOfficial texts of Burkina Faso. The Markdown conversion is provided as is; the authoritative text is the one\npublished in the Journal officiel du Burkina Faso.\n"
+    },
+    {
+      "countryCode": "tg",
+      "repository": "LawCodex/tg",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Copyright\n\nOfficial texts of the Togolese Republic published by the Journal officiel service for public access; no reuse\nrestriction is stated. The Markdown conversion is provided as is; the authoritative text is the printed Journal\nofficiel.\n"
+    },
+    {
+      "countryCode": "gh",
+      "repository": "LawCodex/gh",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": ""
+    },
+    {
+      "countryCode": "ke",
+      "repository": "LawCodex/ke",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Copyright\n\nKenyan Acts and the Constitution are official public texts of the Republic of Kenya published by Parliament for\npublic information; the sources used state no terms restricting reuse. The Markdown conversion is provided as is, for information; the authoritative texts are the\nprinted Kenya Gazette supplements.\n"
+    },
+    {
+      "countryCode": "dj",
+      "repository": "LawCodex/dj",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Copyright\n\nOfficial texts of the Republic of Djibouti (laws and regulations published in the Official Journal) are public\nlegal texts; the eJO and Presidency sites state \"tous droits réservés\" for the site itself but publish the texts\nfor public information. The Markdown conversion is provided as is, for information; the authoritative text is the\nJournal Officiel de la République de Djibouti.\n"
+    },
+    {
+      "countryCode": "er",
+      "repository": "LawCodex/er",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Copyright\n\nConstitutional and legislative texts of the State of Eritrea are official texts. WIPO Lex provides the text for\ninformation; it is not an official publication. The Markdown conversion is provided as is, for information.\n"
+    },
+    {
+      "countryCode": "bi",
+      "repository": "LawCodex/bi",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Copyright\n\nBurundian laws are official public texts. The Markdown conversion (OCR) is provided as is, for information; the\nauthoritative text is the one promulgated and published in the *Bulletin officiel du Burundi*.\n"
+    },
+    {
+      "countryCode": "ss",
+      "repository": "LawCodex/ss",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Copyright\n\nActs and the Constitution of South Sudan are official public texts published by the Government of South Sudan.\nThe Markdown conversion is provided as is, for information; the authoritative texts are the official prints.\n"
+    },
+    {
+      "countryCode": "tz",
+      "repository": "LawCodex/tz",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Copyright\n\nTanzanian Acts are official public texts published by the Parliament. The Markdown conversion is provided as is,\nfor information; the authoritative texts are those published in the Gazette.\n"
+    },
+    {
+      "countryCode": "na",
+      "repository": "LawCodex/na",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Sources and licence\n\n| Source | URL |\n|---|---|\n| Legal Assistance Centre — Statutes / Legislation (\"Current laws in force in Namibia\") | https://www.lac.org.na/index.php/laws/statutes/ |\n| Legal Assistance Centre — Namibian Constitution | https://www.lac.org.na/index.php/laws/constitution/ |\n| Notes on the annotated statutes (sources, annotations, format) | http://www.lac.org.na/laws/NAMLEX_no"
+    },
+    {
+      "countryCode": "so",
+      "repository": "LawCodex/so",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Copyright\n\nSomali laws and constitutional texts are official public texts published by the Federal Parliament. The Markdown\nconversion is provided as is, for information.\n"
+    },
+    {
+      "countryCode": "mw",
+      "repository": "LawCodex/mw",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": ""
+    },
+    {
+      "countryCode": "ao",
+      "repository": "LawCodex/ao",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Sources and licence\n\n| Source | URL |\n|---|---|\n| Tribunal Constitucional — Constituição | https://www.tribunalconstitucional.ao/pt/constituicao/constituicao/ (PDF: https://www.tribunalconstitucional.ao/media/d11gvf0z/edicao-especial-actualizada-2022.pdf) |\n| Tribunal Constitucional — Leis de Revisão Constitucional | https://www.tribunalconstitucional.ao/pt/constituicao/leis-de-revisao-constitu"
+    },
+    {
+      "countryCode": "ls",
+      "repository": "LawCodex/ls",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Sources and licence\n\n| Source | URL |\n|---|---|\n| Government of Lesotho portal — media library (WordPress REST API, public) | https://www.gov.ls/wp-content/uploads/2019/02/Lesotho_Constitution.pdf |\n| Former Government of Lesotho portal, via Internet Archive | http://www.lesotho.gov.ls/bills/ (see `archived_source` of each file) |\n\nOfficial text of the Kingdom of Lesotho. robots.txt allows thes"
+    },
+    {
+      "countryCode": "mz",
+      "repository": "LawCodex/mz",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": ""
+    },
+    {
+      "countryCode": "fj",
+      "repository": "LawCodex/fj",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Sources and licence\n\n- Official source: Office of the Attorney-General of Fiji — <https://www.laws.gov.fj>. The site is\n  a single-page application backed by a public JSON API (`/api/get_all_acts`, `/api/get_act_by_id/<id>`,\n  `/api/retrieve_html/<LegalId>`, `/api/retrieve_constitution`), which is what `scripts/fj_fetch.py`\n  uses (≈50,000 requests, 3 in parallel, identifying User-Agent, cached"
+    },
+    {
+      "countryCode": "mu",
+      "repository": "LawCodex/mu",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Sources and licence\n\n| Source | URL |\n|---|---|\n| Attorney General's Office — Acts A–Z (Revised Laws, as at 30 June 2017) | https://attorneygeneral.govmu.org/Pages/Laws%20of%20Mauritius/A-Z%20Acts/ActsAZ.aspx |\n| Attorney General's Office — Constitution | https://attorneygeneral.govmu.org/Pages/Laws%20of%20Mauritius/Constitution/Constitution.aspx |\n| Attorney General's Office — List of Acts 201"
+    },
+    {
+      "countryCode": "to",
+      "repository": "LawCodex/to",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Sources and licence\n\n- Official source: Attorney General's Office of Tonga, <https://ago.gov.to/cms/legislation/current-revised-edition/by-title.html>\n  (PDFs under `https://ago.gov.to/cms/images/LEGISLATION/…`). robots.txt allows these paths; no\n  terms of use prohibiting automated access were found.\n- The site footer reads \"All Web Content © The Kingdom of Tonga — All Rights Reserved\". The te"
+    },
+    {
+      "countryCode": "sc",
+      "repository": "LawCodex/sc",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Sources and licence\n\n| Source | URL |\n|---|---|\n| Official Gazette of the Republic of Seychelles — Acts by year | https://www.gazette.sc/v/act/2020 … https://www.gazette.sc/v/act/2026 |\n\n\"The Gazette is available online, free of charge, to any person\" (https://www.gazette.sc/about-official-gazette).\nActs are official legislative texts of the Republic of Seychelles. robots.txt allows these paths"
+    },
+    {
+      "countryCode": "nr",
+      "repository": "LawCodex/nr",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Sources and licence\n\n- Official source: RONLAW (<https://ronlaw.gov.nr>), search API `https://ronlaw.gov.nr/api/pdf/search`\n  (the same API the RONLAW web application uses). One request per category and year, sequential.\n  No robots.txt is published and no terms of use restricting automated access were found\n  (footer: \"Copyright 2023 — Ronlaw. All rights reserved.\").\n- The texts are official l"
+    },
+    {
+      "countryCode": "bw",
+      "repository": "LawCodex/bw",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Sources and licence\n\n| Source | URL |\n|---|---|\n| Parliament of Botswana — Constitution | https://www.parliament.gov.bw/images/constitution.pdf |\n| Laws of Botswana (AGC), via Internet Archive | http://www.laws.gov.bw/Docs/Principal/... (see `archived_source` of each file) |\n| Environment Information System, via Internet Archive | http://www1.eis.gov.bw/EIS/Policies/Environmental%20Policies/CAP"
+    },
+    {
+      "countryCode": "sz",
+      "repository": "LawCodex/sz",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Sources and licence\n\n| Source | URL |\n|---|---|\n| Government of Eswatini (www.gov.sz) — Ministry of Justice \"Acts\", ministries' legislation pages — via Internet Archive | e.g. https://web.archive.org/web/2024/https://www.gov.sz/images/justice/acts/ (see `archived_source` of each file) |\n| Parliament of Eswatini — Constitution, Criminal Procedure and Evidence Act — via Internet Archive | http://"
+    },
+    {
+      "countryCode": "tv",
+      "repository": "LawCodex/tv",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Sources and licence\n\n- Official source: Office of the Attorney-General of Tuvalu, <https://www.tuvalu-legislation.tv/cms/legislation/current-laws-to-2024.html>;\n  robots.txt explicitly allows `/cms/images/LEGISLATION/` (the PDFs). No terms of use restricting\n  automated access were found. Downloads were sequential/2-parallel with an identifying User-Agent.\n- Official legislation of Tuvalu, repr"
+    },
+    {
+      "countryCode": "bo",
+      "repository": "LawCodex/bo",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": ""
+    },
+    {
+      "countryCode": "rw",
+      "repository": "LawCodex/rw",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Copyright\n\nRwandan laws are official public texts of the Republic of Rwanda; the portal provides \"free access to all legal\ninformation of Rwanda\". The Markdown conversion is provided as is, for information; the authoritative text is the\nOfficial Gazette of the Republic of Rwanda.\n"
+    },
+    {
+      "countryCode": "mh",
+      "repository": "LawCodex/mh",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Sources and licence\n\n- Official source: Nitijela of the Republic of the Marshall Islands, <https://rmiparliament.org/cms/legislation/acts-of-nitijela/by-title.html>.\n  robots.txt explicitly allows `/cms/images/LEGISLATION/`. No terms restricting automated access\n  were found; downloads used an identifying User-Agent and ≤ 2 parallel requests.\n- Official legislation of the Marshall Islands, repr"
+    },
+    {
+      "countryCode": "ws",
+      "repository": "LawCodex/ws",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Sources and licence\n\n- Official source: Ministry of Justice and Courts Administration of Samoa. The MJCA page loads its\n  catalogue of consolidated Acts from a public Firestore collection (`consolidatedActs`, project\n  `mjca-samoa`) and links each Act to a PDF in the ministry's Firebase storage; `scripts/ws_fetch.py`\n  reads the same collection through the Firestore REST API and downloads the P"
+    },
+    {
+      "countryCode": "cv",
+      "repository": "LawCodex/cv",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Copyright\n\nOfficial texts of the Republic of Cabo Verde, published in the Boletim Oficial and made available by the\nConstitutional Court without stated reuse restrictions; official legislative texts are generally not subject to\ncopyright. The Markdown conversion is provided as is; the authoritative text is the one published in the\n*Boletim Oficial*.\n"
+    },
+    {
+      "countryCode": "et",
+      "repository": "LawCodex/et",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Copyright\n\nEthiopian federal laws are official public texts published in the Federal Negarit Gazette. The Markdown\nconversion is provided as is, for information; the authoritative text is the Amharic version of the Gazette.\n"
+    },
+    {
+      "countryCode": "ug",
+      "repository": "LawCodex/ug",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Copyright\n\nUgandan Acts and the Constitution are official public texts published by Parliament. The Markdown conversion\n(largely OCR) is provided as is, for information; the authoritative texts are those published in the Uganda Gazette.\n"
+    },
+    {
+      "countryCode": "kp",
+      "repository": "LawCodex/kp",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": ""
+    },
+    {
+      "countryCode": "ki",
+      "repository": "LawCodex/ki",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Sources and licence\n\n- Original official source: Parliament of Kiribati, `http://www.parliament.gov.ki/act/<year>/…`,\n  `…/docs/acts/<year>/…` and `…/sites/default/files/…` (2012–2021). Each file records both the\n  original URL (`source`) and the Wayback Machine capture used (`archived_source`).\n- Retrieved through the Wayback Machine (`web.archive.org/web/<timestamp>id_/<url>`), sequentially,\n"
+    },
+    {
+      "countryCode": "vu",
+      "repository": "LawCodex/vu",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": ""
+    },
+    {
+      "countryCode": "pw",
+      "repository": "LawCodex/pw",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Sources and licence\n\n- Official source: Government of the Republic of Palau, <https://www.palaugov.pw>. The list of\n  documents was read from the site's public WordPress REST API (`/wp-json/wp/v2/media`, PDFs only),\n  then each PDF was downloaded once (sequential, identifying User-Agent). robots.txt allows this.\n- Official legislative texts of Palau, reproduced verbatim (text only) as public le"
+    },
+    {
+      "countryCode": "mg",
+      "repository": "LawCodex/mg",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Sources and licence\n\n| Source | URL |\n|---|---|\n| Assemblée nationale — Textes (archives, promulgation) | https://www.assemblee-nationale.mg/textes/?status=ARCHIVE |\n| Licence Ouverte v2.0 | https://www.assemblee-nationale.mg/opendata/licence/ |\n\nReuse is allowed under the Licence Ouverte 2.0 with attribution: *Source : Assemblée Nationale de Madagascar —\nparlement.mg, données mises à jour au 1"
+    },
+    {
+      "countryCode": "sb",
+      "repository": "LawCodex/sb",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": ""
+    },
+    {
+      "countryCode": "pg",
+      "repository": "LawCodex/pg",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Sources and licence\n\n- Official source: National Parliament of Papua New Guinea,\n  <https://parliament.gov.pg/wp-content/uploads/2026/04/PNG-CONSTITUTION.pdf> (linked from the\n  *Constitution of PNG* page; the link points to `demo.parliament.gov.pg`, which does not resolve, so\n  the same path on `parliament.gov.pg` was used).\n- The site's Terms of Use state that content may be reproduced for pe"
+    },
+    {
+      "countryCode": "uy",
+      "repository": "LawCodex/uy",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Licence\n\nIMPO publishes its database as open data under the **Licencia de Datos Abiertos – Uruguay**\n(Decreto 54/017; https://www.impo.com.uy/wp_impo/wp-content/uploads/2018/06/licencia-de-datos-abiertos.pdf),\nwhich allows reuse with attribution (source: IMPO). Note that IMPO's older \"Condiciones\nGenerales de Uso\" of the Banco de Datos (subscription era) restrict copying; the open-data\nlicence "
+    },
+    {
+      "countryCode": "zw",
+      "repository": "LawCodex/zw",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Sources and licence\n\n| Source | URL |\n|---|---|\n| Veritas Zimbabwe — Acts | https://www.veritaszim.net/acts |\n| Veritas Zimbabwe — Constitution | https://www.veritaszim.net/constitution |\n\n**Licence: the Veritas website content is licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0\nInternational (CC BY-NC-SA 4.0)**, http://creativecommons.org/licenses/by-nc-sa/4.0/. The Mar"
+    },
+    {
+      "countryCode": "zm",
+      "repository": "LawCodex/zm",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Sources and licence\n\n| Source | URL |\n|---|---|\n| National Assembly of Zambia — Laws of Zambia volumes | https://www.parliament.gov.zm/acts/volumes |\n| National Assembly of Zambia — Acts of Parliament | https://www.parliament.gov.zm/acts-of-parliament |\n\nThe robots.txt `Crawl-delay: 10` was obeyed (one request every 10 seconds, ≈ 8 hours in total) with an identifying\nUser-Agent. **Licence / ter"
+    },
+    {
+      "countryCode": "ni",
+      "repository": "LawCodex/ni",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Copyright\n\nNicaragua's Ley de Derecho de Autor y Derechos Conexos (Ley N° 312) excludes official texts of a\nlegislative, administrative or judicial nature from protection; the texts are published by the\nAsamblea Nacional for public consultation.\n"
+    },
+    {
+      "countryCode": "do",
+      "repository": "LawCodex/do",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Copyright\n\nUnder Dominican Ley N° 65-00 sobre Derecho de Autor, official texts (laws, decrees,\njudicial decisions) are not protected; they are reproduced from the official gazette.\n"
+    },
+    {
+      "countryCode": "gt",
+      "repository": "LawCodex/gt",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Copyright\n\nGuatemala's Ley de Derecho de Autor y Derechos Conexos (Decreto 33-98) excludes laws and other\nofficial texts from copyright protection.\n"
+    },
+    {
+      "countryCode": "hn",
+      "repository": "LawCodex/hn",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Copyright\n\nHonduras' Ley del Derecho de Autor y de los Derechos Conexos (Decreto 4-99-E) excludes official\ntexts of a legislative, administrative or judicial nature from protection.\n"
+    },
+    {
+      "countryCode": "ve",
+      "repository": "LawCodex/ve",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Copyright\n\nVenezuela's Ley sobre el Derecho de Autor excludes official texts (laws, decrees, judicial\ndecisions) from copyright protection.\n"
+    },
+    {
+      "countryCode": "cr",
+      "repository": "LawCodex/cr",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Copyright\n\nUnder Costa Rica's Ley N° 6683 sobre Derechos de Autor y Derechos Conexos, official texts\n(laws, decrees, judicial decisions) may be freely reproduced; consolidation notes are those of\nthe Procuraduría General de la República.\n"
+    },
+    {
+      "countryCode": "pa",
+      "repository": "LawCodex/pa",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Copyright\n\nPanama's Ley 64 de 2012 sobre Derecho de Autor excludes official texts (laws, decrees, judicial\ndecisions) from copyright protection.\n"
+    },
+    {
+      "countryCode": "py",
+      "repository": "LawCodex/py",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Copyright\n\nParaguay's Ley N° 1328/98 de Derecho de Autor y Derechos Conexos excludes official texts of a\nlegislative, administrative or judicial nature from copyright protection.\n"
+    },
+    {
+      "countryCode": "sv",
+      "repository": "LawCodex/sv",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Copyright\n\nEl Salvador's Ley de Propiedad Intelectual excludes official texts (laws, decrees, judicial\ndecisions) from copyright protection.\n"
+    },
+    {
+      "countryCode": "cu",
+      "repository": "LawCodex/cu",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Copyright\n\nLaws and decree-laws are official texts published in the Gaceta Oficial for general knowledge;\nofficial legislative texts are not treated as protected works under Cuban copyright law\n(Ley 154 de 2022, De los Derechos del Autor y del Artista Intérprete).\n"
+    }
+  ],
+  "skippedDocuments": [],
+  "skippedRepositories": [],
+  "truncatedTrees": [
+    "LawCodex/fr",
+    "LawCodex/it"
+  ]
+}

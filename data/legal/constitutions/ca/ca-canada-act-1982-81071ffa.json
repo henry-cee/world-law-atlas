@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "countryCode": "CA",
+  "documentId": "ca-canada-act-1982-81071ffa",
+  "title": "Canada Act 1982",
+  "originalLanguage": "en",
+  "sections": [
+    {
+      "id": "section-1",
+      "reference": "Canada Act 1982[^80]",
+      "title": "Canada Act 1982[^80]",
+      "level": 1,
+      "text": "An Act to give effect to a request by the Senate and House of Commons of Canada\n\nWhereas Canada has requested and consented to the enactment of an Act of the Parliament of the United Kingdom to give effect to the provisions hereinafter set forth and the Senate and the House of Commons of Canada in Parliament assembled have submitted an address to Her Majesty requesting that Her Majesty may graciously be pleased to cause a Bill to be laid before the Parliament of the United Kingdom for that purpose.\n\nBe it therefore enacted by the Queen’s Most Excellent Majesty, by and with the advice and consent of the Lords Spiritual and Temporal, and Commons, in this present Parliament assembled, and by the authority of the same, as follows:"
+    },
+    {
+      "id": "section-2",
+      "reference": "Section 1",
+      "title": "Section 1",
+      "level": 2,
+      "text": "The Constitution Act, 1982 set out in Schedule B to this Act is hereby enacted for and shall have the force of law in Canada and shall come into force as provided in that Act."
+    },
+    {
+      "id": "section-3",
+      "reference": "Section 2",
+      "title": "Section 2",
+      "level": 2,
+      "text": "No Act of the Parliament of the United Kingdom passed after the Constitution Act, 1982 comes into force shall extend to Canada as part of its law."
+    },
+    {
+      "id": "section-4",
+      "reference": "Section 3",
+      "title": "Section 3",
+      "level": 2,
+      "text": "So far as it is not contained in Schedule B, the French version of this Act is set out in Schedule A to this Act and has the same authority in Canada as the English version thereof."
+    },
+    {
+      "id": "section-5",
+      "reference": "Section 4",
+      "title": "Section 4",
+      "level": 2,
+      "text": "This Act may be cited as the Canada Act 1982."
+    },
+    {
+      "id": "section-6",
+      "reference": "Endnotes",
+      "title": "Endnotes",
+      "level": 2,
+      "text": "[^80]: French version enacted as Schedule A to the Canada Act 1982, 1982, c. 11 (U.K.)."
+    }
+  ]
+}

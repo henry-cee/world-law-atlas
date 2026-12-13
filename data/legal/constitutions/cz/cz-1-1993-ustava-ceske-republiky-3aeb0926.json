@@ -1,0 +1,821 @@
+{
+  "schemaVersion": 1,
+  "countryCode": "CZ",
+  "documentId": "cz-1-1993-ustava-ceske-republiky-3aeb0926",
+  "title": "Ústavní zákon České národní rady č. 1/1993 Sb., Ústava České republiky",
+  "originalLanguage": "cs",
+  "sections": [
+    {
+      "id": "section-1",
+      "reference": "Ústava České republiky",
+      "title": "Ústava České republiky",
+      "level": 1,
+      "text": "1\n\nÚSTAVNÍ ZÁKON\n\nČeské národní rady\n\nze dne 16. prosince 1992\n\nÚSTAVA ČESKÉ REPUBLIKY\n\nze dne 16. prosince 1992\n\nČeská národní rada se usnesla na tomto ústavním zákoně:\n\nPREAMBULE\n\nMy, občané České republiky v Čechách, na Moravě a ve Slezsku,\n\nv čase obnovy samostatného českého státu,\n\nvěrni všem dobrým tradicím dávné státnosti zemí Koruny české i státnosti československé,\n\nodhodláni budovat, chránit a rozvíjet Českou republiku v duchu nedotknutelných hodnot lidské důstojnosti a svobody jako vlast rovnoprávných, svobodných občanů, kteří jsou si vědomi svých povinností vůči druhým a zodpovědnosti vůči celku, jako svobodný a demokratický stát, založený na úctě k lidským právům a na zásadách občanské společnosti,\n\njako součást rodiny evropských a světových demokracií,\n\nodhodláni společně střežit a rozvíjet zděděné přírodní a kulturní, hmotné a duchovní bohatství,\n\nodhodláni řídit se všemi osvědčenými principy právního státu,\n\nprostřednictvím svých svobodně zvolených zástupců přijímáme tuto Ústavu České republiky"
+    },
+    {
+      "id": "section-2",
+      "reference": "Čl. 1",
+      "title": "Čl. 1",
+      "level": 3,
+      "text": "(1) Česká republika je svrchovaný, jednotný a demokratický právní stát založený na úctě k právům a svobodám člověka a občana.\n\n(2) Česká republika dodržuje závazky, které pro ni vyplývají z mezinárodního práva."
+    },
+    {
+      "id": "section-3",
+      "reference": "Čl. 2",
+      "title": "Čl. 2",
+      "level": 3,
+      "text": "(1) Lid je zdrojem veškeré státní moci; vykonává ji prostřednictvím orgánů moci zákonodárné, výkonné a soudní.\n\n(2) Ústavní zákon může stanovit, kdy lid vykonává státní moc přímo.\n\n(3) Státní moc slouží všem občanům a lze ji uplatňovat jen v případech, v mezích a způsoby, které stanoví zákon.\n\n(4) Každý občan může činit, co není zákonem zakázáno, a nikdo nesmí být nucen činit, co zákon neukládá."
+    },
+    {
+      "id": "section-4",
+      "reference": "Čl. 3",
+      "title": "Čl. 3",
+      "level": 3,
+      "text": "Součástí ústavního pořádku České republiky je Listina základních práv a svobod."
+    },
+    {
+      "id": "section-5",
+      "reference": "Čl. 4",
+      "title": "Čl. 4",
+      "level": 3,
+      "text": "Základní práva a svobody jsou pod ochranou soudní moci."
+    },
+    {
+      "id": "section-6",
+      "reference": "Čl. 5",
+      "title": "Čl. 5",
+      "level": 3,
+      "text": "Politický systém je založen na svobodném a dobrovolném vzniku a volné soutěži politických stran respektujících základní demokratické principy a odmítajících násilí jako prostředek k prosazování svých zájmů."
+    },
+    {
+      "id": "section-7",
+      "reference": "Čl. 6",
+      "title": "Čl. 6",
+      "level": 3,
+      "text": "Politická rozhodnutí vycházejí z vůle většiny vyjádřené svobodným hlasováním. Rozhodování většiny dbá ochrany menšin."
+    },
+    {
+      "id": "section-8",
+      "reference": "Čl. 7",
+      "title": "Čl. 7",
+      "level": 3,
+      "text": "Stát dbá o šetrné využívání přírodních zdrojů a ochranu přírodního bohatství."
+    },
+    {
+      "id": "section-9",
+      "reference": "Čl. 8",
+      "title": "Čl. 8",
+      "level": 3,
+      "text": "Zaručuje se samospráva územních samosprávných celků."
+    },
+    {
+      "id": "section-10",
+      "reference": "Čl. 9",
+      "title": "Čl. 9",
+      "level": 3,
+      "text": "(1) Ústava může být doplňována či měněna pouze ústavními zákony.\n\n(2) Změna podstatných náležitostí demokratického právního státu je nepřípustná.\n\n(3) Výkladem právních norem nelze oprávnit odstranění nebo ohrožení základů demokratického státu."
+    },
+    {
+      "id": "section-11",
+      "reference": "Čl. 10",
+      "title": "Čl. 10",
+      "level": 3,
+      "text": "Vyhlášené mezinárodní smlouvy, k jejichž ratifikaci dal Parlament souhlas a jimiž je Česká republika vázána, jsou součástí právního řádu; stanoví-li mezinárodní smlouva něco jiného než zákon, použije se mezinárodní smlouva."
+    },
+    {
+      "id": "section-12",
+      "reference": "Čl. 10a",
+      "title": "Čl. 10a",
+      "level": 3,
+      "text": "(1) Mezinárodní smlouvou mohou být některé pravomoci orgánů České republiky přeneseny na mezinárodní organizaci nebo instituci.\n\n(2) K ratifikaci mezinárodní smlouvy uvedené v odstavci 1 je třeba souhlasu Parlamentu, nestanoví-li ústavní zákon, že k ratifikaci je třeba souhlasu daného v referendu."
+    },
+    {
+      "id": "section-13",
+      "reference": "Čl. 10b",
+      "title": "Čl. 10b",
+      "level": 3,
+      "text": "(1) Vláda pravidelně a předem informuje Parlament o otázkách souvisejících se závazky vyplývajícími z členství České republiky v mezinárodní organizaci nebo instituci uvedené v čl. 10a.\n\n(2) Komory Parlamentu se vyjadřují k připravovaným rozhodnutím takové mezinárodní organizace nebo instituce způsobem, který stanoví jejich jednací řády.\n\n(3) Zákon o zásadách jednání a styku obou komor mezi sebou, jakož i navenek, může svěřit výkon působnosti komor podle odstavce 2 společnému orgánu komor."
+    },
+    {
+      "id": "section-14",
+      "reference": "Čl. 11",
+      "title": "Čl. 11",
+      "level": 3,
+      "text": "Území České republiky tvoří nedílný celek, jehož státní hranice mohou být měněny jen ústavním zákonem."
+    },
+    {
+      "id": "section-15",
+      "reference": "Čl. 12",
+      "title": "Čl. 12",
+      "level": 3,
+      "text": "(1) Nabývání a pozbývání státního občanství České republiky stanoví zákon.\n\n(2) Nikdo nemůže být proti své vůli zbaven státního občanství."
+    },
+    {
+      "id": "section-16",
+      "reference": "Čl. 13",
+      "title": "Čl. 13",
+      "level": 3,
+      "text": "Hlavním městem České republiky je Praha."
+    },
+    {
+      "id": "section-17",
+      "reference": "Čl. 14",
+      "title": "Čl. 14",
+      "level": 3,
+      "text": "(1) Státními symboly České republiky jsou velký a malý státní znak, státní barvy, státní vlajka, vlajka prezidenta republiky, státní pečeť a státní hymna.\n\n(2) Státní symboly a jejich používání upraví zákon."
+    },
+    {
+      "id": "section-18",
+      "reference": "Čl. 15",
+      "title": "Čl. 15",
+      "level": 3,
+      "text": "(1) Zákonodárná moc v České republice náleží Parlamentu.\n\n(2) Parlament je tvořen dvěma komorami, a to Poslaneckou sněmovnou a Senátem."
+    },
+    {
+      "id": "section-19",
+      "reference": "Čl. 16",
+      "title": "Čl. 16",
+      "level": 3,
+      "text": "(1) Poslanecká sněmovna má 200 poslanců, kteří jsou voleni na dobu čtyř let.\n\n(2) Senát má 81 senátorů, kteří jsou voleni na dobu šesti let. Každé dva roky se volí třetina senátorů. Územní vymezení volebních obvodů pro volby do Senátu stanoví zákon. Je-li to nezbytné k zachování rovnosti volebního práva, zákon o územním vymezení volebních obvodů se změní; tuto změnu v územním vymezení volebních obvodů lze provést nejdříve po uplynutí dvanácti let od poslední takové změny územního vymezení volebních obvodů."
+    },
+    {
+      "id": "section-20",
+      "reference": "Čl. 17",
+      "title": "Čl. 17",
+      "level": 3,
+      "text": "(1) Volby do Poslanecké sněmovny se konají ve lhůtě počínající třicátým dnem před uplynutím volebního období a končící dnem jeho uplynutí.\n\n(2) Byla-li Poslanecká sněmovna rozpuštěna, konají se volby do šedesáti dnů po jejím rozpuštění.\n\n(3) Volby do Senátu se konají v prvním celém týdnu měsíce října. Stanoví-li zákon, že se tyto volby mohou konat ve více kolech, platí to pro první kolo."
+    },
+    {
+      "id": "section-21",
+      "reference": "Čl. 18",
+      "title": "Čl. 18",
+      "level": 3,
+      "text": "(1) Volby do Poslanecké sněmovny se konají tajným hlasováním na základě všeobecného, rovného a přímého volebního práva, podle zásad poměrného zastoupení.\n\n(2) Volby do Senátu se konají tajným hlasováním na základě všeobecného, rovného a přímého volebního práva, podle zásad většinového systému.\n\n(3) Právo volit má každý občan České republiky, který dosáhl věku 18 let."
+    },
+    {
+      "id": "section-22",
+      "reference": "Čl. 19",
+      "title": "Čl. 19",
+      "level": 3,
+      "text": "(1) Do Poslanecké sněmovny může být zvolen každý občan České republiky, který má právo volit a dosáhl věku 21 let.\n\n(2) Do Senátu může být zvolen každý občan České republiky, který má právo volit a dosáhl věku 40 let.\n\n(3) Mandát poslance nebo senátora vzniká zvolením."
+    },
+    {
+      "id": "section-23",
+      "reference": "Čl. 20",
+      "title": "Čl. 20",
+      "level": 3,
+      "text": "Další podmínky výkonu volebního práva, organizaci voleb a rozsah soudního přezkumu stanoví zákon."
+    },
+    {
+      "id": "section-24",
+      "reference": "Čl. 21",
+      "title": "Čl. 21",
+      "level": 3,
+      "text": "Nikdo nemůže být současně členem obou komor Parlamentu."
+    },
+    {
+      "id": "section-25",
+      "reference": "Čl. 22",
+      "title": "Čl. 22",
+      "level": 3,
+      "text": "(1) S funkcí poslance nebo senátora je neslučitelný výkon úřadu prezidenta republiky, funkce soudce a další funkce, které stanoví zákon.\n\n(2) Dnem, kdy se poslanec nebo senátor ujal úřadu prezidenta republiky, nebo dnem, kdy se ujal funkce soudce nebo jiné funkce neslučitelné s funkcí poslance nebo senátora, zaniká jeho mandát poslance nebo senátora."
+    },
+    {
+      "id": "section-26",
+      "reference": "Čl. 23",
+      "title": "Čl. 23",
+      "level": 3,
+      "text": "(1) Poslanec složí slib na první schůzi Poslanecké sněmovny, které se zúčastní.\n\n(2) Senátor složí slib na první schůzi Senátu, které se zúčastní.\n\n(3) Slib poslance a senátora zní: „Slibuji věrnost České republice. Slibuji, že budu zachovávat její Ústavu a zákony. Slibuji na svou čest, že svůj mandát budu vykonávat v zájmu všeho lidu a podle svého nejlepšího vědomí a svědomí.“."
+    },
+    {
+      "id": "section-27",
+      "reference": "Čl. 24",
+      "title": "Čl. 24",
+      "level": 3,
+      "text": "Poslanec nebo senátor se může svého mandátu vzdát prohlášením učiněným osobně na schůzi komory, jejímž je členem. Brání-li mu v tom závažné okolnosti, učiní tak způsobem stanoveným zákonem."
+    },
+    {
+      "id": "section-28",
+      "reference": "Čl. 25",
+      "title": "Čl. 25",
+      "level": 3,
+      "text": "Mandát poslance nebo senátora zaniká\n\na) odepřením slibu nebo složením slibu s výhradou,\n\nb) uplynutím volebního období,\n\nc) vzdáním se mandátu,\n\nd) ztrátou volitelnosti,\n\ne) u poslanců rozpuštěním Poslanecké sněmovny,\n\nf) vznikem neslučitelnosti funkcí podle čl. 22."
+    },
+    {
+      "id": "section-29",
+      "reference": "Čl. 26",
+      "title": "Čl. 26",
+      "level": 3,
+      "text": "Poslanci a senátoři vykonávají svůj mandát osobně v souladu se svým slibem a nejsou přitom vázáni žádnými příkazy."
+    },
+    {
+      "id": "section-30",
+      "reference": "Čl. 27",
+      "title": "Čl. 27",
+      "level": 3,
+      "text": "(1) Poslance ani senátora nelze postihnout pro hlasování v Poslanecké sněmovně nebo Senátu nebo jejich orgánech.\n\n(2) Za projevy učiněné v Poslanecké sněmovně nebo Senátu nebo v jejich orgánech nelze poslance nebo senátora trestně stíhat. Poslanec nebo senátor podléhá jen disciplinární pravomoci komory, jejímž je členem.\n\n(3) Za přestupky poslanec nebo senátor podléhá jen disciplinární pravomoci komory, jejímž je členem, pokud zákon nestanoví jinak.\n\n(4) Poslance ani senátora nelze trestně stíhat bez souhlasu komory, jejímž je členem. Odepře-li komora souhlas, je trestní stíhání po dobu trvání mandátu vyloučeno.\n\n(5) Poslance nebo senátora lze zadržet, jen byl-li dopaden při spáchání trestného činu nebo bezprostředně poté. Příslušný orgán je povinen zadržení ihned oznámit předsedovi komory, jejímž je zadržený členem; nedá-li předseda komory do 24 hodin od zadržení souhlas k odevzdání zadrženého soudu, je příslušný orgán povinen ho propustit. Na své první následující schůzi komora rozhodne o přípustnosti stíhání s konečnou platností."
+    },
+    {
+      "id": "section-31",
+      "reference": "Čl. 28",
+      "title": "Čl. 28",
+      "level": 3,
+      "text": "Poslanec i senátor má právo odepřít svědectví o skutečnostech, které se dozvěděl v souvislosti s výkonem svého mandátu, a to i poté, kdy přestal být poslancem nebo senátorem."
+    },
+    {
+      "id": "section-32",
+      "reference": "Čl. 29",
+      "title": "Čl. 29",
+      "level": 3,
+      "text": "(1) Poslanecká sněmovna volí a odvolává předsedu a místopředsedy Poslanecké sněmovny.\n\n(2) Senát volí a odvolává předsedu a místopředsedy Senátu."
+    },
+    {
+      "id": "section-33",
+      "reference": "Čl. 30",
+      "title": "Čl. 30",
+      "level": 3,
+      "text": "(1) Pro vyšetření věci veřejného zájmu může Poslanecká sněmovna zřídit vyšetřovací komisi, navrhne-li to nejméně pětina poslanců.\n\n(2) Řízení před komisí upraví zákon."
+    },
+    {
+      "id": "section-34",
+      "reference": "Čl. 31",
+      "title": "Čl. 31",
+      "level": 3,
+      "text": "(1) Komory zřizují jako své orgány výbory a komise.\n\n(2) Činnost výborů a komisí upraví zákon."
+    },
+    {
+      "id": "section-35",
+      "reference": "Čl. 32",
+      "title": "Čl. 32",
+      "level": 3,
+      "text": "Poslanec nebo senátor, který je členem vlády, nemůže být předsedou či místopředsedou Poslanecké sněmovny nebo Senátu ani členem parlamentních výborů, vyšetřovací komise nebo komisí."
+    },
+    {
+      "id": "section-36",
+      "reference": "Čl. 33",
+      "title": "Čl. 33",
+      "level": 3,
+      "text": "(1) Dojde-li k rozpuštění Poslanecké sněmovny, přísluší Senátu přijímat zákonná opatření ve věcech, které nesnesou odkladu a vyžadovaly by jinak přijetí zákona.\n\n(2) Senátu však nepřísluší přijímat zákonné opatření ve věcech Ústavy, státního rozpočtu, státního závěrečného účtu, volebního zákona a mezinárodních smluv podle čl. 10.\n\n(3) Zákonné opatření může Senátu navrhnout jen vláda.\n\n(4) Zákonné opatření Senátu podepisuje předseda Senátu, prezident republiky a předseda vlády; vyhlašuje se stejně jako zákony.\n\n(5) Zákonné opatření Senátu musí být schváleno Poslaneckou sněmovnou na její první schůzi. Neschválí-li je Poslanecká sněmovna, pozbývá další platnosti."
+    },
+    {
+      "id": "section-37",
+      "reference": "Čl. 34",
+      "title": "Čl. 34",
+      "level": 3,
+      "text": "(1) Zasedání komor jsou stálá. Zasedání Poslanecké sněmovny svolává prezident republiky tak, aby bylo zahájeno nejpozději třicátý den po dni voleb; neučiní-li tak, sejde se Poslanecká sněmovna třicátý den po dni voleb.\n\n(2) Zasedání komory může být usnesením přerušeno. Celková doba, po kterou může být zasedání přerušeno, nesmí překročit sto dvacet dnů v roce.\n\n(3) V době přerušení zasedání může předseda Poslanecké sněmovny nebo Senátu svolat komoru ke schůzi před stanoveným termínem. Učiní tak vždy, požádá-li jej o to prezident republiky, vláda nebo nejméně pětina členů komory.\n\n(4) Zasedání Poslanecké sněmovny končí uplynutím jejího volebního období nebo jejím rozpuštěním."
+    },
+    {
+      "id": "section-38",
+      "reference": "Čl. 35",
+      "title": "Čl. 35",
+      "level": 3,
+      "text": "(1) Poslaneckou sněmovnu může rozpustit prezident republiky, jestliže\n\na) Poslanecká sněmovna nevyslovila důvěru nově jmenované vládě, jejíž předseda byl prezidentem republiky jmenován na návrh předsedy Poslanecké sněmovny,\n\nb) Poslanecká sněmovna se neusnese do tří měsíců o vládním návrhu zákona, s jehož projednáním spojila vláda otázku důvěry,\n\nc) zasedání Poslanecké sněmovny bylo přerušeno po dobu delší, než je přípustné,\n\nd) Poslanecká sněmovna nebyla po dobu delší tří měsíců způsobilá se usnášet, ačkoliv nebylo její zasedání přerušeno a ačkoliv byla v té době opakovaně svolána ke schůzi.\n\n(2) Prezident republiky Poslaneckou sněmovnu rozpustí, navrhne-li mu to Poslanecká sněmovna usnesením, s nímž vyslovila souhlas třípětinová většina všech poslanců.\n\n(3) Poslaneckou sněmovnu nelze rozpustit tři měsíce před skončením jejího volebního období."
+    },
+    {
+      "id": "section-39",
+      "reference": "Čl. 36",
+      "title": "Čl. 36",
+      "level": 3,
+      "text": "Schůze komor jsou veřejné. Veřejnost může být vyloučena jen za podmínek stanovených zákonem."
+    },
+    {
+      "id": "section-40",
+      "reference": "Čl. 37",
+      "title": "Čl. 37",
+      "level": 3,
+      "text": "(1) Společnou schůzi komor svolává předseda Poslanecké sněmovny.\n\n(2) Pro jednání společné schůze komor platí jednací řád Poslanecké sněmovny."
+    },
+    {
+      "id": "section-41",
+      "reference": "Čl. 38",
+      "title": "Čl. 38",
+      "level": 3,
+      "text": "(1) Člen vlády má právo účastnit se schůzí obou komor, jejich výborů a komisí. Udělí se mu slovo, kdykoliv o to požádá.\n\n(2) Člen vlády je povinen osobně se dostavit do schůze Poslanecké sněmovny na základě jejího usnesení. To platí i o schůzi výboru, komise nebo vyšetřovací komise, kde však se člen vlády může dát zastupovat svým náměstkem nebo jiným členem vlády, není-li výslovně požadována jeho osobní účast."
+    },
+    {
+      "id": "section-42",
+      "reference": "Čl. 39",
+      "title": "Čl. 39",
+      "level": 3,
+      "text": "(1) Komory jsou způsobilé se usnášet za přítomnosti alespoň jedné třetiny svých členů.\n\n(2) K přijetí usnesení komory je třeba souhlasu nadpoloviční většiny přítomných poslanců nebo senátorů, nestanoví-li Ústava jinak.\n\n(3) K přijetí usnesení o vyhlášení válečného stavu a k přijetí usnesení o souhlasu s vysláním ozbrojených sil České republiky mimo území České republiky nebo s pobytem ozbrojených sil jiných států na území České republiky, jakož i k přijetí usnesení o účasti České republiky v obranných systémech mezinárodní organizace, jíž je Česká republika členem, je třeba souhlasu nadpoloviční většiny všech poslanců a nadpoloviční většiny všech senátorů.\n\n(4) K přijetí ústavního zákona a souhlasu k ratifikaci mezinárodní smlouvy uvedené v čl. 10a odst. 1 je třeba souhlasu třípětinové většiny všech poslanců a třípětinové většiny přítomných senátorů."
+    },
+    {
+      "id": "section-43",
+      "reference": "Čl. 40",
+      "title": "Čl. 40",
+      "level": 3,
+      "text": "K přijetí volebního zákona a zákona o zásadách jednání a styku obou komor mezi sebou, jakož i navenek a zákona o jednacím řádu Senátu je třeba, aby byl schválen Poslaneckou sněmovnou a Senátem."
+    },
+    {
+      "id": "section-44",
+      "reference": "Čl. 41",
+      "title": "Čl. 41",
+      "level": 3,
+      "text": "(1) Návrhy zákonů se podávají Poslanecké sněmovně.\n\n(2) Návrh zákona může podat poslanec, skupina poslanců, Senát, vláda nebo zastupitelstvo vyššího územního samosprávného celku."
+    },
+    {
+      "id": "section-45",
+      "reference": "Čl. 42",
+      "title": "Čl. 42",
+      "level": 3,
+      "text": "(1) Návrh zákona o státním rozpočtu a návrh státního závěrečného účtu podává vláda.\n\n(2) Tyto návrhy projednává na veřejné schůzi a usnáší se o nich jen Poslanecká sněmovna."
+    },
+    {
+      "id": "section-46",
+      "reference": "Čl. 43",
+      "title": "Čl. 43",
+      "level": 3,
+      "text": "(1) Parlament rozhoduje o vyhlášení válečného stavu, je-li Česká republika napadena, nebo je-li třeba plnit mezinárodní smluvní závazky o společné obraně proti napadení.\n\n(2) Parlament rozhoduje o účasti České republiky v obranných systémech mezinárodní organizace, jíž je Česká republika členem.\n\n(3) Parlament vyslovuje souhlas\n\na) s vysláním ozbrojených sil České republiky mimo území České republiky,\n\nb) s pobytem ozbrojených sil jiných států na území České republiky,\n\nnejsou-li taková rozhodnutí vyhrazena vládě.\n\n(4) Vláda rozhoduje o vyslání ozbrojených sil České republiky mimo území České republiky a o pobytu ozbrojených sil jiných států na území České republiky, a to nejdéle na dobu 60 dnů, jde-li o\n\na) plnění závazků z mezinárodních smluv o společné obraně proti napadení,\n\nb) účast na mírových operacích podle rozhodnutí mezinárodní organizace, jíž je Česká republika členem, a to se souhlasem přijímajícího státu,\n\nc) účast na záchranných pracích při živelních pohromách, průmyslových nebo ekologických haváriích.\n\n(5) Vláda dále rozhoduje\n\na) o průjezdu ozbrojených sil jiných států přes území České republiky nebo o jejich přeletu nad územím České republiky,\n\nb) o účasti ozbrojených sil České republiky na vojenských cvičeních mimo území České republiky a o účasti ozbrojených sil jiných států na vojenských cvičeních na území České republiky.\n\n(6) O rozhodnutích podle odstavců 4 a 5 informuje vláda neprodleně obě komory Parlamentu. Parlament může rozhodnutí vlády zrušit; ke zrušení rozhodnutí vlády postačuje nesouhlasné usnesení jedné z komor přijaté nadpoloviční většinou všech členů komory."
+    },
+    {
+      "id": "section-47",
+      "reference": "Čl. 44",
+      "title": "Čl. 44",
+      "level": 3,
+      "text": "(1) Vláda má právo vyjádřit se ke všem návrhům zákonů.\n\n(2) Nevyjádří-li se vláda do třiceti dnů od doby, kdy jí byl návrh zákona doručen, platí, že se vyjádřila kladně.\n\n(3) Vláda je oprávněna žádat, aby Poslanecká sněmovna skončila projednávání vládního návrhu zákona do tří měsíců od jeho předložení, pokud s tím vláda spojí žádost o vyslovení důvěry."
+    },
+    {
+      "id": "section-48",
+      "reference": "Čl. 45",
+      "title": "Čl. 45",
+      "level": 3,
+      "text": "Návrh zákona, se kterým Poslanecká sněmovna vyslovila souhlas, postoupí Poslanecká sněmovna Senátu bez zbytečného odkladu."
+    },
+    {
+      "id": "section-49",
+      "reference": "Čl. 46",
+      "title": "Čl. 46",
+      "level": 3,
+      "text": "(1) Senát projedná návrh zákona a usnese se k němu do třiceti dnů od jeho postoupení.\n\n(2) Senát svým usnesením návrh zákona schválí nebo zamítne nebo vrátí Poslanecké sněmovně s pozměňovacími návrhy anebo vyjádří vůli nezabývat se jím.\n\n(3) Jestliže se Senát nevyjádří ve lhůtě podle odstavce 1, platí, že je návrh zákona přijat."
+    },
+    {
+      "id": "section-50",
+      "reference": "Čl. 47",
+      "title": "Čl. 47",
+      "level": 3,
+      "text": "(1) Jestliže Senát návrh zákona zamítne, hlasuje o něm Poslanecká sněmovna znovu. Návrh zákona je přijat, jestliže je schválen nadpoloviční většinou všech poslanců.\n\n(2) Jestliže Senát návrh zákona vrátí Poslanecké sněmovně s pozměňovacími návrhy, hlasuje o něm Poslanecká sněmovna ve znění schváleném Senátem. Jejím usnesením je návrh zákona přijat.\n\n(3) Jestliže Poslanecká sněmovna neschválí návrh zákona ve znění schváleném Senátem, hlasuje znovu o návrhu zákona ve znění, ve kterém byl postoupen Senátu. Návrh zákona je přijat, jestliže je schválen nadpoloviční většinou všech poslanců.\n\n(4) Pozměňovací návrhy nejsou při projednávání zamítnutého nebo vráceného návrhu zákona v Poslanecké sněmovně přípustné."
+    },
+    {
+      "id": "section-51",
+      "reference": "Čl. 48",
+      "title": "Čl. 48",
+      "level": 3,
+      "text": "Jestliže Senát vyjádří vůli nezabývat se návrhem zákona, je tímto usnesením návrh zákona přijat."
+    },
+    {
+      "id": "section-52",
+      "reference": "Čl. 49",
+      "title": "Čl. 49",
+      "level": 3,
+      "text": "K ratifikaci mezinárodních smluv\n\na) upravujících práva a povinnosti osob,\n\nb) spojeneckých, mírových a jiných politických,\n\nc) z nichž vzniká členství České republiky v mezinárodní organizaci,\n\nd) hospodářských, jež jsou všeobecné povahy,\n\ne) o dalších věcech, jejichž úprava je vyhrazena zákonu,\n\nje třeba souhlasu obou komor Parlamentu."
+    },
+    {
+      "id": "section-53",
+      "reference": "Čl. 50",
+      "title": "Čl. 50",
+      "level": 3,
+      "text": "(1) Prezident republiky má právo vrátit přijatý zákon s výjimkou zákona ústavního, s odůvodněním do patnácti dnů ode dne, kdy mu byl postoupen.\n\n(2) O vráceném zákonu hlasuje Poslanecká sněmovna znovu. Pozměňovací návrhy nejsou přípustné. Jestliže Poslanecká sněmovna setrvá na vráceném zákonu nadpoloviční většinou všech poslanců, zákon se vyhlásí. Jinak platí, že zákon nebyl přijat."
+    },
+    {
+      "id": "section-54",
+      "reference": "Čl. 51",
+      "title": "Čl. 51",
+      "level": 3,
+      "text": "Přijaté zákony podepisuje předseda Poslanecké sněmovny, prezident republiky a předseda vlády."
+    },
+    {
+      "id": "section-55",
+      "reference": "Čl. 52",
+      "title": "Čl. 52",
+      "level": 3,
+      "text": "(1) K platnosti zákona je třeba, aby byl vyhlášen.\n\n(2) Způsob vyhlášení zákona a mezinárodní smlouvy stanoví zákon."
+    },
+    {
+      "id": "section-56",
+      "reference": "Čl. 53",
+      "title": "Čl. 53",
+      "level": 3,
+      "text": "(1) Každý poslanec má právo interpelovat vládu nebo její členy ve věcech jejich působnosti.\n\n(2) Interpelovaní členové vlády odpovědí na interpelaci do třiceti dnů ode dne jejího podání."
+    },
+    {
+      "id": "section-57",
+      "reference": "HLAVA TŘETÍ – MOC VÝKONNÁ",
+      "title": "HLAVA TŘETÍ – MOC VÝKONNÁ",
+      "level": 2,
+      "text": "Prezident republiky"
+    },
+    {
+      "id": "section-58",
+      "reference": "Čl. 54",
+      "title": "Čl. 54",
+      "level": 3,
+      "text": "(1) Prezident republiky je hlavou státu.\n\n(2) Prezident republiky je volen v přímých volbách.\n\n(3) Prezident republiky není z výkonu své funkce odpovědný."
+    },
+    {
+      "id": "section-59",
+      "reference": "Čl. 55",
+      "title": "Čl. 55",
+      "level": 3,
+      "text": "Prezident republiky se ujímá úřadu složením slibu. Volební období prezidenta republiky trvá pět let a začíná dnem složení slibu."
+    },
+    {
+      "id": "section-60",
+      "reference": "Čl. 56",
+      "title": "Čl. 56",
+      "level": 3,
+      "text": "(1) Volba prezidenta republiky se koná tajným hlasováním na základě všeobecného, rovného a přímého volebního práva.\n\n(2) Prezidentem republiky je zvolen kandidát, který obdržel nadpoloviční většinu platných hlasů oprávněných voličů. Není-li takový kandidát, koná se za čtrnáct dnů po začátku prvního kola volby druhé kolo volby, do kterého postupují dva nejúspěšnější kandidáti z prvního kola volby. Při rovnosti hlasů postupují do druhého kola volby všichni kandidáti, kteří v prvním kole volby získali nejvyšší počet platných hlasů oprávněných voličů, a nejsou-li takoví kandidáti alespoň dva, postupují i kandidáti, kteří obdrželi druhý nejvyšší počet platných hlasů oprávněných voličů.\n\n(3) Prezidentem republiky je zvolen kandidát, který obdržel ve druhém kole volby nejvyšší počet platných hlasů oprávněných voličů. Je-li takových kandidátů více, prezident republiky není zvolen a do deseti dnů se vyhlásí nová volba prezidenta republiky.\n\n(4) Pokud kandidát, který postoupil do druhého kola volby, přestane být volitelný za prezidenta republiky před druhým kolem volby anebo se práva kandidovat vzdá, postupuje do druhého kola volby kandidát, který v prvním kole volby získal další nejvyšší počet platných hlasů oprávněných voličů. Druhé kolo volby se koná i tehdy, účastní-li se ho pouze jeden kandidát.\n\n(5) Navrhovat kandidáta je oprávněn každý občan České republiky, který dosáhl věku 18 let, podpoří-li jeho návrh petice podepsaná nejméně 50 000 občany České republiky oprávněnými volit prezidenta republiky. Navrhovat kandidáta je oprávněno nejméně dvacet poslanců nebo nejméně deset senátorů.\n\n(6) Právo volit má každý občan České republiky, který dosáhl věku 18 let.\n\n(7) Volba prezidenta republiky se koná v posledních šedesáti dnech volebního období úřadujícího prezidenta republiky, nejpozději však třicet dnů před uplynutím volebního období úřadujícího prezidenta republiky. Uvolní-li se úřad prezidenta republiky, koná se volba prezidenta republiky do devadesáti dnů.\n\n(8) Volbu prezidenta republiky vyhlašuje předseda Senátu nejpozději devadesát dnů před jejím konáním. Uvolní-li se úřad prezidenta republiky, vyhlásí předseda Senátu volbu prezidenta republiky nejpozději do deseti dnů poté a zároveň nejpozději osmdesát dnů před jejím konáním.\n\n(9) Není-li funkce předsedy Senátu obsazena, vyhlašuje volbu prezidenta republiky předseda Poslanecké sněmovny."
+    },
+    {
+      "id": "section-61",
+      "reference": "Čl. 57",
+      "title": "Čl. 57",
+      "level": 3,
+      "text": "(1) Prezidentem republiky může být zvolen občan, který je volitelný do Senátu.\n\n(2) Nikdo nemůže být zvolen více než dvakrát za sebou."
+    },
+    {
+      "id": "section-62",
+      "reference": "Čl. 58",
+      "title": "Čl. 58",
+      "level": 3,
+      "text": "Další podmínky výkonu volebního práva při volbě prezidenta republiky, jakož i podrobnosti navrhování kandidátů na funkci prezidenta republiky, vyhlašování a provádění volby prezidenta republiky a vyhlašování jejího výsledku a soudní přezkum stanoví zákon."
+    },
+    {
+      "id": "section-63",
+      "reference": "Čl. 59",
+      "title": "Čl. 59",
+      "level": 3,
+      "text": "(1) Prezident republiky složí slib do rukou předsedy Senátu na společné schůzi obou komor.\n\n(2) Slib prezidenta republiky zní: „Slibuji věrnost České republice. Slibuji, že budu zachovávat její Ústavu a zákony. Slibuji na svou čest, že svůj úřad budu zastávat v zájmu všeho lidu a podle svého nejlepšího vědomí a svědomí.“."
+    },
+    {
+      "id": "section-64",
+      "reference": "Čl. 60",
+      "title": "Čl. 60",
+      "level": 3,
+      "text": "Odmítne-li prezident republiky složit slib nebo složí-li slib s výhradou, hledí se na něho, jako by nebyl zvolen."
+    },
+    {
+      "id": "section-65",
+      "reference": "Čl. 61",
+      "title": "Čl. 61",
+      "level": 3,
+      "text": "Prezident republiky se může vzdát svého úřadu do rukou předsedy Senátu."
+    },
+    {
+      "id": "section-66",
+      "reference": "Čl. 62",
+      "title": "Čl. 62",
+      "level": 3,
+      "text": "Prezident republiky\n\na) jmenuje a odvolává předsedu a další členy vlády a přijímá jejich demisi, odvolává vládu a přijímá její demisi,\n\nb) svolává zasedání Poslanecké sněmovny,\n\nc) rozpouští Poslaneckou sněmovnu,\n\nd) pověřuje vládu, jejíž demisi přijal nebo kterou odvolal, vykonáváním jejích funkcí prozatímně až do jmenování nové vlády,\n\ne) jmenuje soudce Ústavního soudu, jeho předsedu a místopředsedy,\n\nf) jmenuje ze soudců předsedu a místopředsedy Nejvyššího soudu,\n\ng) odpouští a zmírňuje tresty uložené soudem a zahlazuje odsouzení,\n\nh) má právo vrátit Parlamentu přijatý zákon s výjimkou zákona ústavního,\n\ni) podepisuje zákony,\n\nj) jmenuje prezidenta a viceprezidenta Nejvyššího kontrolního úřadu,\n\nk) jmenuje členy Bankovní rady České národní banky."
+    },
+    {
+      "id": "section-67",
+      "reference": "Čl. 63",
+      "title": "Čl. 63",
+      "level": 3,
+      "text": "(1) Prezident republiky dále\n\na) zastupuje stát navenek,\n\nb) sjednává a ratifikuje mezinárodní smlouvy; sjednávání mezinárodních smluv může přenést na vládu nebo s jejím souhlasem na její jednotlivé členy,\n\nc) je vrchním velitelem ozbrojených sil,\n\nd) přijímá vedoucí zastupitelských misí,\n\ne) pověřuje a odvolává vedoucí zastupitelských misí,\n\nf) vyhlašuje volby do Poslanecké sněmovny a do Senátu,\n\ng) jmenuje a povyšuje generály,\n\nh) propůjčuje a uděluje státní vyznamenání, nezmocní-li k tomu jiný orgán,\n\ni) jmenuje soudce,\n\nj) nařizuje, aby se trestní řízení nezahajovalo, a bylo-li zahájeno, aby se v něm nepokračovalo,\n\nk) má právo udělovat amnestii.\n\n(2) Prezidentovi republiky přísluší vykonávat i pravomoci, které nejsou výslovně v ústavním zákoně uvedeny, stanoví-li tak zákon.\n\n(3) Rozhodnutí prezidenta republiky vydané podle odstavců 1 a 2 vyžaduje ke své platnosti spolupodpis předsedy vlády nebo jím pověřeného člena vlády.\n\n(4) Za rozhodnutí prezidenta republiky, které vyžaduje spolupodpis předsedy vlády nebo jím pověřeného člena vlády, odpovídá vláda."
+    },
+    {
+      "id": "section-68",
+      "reference": "Čl. 64",
+      "title": "Čl. 64",
+      "level": 3,
+      "text": "(1) Prezident republiky má právo účastnit se schůzí obou komor Parlamentu, jejich výborů a komisí. Udělí se mu slovo, kdykoliv o to požádá.\n\n(2) Prezident republiky má právo účastnit se schůzí vlády, vyžádat si od vlády a jejích členů zprávy a projednávat s vládou nebo s jejími členy otázky, které patří do jejich působnosti."
+    },
+    {
+      "id": "section-69",
+      "reference": "Čl. 65",
+      "title": "Čl. 65",
+      "level": 3,
+      "text": "(1) Prezidenta republiky nelze po dobu výkonu jeho funkce zadržet, trestně stíhat ani stíhat pro přestupek nebo jiný správní delikt.\n\n(2) Senát může se souhlasem Poslanecké sněmovny podat ústavní žalobu proti prezidentu republiky k Ústavnímu soudu, a to pro velezradu nebo pro hrubé porušení Ústavy nebo jiné součásti ústavního pořádku; velezradou se rozumí jednání prezidenta republiky směřující proti svrchovanosti a celistvosti republiky, jakož i proti jejímu demokratickému řádu. Ústavní soud může na základě ústavní žaloby Senátu rozhodnout o tom, že prezident republiky ztrácí prezidentský úřad a způsobilost jej znovu nabýt.\n\n(3) K přijetí návrhu ústavní žaloby Senátem je třeba souhlasu třípětinové většiny přítomných senátorů. K přijetí souhlasu Poslanecké sněmovny s podáním ústavní žaloby je třeba souhlasu třípětinové většiny všech poslanců; nevysloví-li Poslanecká sněmovna souhlas do tří měsíců ode dne, kdy o něj Senát požádal, platí, že souhlas nebyl dán."
+    },
+    {
+      "id": "section-70",
+      "reference": "Čl. 66",
+      "title": "Čl. 66",
+      "level": 3,
+      "text": "Uvolní-li se úřad prezidenta republiky a nový prezident republiky ještě není zvolen nebo nesložil slib, rovněž nemůže-li prezident republiky svůj úřad ze závažných důvodů vykonávat a usnese-li se na tom Poslanecká sněmovna a Senát, přísluší výkon funkcí podle čl. 63 odst. 1 písm. a) až e) a h) až k) a čl. 63 odst. 2 předsedovi vlády. Předsedovi Poslanecké sněmovny přísluší v době, kdy předseda vlády vykonává vymezené funkce prezidenta republiky výkon funkcí prezidenta republiky podle čl. 62 písm. a) až e) a k) a dále čl. 63 odst. 1 písm. f), jde-li o vyhlášení voleb do Senátu; uvolní-li se úřad prezidenta republiky v době, kdy je Poslanecká sněmovna rozpuštěna, přísluší výkon těchto funkcí předsedovi Senátu, kterému též přísluší v době, kdy předseda vlády vykonává vymezené funkce prezidenta republiky, výkon funkce prezidenta republiky podle čl. 63 odst. 1 písm. f), jde-li o vyhlášení voleb do Poslanecké sněmovny.\n\nVláda"
+    },
+    {
+      "id": "section-71",
+      "reference": "Čl. 67",
+      "title": "Čl. 67",
+      "level": 3,
+      "text": "(1) Vláda je vrcholným orgánem výkonné moci.\n\n(2) Vláda se skládá z předsedy vlády, místopředsedů vlády a ministrů."
+    },
+    {
+      "id": "section-72",
+      "reference": "Čl. 68",
+      "title": "Čl. 68",
+      "level": 3,
+      "text": "(1) Vláda je odpovědna Poslanecké sněmovně.\n\n(2) Předsedu vlády jmenuje prezident republiky a na jeho návrh jmenuje ostatní členy vlády a pověřuje je řízením ministerstev nebo jiných úřadů.\n\n(3) Vláda předstoupí do třiceti dnů po svém jmenování před Poslaneckou sněmovnu a požádá ji o vyslovení důvěry.\n\n(4) Pokud nově jmenovaná vláda nezíská v Poslanecké sněmovně důvěru, postupuje se podle odstavců 2 a 3. Jestliže ani takto jmenovaná vláda nezíská důvěru Poslanecké sněmovny, jmenuje prezident republiky předsedu vlády na návrh předsedy Poslanecké sněmovny.\n\n(5) V ostatních případech prezident republiky jmenuje a odvolává na návrh předsedy vlády ostatní členy vlády a pověřuje je řízením ministerstev nebo jiných úřadů."
+    },
+    {
+      "id": "section-73",
+      "reference": "Čl. 69",
+      "title": "Čl. 69",
+      "level": 3,
+      "text": "(1) Člen vlády skládá slib do rukou prezidenta republiky.\n\n(2) Slib člena vlády zní: „Slibuji věrnost České republice. Slibuji, že budu zachovávat její Ústavu a zákony a uvádět je v život. Slibuji na svou čest, že budu zastávat svůj úřad svědomitě a nezneužiji svého postavení.“."
+    },
+    {
+      "id": "section-74",
+      "reference": "Čl. 70",
+      "title": "Čl. 70",
+      "level": 3,
+      "text": "Člen vlády nesmí vykonávat činnosti, jejichž povaha odporuje výkonu jeho funkce. Podrobnosti stanoví zákon."
+    },
+    {
+      "id": "section-75",
+      "reference": "Čl. 71",
+      "title": "Čl. 71",
+      "level": 3,
+      "text": "Vláda může předložit Poslanecké sněmovně žádost o vyslovení důvěry."
+    },
+    {
+      "id": "section-76",
+      "reference": "Čl. 72",
+      "title": "Čl. 72",
+      "level": 3,
+      "text": "(1) Poslanecká sněmovna může vyslovit vládě nedůvěru.\n\n(2) Návrh na vyslovení nedůvěry vládě projedná Poslanecká sněmovna, jen je-li podán písemně nejméně padesáti poslanci. K přijetí návrhu je třeba souhlasu nadpoloviční většiny všech poslanců."
+    },
+    {
+      "id": "section-77",
+      "reference": "Čl. 73",
+      "title": "Čl. 73",
+      "level": 3,
+      "text": "(1) Předseda vlády podává demisi do rukou prezidenta republiky. Ostatní členové vlády podávají demisi do rukou prezidenta republiky prostřednictvím předsedy vlády.\n\n(2) Vláda podá demisi, jestliže Poslanecká sněmovna zamítla její žádost o vyslovení důvěry nebo jestliže jí vyslovila nedůvěru. Vláda podá demisi vždy po ustavující schůzi nově zvolené Poslanecké sněmovny.\n\n(3) Podá-li vláda demisi podle odstavce 2, prezident republiky demisi přijme."
+    },
+    {
+      "id": "section-78",
+      "reference": "Čl. 74",
+      "title": "Čl. 74",
+      "level": 3,
+      "text": "Prezident republiky odvolá člena vlády, jestliže to navrhne předseda vlády."
+    },
+    {
+      "id": "section-79",
+      "reference": "Čl. 75",
+      "title": "Čl. 75",
+      "level": 3,
+      "text": "Prezident republiky odvolá vládu, která nepodala demisi, ačkoliv ji byla povinna podat."
+    },
+    {
+      "id": "section-80",
+      "reference": "Čl. 76",
+      "title": "Čl. 76",
+      "level": 3,
+      "text": "(1) Vláda rozhoduje ve sboru.\n\n(2) K přijetí usnesení vlády je třeba souhlasu nadpoloviční většiny všech jejích členů."
+    },
+    {
+      "id": "section-81",
+      "reference": "Čl. 77",
+      "title": "Čl. 77",
+      "level": 3,
+      "text": "(1) Předseda vlády organizuje činnost vlády, řídí její schůze, vystupuje jejím jménem a vykonává další činnosti, které jsou mu svěřeny Ústavou nebo jinými zákony.\n\n(2) Předsedu vlády zastupuje místopředseda vlády nebo jiný pověřený člen vlády."
+    },
+    {
+      "id": "section-82",
+      "reference": "Čl. 78",
+      "title": "Čl. 78",
+      "level": 3,
+      "text": "K provedení zákona a v jeho mezích je vláda oprávněna vydávat nařízení. Nařízení podepisuje předseda vlády a příslušný člen vlády."
+    },
+    {
+      "id": "section-83",
+      "reference": "Čl. 79",
+      "title": "Čl. 79",
+      "level": 3,
+      "text": "(1) Ministerstva a jiné správní úřady lze zřídit a jejich působnost stanovit pouze zákonem.\n\n(2) Právní poměry státních zaměstnanců v ministerstvech a jiných správních úřadech upravuje zákon.\n\n(3) Ministerstva, jiné správní úřady a orgány územní samosprávy mohou na základě a v mezích zákona vydávat právní předpisy, jsou-li k tomu zákonem zmocněny."
+    },
+    {
+      "id": "section-84",
+      "reference": "Čl. 80",
+      "title": "Čl. 80",
+      "level": 3,
+      "text": "(1) Státní zastupitelství zastupuje veřejnou žalobu v trestním řízení; vykonává i další úkoly, stanoví-li tak zákon.\n\n(2) Postavení a působnost státního zastupitelství stanoví zákon."
+    },
+    {
+      "id": "section-85",
+      "reference": "Čl. 81",
+      "title": "Čl. 81",
+      "level": 3,
+      "text": "Soudní moc vykonávají jménem republiky nezávislé soudy."
+    },
+    {
+      "id": "section-86",
+      "reference": "Čl. 82",
+      "title": "Čl. 82",
+      "level": 3,
+      "text": "(1) Soudci jsou při výkonu své funkce nezávislí. Jejich nestrannost nesmí nikdo ohrožovat.\n\n(2) Soudce nelze proti jeho vůli odvolat nebo přeložit k jinému soudu; výjimky vyplývající zejména z kárné odpovědnosti stanoví zákon.\n\n(3) Funkce soudce není slučitelná s funkcí prezidenta republiky, člena Parlamentu ani s jakoukoli funkcí ve veřejné správě; zákon stanoví, se kterými dalšími činnostmi je výkon soudcovské funkce neslučitelný.\n\nÚstavní soud"
+    },
+    {
+      "id": "section-87",
+      "reference": "Čl. 83",
+      "title": "Čl. 83",
+      "level": 3,
+      "text": "Ústavní soud je soudním orgánem ochrany ústavnosti."
+    },
+    {
+      "id": "section-88",
+      "reference": "Čl. 84",
+      "title": "Čl. 84",
+      "level": 3,
+      "text": "(1) Ústavní soud se skládá z 15 soudců, kteří jsou jmenováni na dobu deseti let.\n\n(2) Soudce Ústavního soudu jmenuje prezident republiky se souhlasem Senátu.\n\n(3) Soudcem Ústavního soudu může být jmenován bezúhonný občan, který je volitelný do Senátu, má vysokoškolské právnické vzdělání a byl nejméně deset let činný v právnickém povolání."
+    },
+    {
+      "id": "section-89",
+      "reference": "Čl. 85",
+      "title": "Čl. 85",
+      "level": 3,
+      "text": "(1) Složením slibu do rukou prezidenta republiky se soudce Ústavního soudu ujímá své funkce.\n\n(2) Slib soudce Ústavního soudu zní: „Slibuji na svou čest a svědomí, že budu chránit neporušitelnost přirozených práv člověka a práv občana, řídit se ústavními zákony a rozhodovat podle svého nejlepšího přesvědčení nezávisle a nestranně.“.\n\n(3) Odmítne-li soudce složit slib nebo složí-li slib s výhradou, hledí se na něho, jako by nebyl jmenován."
+    },
+    {
+      "id": "section-90",
+      "reference": "Čl. 86",
+      "title": "Čl. 86",
+      "level": 3,
+      "text": "(1) Soudce Ústavního soudu nelze trestně stíhat bez souhlasu Senátu. Odepře-li Senát souhlas, je trestní stíhání po dobu trvání funkce soudce Ústavního soudu vyloučeno.\n\n(2) Soudce Ústavního soudu lze zadržet jen, byl-li dopaden při spáchání trestného činu, anebo bezprostředně poté. Příslušný orgán je povinen zadržení ihned oznámit předsedovi Senátu. Nedá-li předseda Senátu do 24 hodin od zadržení souhlas k odevzdání zadrženého soudu, je příslušný orgán povinen ho propustit. Na své první následující schůzi Senát rozhodne o přípustnosti trestního stíhání s konečnou platností.\n\n(3) Soudce Ústavního soudu má právo odepřít svědectví o skutečnostech, které se dozvěděl v souvislosti s výkonem své funkce, a to i poté, kdy přestal být soudcem Ústavního soudu."
+    },
+    {
+      "id": "section-91",
+      "reference": "Čl. 87",
+      "title": "Čl. 87",
+      "level": 3,
+      "text": "(1) Ústavní soud rozhoduje\n\na) o zrušení zákonů nebo jejich jednotlivých ustanovení, jsou-li v rozporu s ústavním pořádkem,\n\nb) o zrušení jiných právních předpisů nebo jejich jednotlivých ustanovení, jsou-li v rozporu s ústavním pořádkem nebo zákonem,\n\nc) o ústavní stížnosti orgánů územní samosprávy proti nezákonnému zásahu státu,\n\nd) o ústavní stížnosti proti pravomocnému rozhodnutí a jinému zásahu orgánů veřejné moci do ústavně zaručených základních práv a svobod,\n\ne) o opravném prostředku proti rozhodnutí ve věci ověření volby poslance nebo senátora,\n\nf) v pochybnostech o ztrátě volitelnosti a o neslučitelnosti výkonu funkcí poslance nebo senátora podle čl. 25,\n\ng) o ústavní žalobě Senátu proti prezidentu republiky podle čl. 65 odst. 2,\n\nh) o návrhu prezidenta republiky na zrušení usnesení Poslanecké sněmovny a Senátu podle čl. 66,\n\ni) o opatřeních nezbytných k provedení rozhodnutí mezinárodního soudu, které je pro Českou republiku závazné, pokud je nelze provést jinak,\n\nj) o tom, zda rozhodnutí o rozpuštění politické strany nebo jiné rozhodnutí týkající se činnosti politické strany je ve shodě s ústavními nebo jinými zákony,\n\nk) spory o rozsah kompetencí státních orgánů a orgánů územní samosprávy, nepřísluší-li podle zákona jinému orgánu.\n\n(2) Ústavní soud dále rozhoduje o souladu mezinárodní smlouvy podle čl. 10a a čl. 49 s ústavním pořádkem, a to před její ratifikací. Do rozhodnutí Ústavního soudu nemůže být smlouva ratifikována.\n\n(3) Zákon může stanovit, že namísto Ústavního soudu rozhoduje Nejvyšší správní soud\n\na) o zrušení právních předpisů nebo jejich jednotlivých ustanovení, jsou-li v rozporu se zákonem,\n\nb) spory o rozsah kompetencí státních orgánů a orgánů územní samosprávy, nepřísluší-li podle zákona jinému orgánu."
+    },
+    {
+      "id": "section-92",
+      "reference": "Čl. 88",
+      "title": "Čl. 88",
+      "level": 3,
+      "text": "(1) Zákon stanoví, kdo a za jakých podmínek je oprávněn podat návrh na zahájení řízení a další pravidla o řízení před Ústavním soudem.\n\n(2) Soudci Ústavního soudu jsou při svém rozhodování vázáni pouze ústavním pořádkem a zákonem podle odstavce 1."
+    },
+    {
+      "id": "section-93",
+      "reference": "Čl. 89",
+      "title": "Čl. 89",
+      "level": 3,
+      "text": "(1) Rozhodnutí Ústavního soudu je vykonatelné, jakmile bylo vyhlášeno způsobem stanoveným zákonem, pokud Ústavní soud o jeho vykonatelnosti nerozhodl jinak.\n\n(2) Vykonatelná rozhodnutí Ústavního soudu jsou závazná pro všechny orgány i osoby.\n\n(3) Rozhodnutí Ústavního soudu, kterým byl podle čl. 87 odst. 2 vysloven nesoulad mezinárodní smlouvy s ústavním pořádkem, brání ratifikaci smlouvy do doby, než bude nesoulad odstraněn.\n\nSoudy"
+    },
+    {
+      "id": "section-94",
+      "reference": "Čl. 90",
+      "title": "Čl. 90",
+      "level": 3,
+      "text": "Soudy jsou povolány především k tomu, aby zákonem stanoveným způsobem poskytovaly ochranu právům. Jen soud rozhoduje o vině a trestu za trestné činy."
+    },
+    {
+      "id": "section-95",
+      "reference": "Čl. 91",
+      "title": "Čl. 91",
+      "level": 3,
+      "text": "(1) Soustavu soudů tvoří Nejvyšší soud, Nejvyšší správní soud, vrchní, krajské a okresní soudy. Zákon může stanovit jejich jiné označení.\n\n(2) Působnost a organizaci soudů stanoví zákon."
+    },
+    {
+      "id": "section-96",
+      "reference": "Čl. 92",
+      "title": "Čl. 92",
+      "level": 3,
+      "text": "Nejvyšší soud je vrcholným soudním orgánem ve věcech patřících do pravomoci soudů s výjimkou záležitostí, o nichž rozhoduje Ústavní soud nebo Nejvyšší správní soud."
+    },
+    {
+      "id": "section-97",
+      "reference": "Čl. 93",
+      "title": "Čl. 93",
+      "level": 3,
+      "text": "(1) Soudce je jmenován do funkce prezidentem republiky bez časového omezení. Své funkce se ujímá složením slibu.\n\n(2) Soudcem může být jmenován bezúhonný občan, který má vysokoškolské právnické vzdělání. Další předpoklady a postup stanoví zákon."
+    },
+    {
+      "id": "section-98",
+      "reference": "Čl. 94",
+      "title": "Čl. 94",
+      "level": 3,
+      "text": "(1) Zákon stanoví případy, kdy soudci rozhodují v senátu a jaké je jeho složení. V ostatních případech rozhodují jako samosoudci.\n\n(2) Zákon může stanovit, ve kterých věcech a jakým způsobem se na rozhodování soudů podílejí vedle soudců i další občané."
+    },
+    {
+      "id": "section-99",
+      "reference": "Čl. 95",
+      "title": "Čl. 95",
+      "level": 3,
+      "text": "(1) Soudce je při rozhodování vázán zákonem a mezinárodní smlouvou, která je součástí právního řádu; je oprávněn posoudit soulad jiného právního předpisu se zákonem nebo s takovou mezinárodní smlouvou.\n\n(2) Dojde-li soud k závěru, že zákon, jehož má být při řešení věci použito, je v rozporu s ústavním pořádkem, předloží věc Ústavnímu soudu."
+    },
+    {
+      "id": "section-100",
+      "reference": "Čl. 96",
+      "title": "Čl. 96",
+      "level": 3,
+      "text": "(1) Všichni účastníci řízení mají před soudem rovná práva.\n\n(2) Jednání před soudem je ústní a veřejné; výjimky stanoví zákon. Rozsudek se vyhlašuje vždy veřejně."
+    },
+    {
+      "id": "section-101",
+      "reference": "Čl. 97",
+      "title": "Čl. 97",
+      "level": 3,
+      "text": "(1) Nejvyšší kontrolní úřad je nezávislý orgán. Vykonává kontrolu hospodaření se státním majetkem a plnění státního rozpočtu.\n\n(2) Prezidenta a viceprezidenta Nejvyššího kontrolního úřadu jmenuje prezident republiky na návrh Poslanecké sněmovny.\n\n(3) Postavení, působnost, organizační strukturu a další podrobnosti stanoví zákon."
+    },
+    {
+      "id": "section-102",
+      "reference": "Čl. 98",
+      "title": "Čl. 98",
+      "level": 3,
+      "text": "(1) Česká národní banka je ústřední bankou státu. Hlavním cílem její činnosti je péče o cenovou stabilitu; do její činnosti lze zasahovat pouze na základě zákona.\n\n(2) Postavení, působnost a další podrobnosti stanoví zákon."
+    },
+    {
+      "id": "section-103",
+      "reference": "Čl. 99",
+      "title": "Čl. 99",
+      "level": 3,
+      "text": "Česká republika se člení na obce, které jsou základními územními samosprávnými celky, a kraje, které jsou vyššími územními samosprávnými celky."
+    },
+    {
+      "id": "section-104",
+      "reference": "Čl. 100",
+      "title": "Čl. 100",
+      "level": 3,
+      "text": "(1) Územní samosprávné celky jsou územními společenstvími občanů, která mají právo na samosprávu. Zákon stanoví, kdy jsou správními obvody.\n\n(2) Obec je vždy součástí vyššího územního samosprávného celku.\n\n(3) Vytvořit nebo zrušit vyšší územní samosprávný celek lze jen ústavním zákonem."
+    },
+    {
+      "id": "section-105",
+      "reference": "Čl. 101",
+      "title": "Čl. 101",
+      "level": 3,
+      "text": "(1) Obec je samostatně spravována zastupitelstvem.\n\n(2) Vyšší územní samosprávný celek je samostatně spravován zastupitelstvem.\n\n(3) Územní samosprávné celky jsou veřejnoprávními korporacemi, které mohou mít vlastní majetek a hospodaří podle vlastního rozpočtu.\n\n(4) Stát může zasahovat do činnosti územních samosprávných celků, jen vyžaduje-li to ochrana zákona, a jen způsobem stanoveným zákonem."
+    },
+    {
+      "id": "section-106",
+      "reference": "Čl. 102",
+      "title": "Čl. 102",
+      "level": 3,
+      "text": "(1) Členové zastupitelstev jsou voleni tajným hlasováním na základě všeobecného, rovného a přímého volebního práva.\n\n(2) Volební období zastupitelstev je čtyřleté. Volby do zastupitelstev se konají v prvním celém týdnu měsíce října roku, v němž volební období uplyne.\n\n(3) Další podmínky výkonu volebního práva, podmínky konání voleb před uplynutím volebního období, organizaci voleb a rozsah soudního přezkumu stanoví zákon."
+    },
+    {
+      "id": "section-107",
+      "reference": "Čl. 104",
+      "title": "Čl. 104",
+      "level": 3,
+      "text": "(1) Působnost zastupitelstev může být stanovena jen zákonem.\n\n(2) Zastupitelstvo obce rozhoduje ve věcech samosprávy, pokud nejsou zákonem svěřeny zastupitelstvu vyššího územního samosprávného celku.\n\n(3) Zastupitelstva mohou v mezích své působnosti vydávat obecně závazné vyhlášky."
+    },
+    {
+      "id": "section-108",
+      "reference": "Čl. 105",
+      "title": "Čl. 105",
+      "level": 3,
+      "text": "Výkon státní správy lze svěřit orgánům samosprávy jen tehdy, stanoví-li to zákon."
+    },
+    {
+      "id": "section-109",
+      "reference": "Čl. 106",
+      "title": "Čl. 106",
+      "level": 3,
+      "text": "(1) Dnem účinnosti této Ústavy se Česká národní rada stává Poslaneckou sněmovnou, jejíž volební období skončí dnem 6. června 1996.\n\n(2) Do doby zvolení Senátu podle Ústavy vykonává funkce Senátu Prozatímní Senát. Prozatímní Senát se ustaví způsobem, který stanoví ústavní zákon. Do nabytí účinnosti tohoto zákona vykonává funkce Senátu Poslanecká sněmovna.\n\n(3) Poslaneckou sněmovnu nelze rozpustit, dokud vykonává funkci Senátu podle odstavce 2.\n\n(4) Do přijetí zákonů o jednacím řádu komor se postupuje v jednotlivých komorách podle jednacího řádu České národní rady."
+    },
+    {
+      "id": "section-110",
+      "reference": "Čl. 107",
+      "title": "Čl. 107",
+      "level": 3,
+      "text": "(1) Zákon o volbách do Senátu stanoví, jakým způsobem se při prvních volbách do Senátu určí třetina senátorů, jejichž volební období bude dvouleté, a třetina senátorů, jejichž volební období bude čtyřleté.\n\n(2) Zasedání Senátu svolá prezident republiky tak, aby bylo zahájeno nejpozději třicátý den po dni voleb; neučiní-li tak, sejde se Senát třicátý den po dni voleb."
+    },
+    {
+      "id": "section-111",
+      "reference": "Čl. 108",
+      "title": "Čl. 108",
+      "level": 3,
+      "text": "Vláda České republiky jmenovaná po volbách v roce 1992 a vykonávající svou funkci ke dni účinnosti Ústavy se považuje za vládu jmenovanou podle této Ústavy."
+    },
+    {
+      "id": "section-112",
+      "reference": "Čl. 109",
+      "title": "Čl. 109",
+      "level": 3,
+      "text": "Do doby zřízení státního zastupitelství vykonává jeho funkce prokuratura České republiky."
+    },
+    {
+      "id": "section-113",
+      "reference": "Čl. 110",
+      "title": "Čl. 110",
+      "level": 3,
+      "text": "Do 31. prosince 1993 tvoří soustavu soudů též vojenské soudy."
+    },
+    {
+      "id": "section-114",
+      "reference": "Čl. 111",
+      "title": "Čl. 111",
+      "level": 3,
+      "text": "Soudci všech soudů České republiky vykonávající funkci soudce ke dni nabytí účinnosti této Ústavy se považují za soudce jmenované podle Ústavy České republiky."
+    },
+    {
+      "id": "section-115",
+      "reference": "Čl. 112",
+      "title": "Čl. 112",
+      "level": 3,
+      "text": "(1) Ústavní pořádek České republiky tvoří tato Ústava, Listina základních práv a svobod, ústavní zákony přijaté podle této Ústavy a ústavní zákony Národního shromáždění Československé republiky, Federálního shromáždění Československé socialistické republiky a České národní rady upravující státní hranice České republiky a ústavní zákony České národní rady přijaté po 6. červnu 1992.\n\n(2) Zrušují se dosavadní Ústava, ústavní zákon o československé federaci, ústavní zákony, které je měnily a doplňovaly, a ústavní zákon České národní rady č. 67/1990 Sb., o státních symbolech České republiky.\n\n(3) Ostatní ústavní zákony platné na území České republiky ke dni účinnosti této Ústavy mají sílu zákona."
+    },
+    {
+      "id": "section-116",
+      "reference": "Čl. 113",
+      "title": "Čl. 113",
+      "level": 3,
+      "text": "Tato Ústava nabývá účinnosti dnem 1. ledna 1993.\n\nUhde v. r.\n\nKlaus v. r."
+    }
+  ]
+}

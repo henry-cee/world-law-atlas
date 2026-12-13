@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "countryCode": "TW",
+  "documentId": "tw-a0000016-4183e062",
+  "title": "臺灣地區解嚴令",
+  "originalLanguage": "zh-Hant",
+  "sections": [
+    {
+      "id": "section-1",
+      "reference": "1",
+      "title": "1",
+      "level": 2,
+      "text": "准立法院中華民國七十六年七月八日（76）台院議字第 1641 號咨，宣告臺灣地區自七十六年七月十五日零時起解嚴。"
+    },
+    {
+      "id": "section-2",
+      "reference": "沿革",
+      "title": "沿革",
+      "level": 2,
+      "text": "1.中華民國七十六年七月十四日總統令"
+    }
+  ]
+}

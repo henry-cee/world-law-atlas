@@ -1,0 +1,1255 @@
+{
+  "schemaVersion": 1,
+  "countryCode": "TW",
+  "documentId": "tw-a0000001-constitution-of-the-republic-of-china-taiwan-656238df",
+  "title": "Constitution of the Republic of China (Taiwan)",
+  "originalLanguage": "en",
+  "sections": [
+    {
+      "id": "section-1",
+      "reference": "Constitution of the Republic of China (Taiwan)",
+      "title": "Constitution of the Republic of China (Taiwan)",
+      "level": 1,
+      "text": "Translation. The Chinese text (zh/constitution/A0000001-constitution-of-the-republic-of-china-taiwan.md) is authoritative."
+    },
+    {
+      "id": "section-2",
+      "reference": "Preamble",
+      "title": "Preamble",
+      "level": 2,
+      "text": "The National Assembly of the Republic of China, by virtue of the mandate received from the whole body of citizens, in accordance with the teachings bequeathed by Dr. Sun Yat-sen in founding the Republic of China, and in order to consolidate the authority of the State, safeguard the rights of the people, ensure social tranquility, and promote the welfare of the people, does hereby establish this Constitution, to be promulgated throughout the country for faithful and perpetual observance by all."
+    },
+    {
+      "id": "section-3",
+      "reference": "Article 1",
+      "title": "Article 1",
+      "level": 4,
+      "text": "The Republic of China, founded on the Three Principles of the People, shall be a democratic republic of the people, to be governed by the people and for the people."
+    },
+    {
+      "id": "section-4",
+      "reference": "Article 2",
+      "title": "Article 2",
+      "level": 4,
+      "text": "The sovereignty of the Republic of China shall reside in the whole body of citizens."
+    },
+    {
+      "id": "section-5",
+      "reference": "Article 3",
+      "title": "Article 3",
+      "level": 4,
+      "text": "Persons possessing the nationality of the Republic of China shall be citizens of the Republic of China."
+    },
+    {
+      "id": "section-6",
+      "reference": "Article 4",
+      "title": "Article 4",
+      "level": 4,
+      "text": "The territory of the Republic of China according to its existing national boundaries shall not be altered except by resolution of the National Assembly."
+    },
+    {
+      "id": "section-7",
+      "reference": "Article 5",
+      "title": "Article 5",
+      "level": 4,
+      "text": "There shall be equality among the various racial groups in the Republic of China."
+    },
+    {
+      "id": "section-8",
+      "reference": "Article 6",
+      "title": "Article 6",
+      "level": 4,
+      "text": "The national flag of the Republic of China shall be of red ground with a blue sky and a white sun in the upper left corner."
+    },
+    {
+      "id": "section-9",
+      "reference": "Article 7",
+      "title": "Article 7",
+      "level": 4,
+      "text": "All citizens of the Republic of China, irrespective of sex, religion, race, class, or party affiliation, shall be equal before the law."
+    },
+    {
+      "id": "section-10",
+      "reference": "Article 8",
+      "title": "Article 8",
+      "level": 4,
+      "text": "Personal freedom shall be guaranteed to the people. Except in case of flagrante delicto as provided by law, no person shall be arrested or detained otherwise than by a judicial or a police organ in accordance with the procedure prescribed by law. No person shall be tried or punished otherwise than by a law court in accordance with the procedure prescribed by law. Any arrest, detention, trial, or punishment which is not in accordance with the procedure prescribed by law may be resisted.\n\nWhen a person is arrested or detained on suspicion of having committed a crime, the organ making the arrest or detention shall in writing inform the said person, and his designated relative or friend, of the grounds for his arrest or detention, and shall, within 24 hours, turn him over to a competent court for trial. The said person, or any other person, may petition the competent court that a writ be served within 24 hours on the organ making the arrest for the surrender of the said person for trial.\n\nThe court shall not reject the petition mentioned in the preceding paragraph, nor shall it order the organ concerned to make an investigation and report first. The organ concerned shall not refuse to execute, or delay in executing, the writ of the court for the surrender of the said person for trial.\n\nWhen a person is unlawfully arrested or detained by any organ, he or any other person may petition the court for an investigation. The court shall not reject such a petition, and shall, within 24 hours, investigate the action of the organ concerned and deal with the matter in accordance with law."
+    },
+    {
+      "id": "section-11",
+      "reference": "Article 9",
+      "title": "Article 9",
+      "level": 4,
+      "text": "Except those in active military service, no person shall be subject to trial by a military tribunal."
+    },
+    {
+      "id": "section-12",
+      "reference": "Article 10",
+      "title": "Article 10",
+      "level": 4,
+      "text": "The people shall have freedom of residence and of change of residence."
+    },
+    {
+      "id": "section-13",
+      "reference": "Article 11",
+      "title": "Article 11",
+      "level": 4,
+      "text": "The people shall have freedom of speech, teaching, writing and publication."
+    },
+    {
+      "id": "section-14",
+      "reference": "Article 12",
+      "title": "Article 12",
+      "level": 4,
+      "text": "The people shall have freedom of privacy of correspondence."
+    },
+    {
+      "id": "section-15",
+      "reference": "Article 13",
+      "title": "Article 13",
+      "level": 4,
+      "text": "The people shall have freedom of religious belief."
+    },
+    {
+      "id": "section-16",
+      "reference": "Article 14",
+      "title": "Article 14",
+      "level": 4,
+      "text": "The people shall have freedom of assembly and association."
+    },
+    {
+      "id": "section-17",
+      "reference": "Article 15",
+      "title": "Article 15",
+      "level": 4,
+      "text": "The right of existence, the right of work, and the right of property shall be guaranteed to the people."
+    },
+    {
+      "id": "section-18",
+      "reference": "Article 16",
+      "title": "Article 16",
+      "level": 4,
+      "text": "The people shall have the right of presenting petitions, lodging complaints, or instituting legal proceedings."
+    },
+    {
+      "id": "section-19",
+      "reference": "Article 17",
+      "title": "Article 17",
+      "level": 4,
+      "text": "The people shall have the right of election, recall, initiative and referendum."
+    },
+    {
+      "id": "section-20",
+      "reference": "Article 18",
+      "title": "Article 18",
+      "level": 4,
+      "text": "The people shall have the right of taking public examinations and of holding public offices."
+    },
+    {
+      "id": "section-21",
+      "reference": "Article 19",
+      "title": "Article 19",
+      "level": 4,
+      "text": "The people shall have the duty of paying taxes in accordance with law."
+    },
+    {
+      "id": "section-22",
+      "reference": "Article 20",
+      "title": "Article 20",
+      "level": 4,
+      "text": "The people shall have the duty of performing military service in accordance with law."
+    },
+    {
+      "id": "section-23",
+      "reference": "Article 21",
+      "title": "Article 21",
+      "level": 4,
+      "text": "The people shall have the right and the duty of receiving citizens’ education."
+    },
+    {
+      "id": "section-24",
+      "reference": "Article 22",
+      "title": "Article 22",
+      "level": 4,
+      "text": "All other freedoms and rights of the people that are not detrimental to social order or public welfare shall be guaranteed under the Constitution."
+    },
+    {
+      "id": "section-25",
+      "reference": "Article 23",
+      "title": "Article 23",
+      "level": 4,
+      "text": "All the freedoms and rights enumerated in the preceding Articles shall not be restricted by law except by such as may be necessary to prevent infringement upon the freedoms of other persons, to avert an imminent crisis, to maintain social order or to advance public welfare."
+    },
+    {
+      "id": "section-26",
+      "reference": "Article 24",
+      "title": "Article 24",
+      "level": 4,
+      "text": "Any public functionary who, in violation of law, infringes upon the freedom or right of any person shall, in addition to being subject to disciplinary measures in accordance with law, be held responsible under criminal and civil laws. The injured person may, in accordance with law, claim compensation from the State for damage sustained."
+    },
+    {
+      "id": "section-27",
+      "reference": "Article 25",
+      "title": "Article 25",
+      "level": 4,
+      "text": "The National Assembly shall, in accordance with the provisions of this Constitution, exercise political powers on behalf of the whole body of citizens."
+    },
+    {
+      "id": "section-28",
+      "reference": "Article 26",
+      "title": "Article 26",
+      "level": 4,
+      "text": "The National Assembly shall be composed of the following delegates:\n\n\\1. One delegate shall be elected from each hsien, municipality, or area of equivalent status. In case its population exceeds 500,000, one additional delegate shall be elected for each additional 500,000. Areas equivalent to hsien or municipalities shall be prescribed by law;\n\n\\2. Delegates to represent Mongolia shall be elected on the basis of four for each league and one for each special banner;\n\n\\3. The number of delegates to be elected from Tibet shall be prescribed by law;\n\n\\4. The number of delegates to be elected by various racial groups in frontier regions shall be prescribed by law;\n\n\\5. The number of delegates to be elected by nationals residing overseas shall be prescribed by law;\n\n\\6. The number of delegates to be elected by occupational groups shall be prescribed by law; and\n\n\\7. The number of delegates to be elected by women’s organizations shall be prescribed by law."
+    },
+    {
+      "id": "section-29",
+      "reference": "Article 27",
+      "title": "Article 27",
+      "level": 4,
+      "text": "The function of the National Assembly shall be as follows:\n\n\\1. To elect the President and the Vice President;\n\n\\2. To recall the President and the Vice President;\n\n\\3. To amend the Constitution; and\n\n\\4. To vote on proposed Constitutional amendments submitted by the Legislative Yuan by way of referendum.\n\nWith respect to the rights of initiative and referendum, except as is provided in Items 3 and 4 of the preceding paragraph, the National Assembly shall make regulations pertaining thereto and put them into effect, after the above-mentioned two political rights shall have been exercised in one-half of the hsien and municipalities of the whole country."
+    },
+    {
+      "id": "section-30",
+      "reference": "Article 28",
+      "title": "Article 28",
+      "level": 4,
+      "text": "Delegates to the National Assembly shall be elected every six years.\n\nThe term of office of the delegates to each National Assembly shall terminate on the day on which the next National Assembly convenes.\n\nNo incumbent government official shall, in the electoral area where he holds office, be elected delegate to the National Assembly."
+    },
+    {
+      "id": "section-31",
+      "reference": "Article 29",
+      "title": "Article 29",
+      "level": 4,
+      "text": "The National Assembly shall be convoked by the President to meet 90 days prior to the date of expiration of each presidential term."
+    },
+    {
+      "id": "section-32",
+      "reference": "Article 30",
+      "title": "Article 30",
+      "level": 4,
+      "text": "An extraordinary session of the National Assembly shall be convoked in any of the following circumstances:\n\n\\1. When, in accordance with the provisions of Article 49 of this Constitution, a new President and a new Vice President are to be elected;\n\n\\2. When, by resolution of the Control Yuan, an impeachment of the President or the Vice President is instituted;\n\n\\3. When, by resolution of the Legislative Yuan, an amendment to the Constitution is proposed; and\n\n\\4. When a meeting is requested by not less than two-fifths of the delegates to the National Assembly.\n\nWhen an extraordinary session is to be convoked in accordance with Item 1 or Item 2 of the preceding paragraph, the President of the Legislative Yuan shall issue the notice of convocation; when it is to be convoked in accordance with Item 3 or Item 4, it shall be convoked by the President of the Republic."
+    },
+    {
+      "id": "section-33",
+      "reference": "Article 31",
+      "title": "Article 31",
+      "level": 4,
+      "text": "The National Assembly shall meet at the seat of the Central Government."
+    },
+    {
+      "id": "section-34",
+      "reference": "Article 32",
+      "title": "Article 32",
+      "level": 4,
+      "text": "No delegate to the National Assembly shall be held responsible outside the Assembly for opinions expressed or votes cast at meetings of the Assembly."
+    },
+    {
+      "id": "section-35",
+      "reference": "Article 33",
+      "title": "Article 33",
+      "level": 4,
+      "text": "While the Assembly is in session, no delegate to the National Assembly shall, except in case of flagrante delicto, be arrested or detained without the permission of the National Assembly."
+    },
+    {
+      "id": "section-36",
+      "reference": "Article 34",
+      "title": "Article 34",
+      "level": 4,
+      "text": "The organization of the National Assembly, the election and recall of delegates to the National Assembly, and the procedure whereby the National Assembly is to carry out its functions, shall be prescribed by law."
+    },
+    {
+      "id": "section-37",
+      "reference": "Article 35",
+      "title": "Article 35",
+      "level": 4,
+      "text": "The President shall be the head of the State and shall represent the Republic of China in foreign relations."
+    },
+    {
+      "id": "section-38",
+      "reference": "Article 36",
+      "title": "Article 36",
+      "level": 4,
+      "text": "The President shall have supreme command of the land, sea and air forces of the whole country."
+    },
+    {
+      "id": "section-39",
+      "reference": "Article 37",
+      "title": "Article 37",
+      "level": 4,
+      "text": "The President shall, in accordance with law, promulgate laws and issue mandates with the counter-signature of the President of the Executive Yuan or with the counter-signatures of both the President of the Executive Yuan and the Ministers or Chairmen of Commissions concerned."
+    },
+    {
+      "id": "section-40",
+      "reference": "Article 38",
+      "title": "Article 38",
+      "level": 4,
+      "text": "The President shall, in accordance with the provisions of this Constitution, exercise the powers of concluding treaties, declaring war and making peace."
+    },
+    {
+      "id": "section-41",
+      "reference": "Article 39",
+      "title": "Article 39",
+      "level": 4,
+      "text": "The President may, in accordance with law, declare martial law with the approval of, or subject to confirmation by, the Legislative Yuan. When the Legislative Yuan deems it necessary, it may by resolution request the President to terminate martial law."
+    },
+    {
+      "id": "section-42",
+      "reference": "Article 40",
+      "title": "Article 40",
+      "level": 4,
+      "text": "The President shall, in accordance with law, exercise the power of granting amnesties, pardons, remission of sentences and restitution of civil rights."
+    },
+    {
+      "id": "section-43",
+      "reference": "Article 41",
+      "title": "Article 41",
+      "level": 4,
+      "text": "The President shall, in accordance with law, appoint and remove civil and military officials."
+    },
+    {
+      "id": "section-44",
+      "reference": "Article 42",
+      "title": "Article 42",
+      "level": 4,
+      "text": "The President may, in accordance with law, confer honors and decorations."
+    },
+    {
+      "id": "section-45",
+      "reference": "Article 43",
+      "title": "Article 43",
+      "level": 4,
+      "text": "In case of a natural calamity, an epidemic, or a national financial or economic crisis that calls for emergency measures, the President, during the recess of the Legislative Yuan, may, by resolution of the Executive Yuan Council, and in accordance with the Law on Emergency Decrees, issue emergency decrees, proclaiming such measures as may be necessary to cope with the situation. Such decrees shall, within one month after issuance, be presented to the Legislative Yuan for confirmation; in case the Legislative Yuan withholds confirmation, the said decrees shall forthwith cease to be valid."
+    },
+    {
+      "id": "section-46",
+      "reference": "Article 44",
+      "title": "Article 44",
+      "level": 4,
+      "text": "In case of disputes between two or more Yuan other than those concerning which there are relevant provisions in this Constitution, the President may call a meeting of the Presidents of the Yuan concerned for consultation with a view to reaching a solution."
+    },
+    {
+      "id": "section-47",
+      "reference": "Article 45",
+      "title": "Article 45",
+      "level": 4,
+      "text": "Any citizen of the Republic of China who has attained the age of 40 years may be elected President or Vice President."
+    },
+    {
+      "id": "section-48",
+      "reference": "Article 46",
+      "title": "Article 46",
+      "level": 4,
+      "text": "The election of the President and the Vice President shall be prescribed by law."
+    },
+    {
+      "id": "section-49",
+      "reference": "Article 47",
+      "title": "Article 47",
+      "level": 4,
+      "text": "The President and the Vice President shall serve a term of six years. They may be re-elected for a second term."
+    },
+    {
+      "id": "section-50",
+      "reference": "Article 48",
+      "title": "Article 48",
+      "level": 4,
+      "text": "The President shall, at the time of assuming office, take the following oath:\n\n“I do solemnly and sincerely swear before the people of the whole country that I will observe the Constitution, faithfully perform my duties, promote the welfare of the people, safeguard the security of the State, and will in no way betray the people’s trust. Should I break my oath, I shall be willing to submit myself to severe punishment by the State. This is my solemn oath.”"
+    },
+    {
+      "id": "section-51",
+      "reference": "Article 49",
+      "title": "Article 49",
+      "level": 4,
+      "text": "In case the office of the President should become vacant, the Vice President shall succeed until the expiration of the original presidential term. In case the office of both the President and the Vice President should become vacant, the President of the Executive Yuan shall act for the President; and, in accordance with the provisions of Article 30 of this Constitution, an extraordinary session of the National Assembly shall be convoked for the election of a new President and a new Vice President, who shall hold office until the completion of the term left unfinished by the preceding President. In case the President should be unable to attend to office due to any cause, the Vice President shall act for the President. In case both the President and Vice President should be unable to attend to office, the President of the Executive Yuan shall act for the President."
+    },
+    {
+      "id": "section-52",
+      "reference": "Article 50",
+      "title": "Article 50",
+      "level": 4,
+      "text": "The President shall be relieved of his functions on the day on which his term of office expires. If by that time the succeeding President has not yet been elected, or if the President-elect and the Vice-President-elect have not yet assumed office, the President of the Executive Yuan shall act for the President."
+    },
+    {
+      "id": "section-53",
+      "reference": "Article 51",
+      "title": "Article 51",
+      "level": 4,
+      "text": "The period during which the President of the Executive Yuan may act for the President shall not exceed three months."
+    },
+    {
+      "id": "section-54",
+      "reference": "Article 52",
+      "title": "Article 52",
+      "level": 4,
+      "text": "The President shall not, without having been recalled, or having been relieved of his functions, be liable to criminal prosecution unless he is charged with having committed an act of rebellion or treason."
+    },
+    {
+      "id": "section-55",
+      "reference": "Article 53",
+      "title": "Article 53",
+      "level": 4,
+      "text": "The Executive Yuan shall be the highest administrative organ of the State."
+    },
+    {
+      "id": "section-56",
+      "reference": "Article 54",
+      "title": "Article 54",
+      "level": 4,
+      "text": "The Executive Yuan shall have a President, a Vice President, a certain number of Ministers and Chairmen of Commissions, and a certain number of Ministers without Portfolio."
+    },
+    {
+      "id": "section-57",
+      "reference": "Article 55",
+      "title": "Article 55",
+      "level": 4,
+      "text": "The President of the Executive Yuan shall be nominated and, with the consent of the Legislative Yuan, appointed by the President of the Republic.\n\nIf, during the recess of the Legislative Yuan, the President of the Executive Yuan should resign or if his office should become vacant, his functions shall be exercised by the Vice President of the Yuan, acting on his behalf, but the President of the Republic shall, within 40 days, request a meeting of the Legislative Yuan to confirm his nominee for the vacancy. Pending such confirmation, the Vice President of the Executive Yuan shall temporarily exercise the functions of the President of the said Yuan."
+    },
+    {
+      "id": "section-58",
+      "reference": "Article 56",
+      "title": "Article 56",
+      "level": 4,
+      "text": "The Vice President of the Executive Yuan, Ministers and Chairmen of Commissions, and Ministers without Portfolio shall be appointed by the President of the Republic upon the recommendation of the President of the Executive Yuan."
+    },
+    {
+      "id": "section-59",
+      "reference": "Article 57",
+      "title": "Article 57",
+      "level": 4,
+      "text": "The Executive Yuan shall be responsible to the Legislative Yuan in accordance with the following provisions:\n\n\\1. The Executive Yuan has the duty to present to the Legislative Yuan a statement of its administrative policies and a report on its administration. While the Legislative Yuan is in session, Members of the Legislative Yuan shall have the right to question the President and the Ministers and Chairmen of Commissions of the Executive Yuan.\n\n\\2. If the Legislative Yuan does not concur in any important policy of the Executive Yuan, it may, by resolution, request the Executive Yuan to alter such a policy. With respect to such resolution, the Executive Yuan may, with the approval of the President of the Republic, put a request to the Legislative Yuan for reconsideration. If, after reconsideration, two-thirds of the Members of the Legislative Yuan present at the meeting uphold the original resolution, the President of the Executive Yuan shall either abide by the same or resign from office.\n\n\\3. If the Executive Yuan deems a resolution on a statutory, budgetary, or treaty bill passed by the Legislative Yuan difficult of execution, it may, with the approval of the President of the Republic and within ten days after its transmission to the Executive Yuan, request the Legislative Yuan to reconsider the said resolution. If after reconsideration, two-thirds of the Members of the Legislative Yuan present at the meeting uphold the original resolution, the President of the Executive Yuan shall either abide by the same or resign from office."
+    },
+    {
+      "id": "section-60",
+      "reference": "Article 58",
+      "title": "Article 58",
+      "level": 4,
+      "text": "The Executive Yuan shall have an Executive Yuan Council, to be composed of its President, Vice President, various Ministers and Chairmen of Commissions, and Ministers without Portfolio, with its President as Chairman.\n\nStatutory or budgetary bills or bills concerning martial law, amnesty, declaration of war, conclusion of peace or treaties, and other important affairs, all of which are to be submitted to the Legislative Yuan, as well as matters that are of common concern to the various Ministries and Commissions, shall be presented by the President and various Ministers and Chairmen of Commissions of the Executive Yuan to the Executive Yuan Council for decision."
+    },
+    {
+      "id": "section-61",
+      "reference": "Article 59",
+      "title": "Article 59",
+      "level": 4,
+      "text": "The Executive Yuan shall, three months before the beginning of each fiscal year, present to the Legislative Yuan the budgetary bill for the following fiscal year."
+    },
+    {
+      "id": "section-62",
+      "reference": "Article 60",
+      "title": "Article 60",
+      "level": 4,
+      "text": "The Executive Yuan shall, within four months after the end of each fiscal year, present final accounts of revenues and expenditures to the Control Yuan."
+    },
+    {
+      "id": "section-63",
+      "reference": "Article 61",
+      "title": "Article 61",
+      "level": 4,
+      "text": "The organization of the Executive Yuan shall be prescribed by law."
+    },
+    {
+      "id": "section-64",
+      "reference": "Article 62",
+      "title": "Article 62",
+      "level": 4,
+      "text": "The Legislative Yuan shall be the highest legislative organ of the State, to be constituted of members elected by the people. It shall exercise legislative power on behalf of the people."
+    },
+    {
+      "id": "section-65",
+      "reference": "Article 63",
+      "title": "Article 63",
+      "level": 4,
+      "text": "The Legislative Yuan shall have the power to decide by resolution upon statutory or budgetary bills or bills concerning martial law, amnesty, declaration of war, conclusion of peace or treaties, and other important affairs of the State."
+    },
+    {
+      "id": "section-66",
+      "reference": "Article 64",
+      "title": "Article 64",
+      "level": 4,
+      "text": "Members of the Legislative Yuan shall be elected in accordance with the following provisions:\n\n\\1. Those to be elected from the provinces and by the municipalities under the direct jurisdiction of the Executive Yuan shall be five for each province or municipality with a population of not more than 3,000,000, one additional member shall be elected for each additional 1,000,000 in a province or municipality whose population is over 3,000,000;\n\n\\2. Those to be elected from Mongolian Leagues and Banners;\n\n\\3. Those to be elected from Tibet;\n\n\\4. Those to be elected by various racial groups in frontier regions;\n\n\\5. Those to be elected by nationals residing overseas; and\n\n\\6. Those to be elected by occupational groups.\n\nThe election of Members of the Legislative Yuan and the number of those to be elected in accordance with Items 2 to 6 of the preceding paragraph shall be prescribed by law. The number of women to be elected under the various items enumerated in the first paragraph shall be prescribed by law."
+    },
+    {
+      "id": "section-67",
+      "reference": "Article 65",
+      "title": "Article 65",
+      "level": 4,
+      "text": "Members of the Legislative Yuan shall serve a term of three years, and shall be re-eligible. The election of Members of the Legislative Yuan shall be completed within three months prior to the expiration of each term."
+    },
+    {
+      "id": "section-68",
+      "reference": "Article 66",
+      "title": "Article 66",
+      "level": 4,
+      "text": "The Legislative Yuan shall have a President and a Vice President, who shall be elected by and from among its Members."
+    },
+    {
+      "id": "section-69",
+      "reference": "Article 67",
+      "title": "Article 67",
+      "level": 4,
+      "text": "The Legislative Yuan may set up various committees.\n\nSuch committees may invite government officials and private persons concerned to be present at their meetings to answer questions."
+    },
+    {
+      "id": "section-70",
+      "reference": "Article 68",
+      "title": "Article 68",
+      "level": 4,
+      "text": "The Legislative Yuan shall hold two sessions each year, and shall convene of its own accord. The first session shall last from February to the end of May, and the second session from September to the end of December. Whenever necessary, a session may be prolonged."
+    },
+    {
+      "id": "section-71",
+      "reference": "Article 69",
+      "title": "Article 69",
+      "level": 4,
+      "text": "In any of the following circumstances, the Legislative Yuan may hold an extraordinary session:\n\n\\1. At the request of the President of the Republic;\n\n\\2. Upon the request of not less than one-fourth of its Members."
+    },
+    {
+      "id": "section-72",
+      "reference": "Article 70",
+      "title": "Article 70",
+      "level": 4,
+      "text": "The Legislative Yuan shall not make proposals for an increase in the expenditures in the budgetary bill presented by the Executive Yuan."
+    },
+    {
+      "id": "section-73",
+      "reference": "Article 71",
+      "title": "Article 71",
+      "level": 4,
+      "text": "At the meetings of the Legislative Yuan, the Presidents of the various Yuan concerned and the various Ministers and Chairmen of Commissions concerned may be present to give their views."
+    },
+    {
+      "id": "section-74",
+      "reference": "Article 72",
+      "title": "Article 72",
+      "level": 4,
+      "text": "Statutory bills passed by the Legislative Yuan shall be transmitted to the President of the Republic and to the Executive Yuan. The President shall, within ten days after receipt thereof, promulgate them; or he may deal with them in accordance with the provisions of Article 57 of this Constitution."
+    },
+    {
+      "id": "section-75",
+      "reference": "Article 73",
+      "title": "Article 73",
+      "level": 4,
+      "text": "No Member of the Legislative Yuan shall be held responsible outside the Yuan for opinions expressed or votes cast in the Yuan."
+    },
+    {
+      "id": "section-76",
+      "reference": "Article 74",
+      "title": "Article 74",
+      "level": 4,
+      "text": "No Member of the Legislative Yuan shall, except in case of flagrante delicto, be arrested or detained without the permission of the Legislative Yuan."
+    },
+    {
+      "id": "section-77",
+      "reference": "Article 75",
+      "title": "Article 75",
+      "level": 4,
+      "text": "No Member of the Legislative Yuan shall concurrently hold a government post."
+    },
+    {
+      "id": "section-78",
+      "reference": "Article 76",
+      "title": "Article 76",
+      "level": 4,
+      "text": "The organization of the Legislative Yuan shall be prescribed by law."
+    },
+    {
+      "id": "section-79",
+      "reference": "Article 77",
+      "title": "Article 77",
+      "level": 4,
+      "text": "The Judicial Yuan shall be the highest judicial organ of the State and shall have charge of civil, criminal, and administrative cases, and over cases concerning disciplinary measures against public functionaries."
+    },
+    {
+      "id": "section-80",
+      "reference": "Article 78",
+      "title": "Article 78",
+      "level": 4,
+      "text": "The Judicial Yuan shall interpret the Constitution and shall have the power to unify the interpretation of laws and orders."
+    },
+    {
+      "id": "section-81",
+      "reference": "Article 79",
+      "title": "Article 79",
+      "level": 4,
+      "text": "The Judicial Yuan shall have a President and a Vice President, who shall be nominated and, with the consent of the Control Yuan, appointed by the President of the Republic.\n\nThe Judicial Yuan shall have a certain number of Grand Justices to take charge of matters specified in Article 78 of this Constitution, who shall be nominated and, with the consent of the Control Yuan, appointed by the President of the Republic."
+    },
+    {
+      "id": "section-82",
+      "reference": "Article 80",
+      "title": "Article 80",
+      "level": 4,
+      "text": "Judges shall be above partisanship and shall, in accordance with law, hold trials independently, free from any interference."
+    },
+    {
+      "id": "section-83",
+      "reference": "Article 81",
+      "title": "Article 81",
+      "level": 4,
+      "text": "Judges shall hold office for life. No judge shall be removed from office unless he has been found guilty of a criminal offense or subjected to disciplinary measure, or declared to be under interdiction. No judge shall, except in accordance with law, be suspended or transferred or have his salary reduced."
+    },
+    {
+      "id": "section-84",
+      "reference": "Article 82",
+      "title": "Article 82",
+      "level": 4,
+      "text": "The organization of the Judicial Yuan and of the law courts of various grades shall be prescribed by law."
+    },
+    {
+      "id": "section-85",
+      "reference": "Article 83",
+      "title": "Article 83",
+      "level": 4,
+      "text": "The Examination Yuan shall be the highest examination organ of the State and shall have charge of matters relating to examination, employment, registration, service rating, scale of salaries, promotion and transfer, security of tenure, commendation, pecuniary aid in case of death, retirement and old age pension."
+    },
+    {
+      "id": "section-86",
+      "reference": "Article 84",
+      "title": "Article 84",
+      "level": 4,
+      "text": "The Examination Yuan shall have a President and a Vice President and a certain number of Members, all of whom shall be nominated and, with the consent of the Control Yuan, appointed by the President of the Republic."
+    },
+    {
+      "id": "section-87",
+      "reference": "Article 85",
+      "title": "Article 85",
+      "level": 4,
+      "text": "In the selection of public functionaries, a system of open competitive examination shall be put into operation, and examinations shall be held in different areas, with prescribed numbers of persons to be selected according to various provinces and areas. No person shall be appointed to a public office unless he is qualified through examination."
+    },
+    {
+      "id": "section-88",
+      "reference": "Article 86",
+      "title": "Article 86",
+      "level": 4,
+      "text": "The following qualifications shall be determined and registered through examination by the Examination Yuan in accordance with law:\n\n\\1. Qualification for appointment as public functionaries; and\n\n\\2. Qualification for practice in specialized professions or as technicians."
+    },
+    {
+      "id": "section-89",
+      "reference": "Article 87",
+      "title": "Article 87",
+      "level": 4,
+      "text": "The Examination Yuan may, with respect to matters under its charge, present statutory bills to the Legislative Yuan."
+    },
+    {
+      "id": "section-90",
+      "reference": "Article 88",
+      "title": "Article 88",
+      "level": 4,
+      "text": "Members of the Examination Yuan shall be above partisanship and shall independently exercise their functions in accordance with law."
+    },
+    {
+      "id": "section-91",
+      "reference": "Article 89",
+      "title": "Article 89",
+      "level": 4,
+      "text": "The organization of the Examination Yuan shall be prescribed by law."
+    },
+    {
+      "id": "section-92",
+      "reference": "Article 90",
+      "title": "Article 90",
+      "level": 4,
+      "text": "The Control Yuan shall be the highest control organ of the State and shall exercise the powers of consent, impeachment, censure and auditing."
+    },
+    {
+      "id": "section-93",
+      "reference": "Article 91",
+      "title": "Article 91",
+      "level": 4,
+      "text": "The Control Yuan shall be composed of Members who shall be elected by Provincial and Municipal Councils, the local Councils of Mongolia and Tibet, and overseas compatriots. Their numbers shall be determined in accordance with the following provision:\n\n\\1. Five Members from each province;\n\n\\2. Two Members from each municipality under the direct jurisdiction of the Executive Yuan;\n\n\\3. Eight Members from Mongolian Leagues and Banners;\n\n\\4. Eight Members from Tibet; and\n\n\\5. Eight Members from nationals residing overseas."
+    },
+    {
+      "id": "section-94",
+      "reference": "Article 92",
+      "title": "Article 92",
+      "level": 4,
+      "text": "The Control Yuan shall have a President and a Vice President, who shall be elected by and from among its Members."
+    },
+    {
+      "id": "section-95",
+      "reference": "Article 93",
+      "title": "Article 93",
+      "level": 4,
+      "text": "Members of the Control Yuan shall serve a term of six years and shall be re-eligible."
+    },
+    {
+      "id": "section-96",
+      "reference": "Article 94",
+      "title": "Article 94",
+      "level": 4,
+      "text": "When the Control Yuan exercises the power of consent in accordance with this Constitution, it shall do so by resolution of a majority of the Members present at the meeting."
+    },
+    {
+      "id": "section-97",
+      "reference": "Article 95",
+      "title": "Article 95",
+      "level": 4,
+      "text": "The Control Yuan may, in the exercise of its powers of control, request the Executive Yuan and its Ministries and Commissions to submit to it for perusal the original orders issued by them and all other relevant documents."
+    },
+    {
+      "id": "section-98",
+      "reference": "Article 96",
+      "title": "Article 96",
+      "level": 4,
+      "text": "The Control Yuan may, taking into account the work of the Executive Yuan and its various Ministries and Commissions, set up a certain number of committees to investigate their activities with a view to ascertaining whether or not they are guilty of violation of law or neglect of duty."
+    },
+    {
+      "id": "section-99",
+      "reference": "Article 97",
+      "title": "Article 97",
+      "level": 4,
+      "text": "The Control Yuan may, on the basis of the investigations and resolutions of its committees, propose corrective measures and forward them to the Executive Yuan and the Ministries and Commissions concerned, directing their attention to effecting improvements.\n\nWhen the Control Yuan deems a public functionary in the Central Government or in a local government guilty of neglect of duty or violation of law, it may propose corrective measures or institute an impeachment. If it involves a criminal offense, the case shall be turned over to a law court."
+    },
+    {
+      "id": "section-100",
+      "reference": "Article 98",
+      "title": "Article 98",
+      "level": 4,
+      "text": "Impeachment by the Control Yuan of a public functionary in the Central Government or in a local government shall be instituted upon the proposal of one or more than one Member of the Control Yuan and the decision, after due consideration, by a committee composed of not less than nine Members."
+    },
+    {
+      "id": "section-101",
+      "reference": "Article 99",
+      "title": "Article 99",
+      "level": 4,
+      "text": "In case of impeachment by the Control Yuan of the personnel of the Judicial Yuan or of the Examination Yuan for neglect of duty or violation of law, the provisions of Articles 95, 97 and 98 of this Constitution shall be applicable."
+    },
+    {
+      "id": "section-102",
+      "reference": "Article 100",
+      "title": "Article 100",
+      "level": 4,
+      "text": "Impeachment by the Control Yuan of the President or the Vice President of the Republic shall be instituted upon the proposal of not less than one-fourth of the whole body of Members of the Control Yuan, and the resolution, after due consideration, by the majority of the whole body of Members of the Control Yuan, and the same shall be presented to the National Assembly."
+    },
+    {
+      "id": "section-103",
+      "reference": "Article 101",
+      "title": "Article 101",
+      "level": 4,
+      "text": "No Member of the Control Yuan shall be held responsible outside the Yuan for opinions expressed or votes cast in the Yuan."
+    },
+    {
+      "id": "section-104",
+      "reference": "Article 102",
+      "title": "Article 102",
+      "level": 4,
+      "text": "No Member of the Control Yuan shall, except in case of flagrante delicto, be arrested or detained without the permission of the Control Yuan."
+    },
+    {
+      "id": "section-105",
+      "reference": "Article 103",
+      "title": "Article 103",
+      "level": 4,
+      "text": "No Member of the Control Yuan shall concurrently hold a public office or engage in any profession."
+    },
+    {
+      "id": "section-106",
+      "reference": "Article 104",
+      "title": "Article 104",
+      "level": 4,
+      "text": "In the Control Yuan, there shall be an Auditor General who shall be nominated and, with the consent of the Legislative Yuan, appointed by the President of the Republic."
+    },
+    {
+      "id": "section-107",
+      "reference": "Article 105",
+      "title": "Article 105",
+      "level": 4,
+      "text": "The Auditor General shall, within three months after presentation by the Executive Yuan of the final accounts of revenues and expenditures, complete the auditing thereof in accordance with law, and submit an auditing report to the Legislative Yuan."
+    },
+    {
+      "id": "section-108",
+      "reference": "Article 106",
+      "title": "Article 106",
+      "level": 4,
+      "text": "The organization of the Control Yuan shall be prescribed by law."
+    },
+    {
+      "id": "section-109",
+      "reference": "Article 107",
+      "title": "Article 107",
+      "level": 4,
+      "text": "In the following matters, the Central Government shall have the power of legislation and administration:\n\n\\1. Foreign affairs;\n\n\\2. National defense and military affairs concerning national defense;\n\n\\3. Nationality law and criminal, civil and commercial law;\n\n\\4. Judicial system;\n\n\\5. Aviation, national highways, state-owned railways, navigation, postal and telegraph service;\n\n\\6. Central Government finance and national revenues;\n\n\\7. Demarcation of national, provincial and hsien revenues;\n\n\\8. State-operated economic enterprises;\n\n\\9. Currency system and state banks;\n\n\\10. Weights and measures;\n\n\\11. Foreign trade policies;\n\n\\12. Financial and economic matters affecting foreigners or foreign countries; and\n\n\\13. Other matters relating to the Central Government as provided by this Constitution."
+    },
+    {
+      "id": "section-110",
+      "reference": "Article 108",
+      "title": "Article 108",
+      "level": 4,
+      "text": "In the following matters, the Central Government shall have the power of legislation and administration, but the Central Government may delegate the power of administration to the provincial and hsien governments:\n\n\\1. General principles of provincial and hsien self-government;\n\n\\2. Division of administrative areas;\n\n\\3. Forestry, industry, mining and commerce;\n\n\\4. Educational system;\n\n\\5. Banking and exchange system;\n\n\\6. Shipping and deep-sea fishery;\n\n\\7. Public utilities;\n\n\\8. Cooperative enterprises;\n\n\\9. Water and land communication and transportation covering two or more provinces;\n\n\\10. Water conservancy, waterways, agriculture and pastoral enterprises covering two or more provinces;\n\n\\11. Registration, employment, supervision, and security of tenure of officials in Central and local governments;\n\n\\12. Land legislation;\n\n\\13. Labor legislation and other social legislation;\n\n\\14. Eminent domain;\n\n\\15. Census-taking and compilation of population statistics for the whole country;\n\n\\16. Immigration and land reclamation;\n\n\\17. Police system;\n\n\\18. Public health;\n\n\\19. Relief, pecuniary aid in case of death and aid in case of unemployment; and\n\n\\20. Preservation of ancient books and articles and sites of cultural value.\n\nWith respect to the various items enumerated in the preceding paragraph, the provinces may enact separate rules and regulations, provided these are not in conflict with national laws."
+    },
+    {
+      "id": "section-111",
+      "reference": "Article 109",
+      "title": "Article 109",
+      "level": 4,
+      "text": "In the following matters, the provinces shall have the power of legislation and administration, but the provinces may delegate the power of administration to the hsien;\n\n\\1. Provincial education, public health, industries and communications;\n\n\\2. Management and disposal of provincial property;\n\n\\3. Administration of municipalities under provincial jurisdiction;\n\n\\4. Province-operated enterprises;\n\n\\5. Provincial cooperative enterprises;\n\n\\6. Provincial agriculture, forestry, water conservancy, fishery, animal husbandry and public works;\n\n\\7. Provincial finance and revenues;\n\n\\8. Provincial debts;\n\n\\9. Provincial banks;\n\n\\10. Provincial police administration;\n\n\\11. Provincial charitable and public welfare works; and\n\n\\12. Other matters delegated to the provinces in accordance with national laws.\n\nExcept as otherwise provided by law, any of the matters enumerated in the various items of the preceding paragraph, in so far as it covers two or more provinces, may be undertaken jointly by the provinces concerned.\n\nWhen any province, in undertaking matters listed in any of the items of the first paragraph, finds its funds insufficient, it may, by resolution of the Legislative Yuan, obtain subsidies from the National Treasury."
+    },
+    {
+      "id": "section-112",
+      "reference": "Article 110",
+      "title": "Article 110",
+      "level": 4,
+      "text": "In the following matters, the hsien shall have the power of legislation and administration:\n\n\\1. Hsien education, public health, industries and communications;\n\n\\2. Management and disposal of hsien property;\n\n\\3. Hsien-operated enterprises;\n\n\\4. Hsien cooperative enterprises;\n\n\\5. Hsien agriculture and forestry, water conservancy, fishery, animal husbandry and public works;\n\n\\6. Hsien finance and revenues;\n\n\\7. Hsien debts;\n\n\\8. Hsien banks;\n\n\\9. Administration of hsien police and defense;\n\n\\10. Hsien charitable and public welfare works; and\n\n\\11. Other matters delegated to the hsien in accordance with national laws and provincial Self-Government Regulations.\n\nExcept as otherwise provided by law, any of the matters enumerated in the various items of the preceding paragraph, in so far as it covers two or more hsien, may be undertaken jointly by the hsien concerned."
+    },
+    {
+      "id": "section-113",
+      "reference": "Article 111",
+      "title": "Article 111",
+      "level": 4,
+      "text": "Any matter not enumerated in Articles 107, 108, 109 and 110 shall fall within the jurisdiction of the Central Government, if it is national in nature; of the province, if it is provincial in nature; and of the hsien, if it concerns the hsien. In case of dispute, it shall be settled by the Legislative Yuan."
+    },
+    {
+      "id": "section-114",
+      "reference": "Article 112",
+      "title": "Article 112",
+      "level": 4,
+      "text": "A province may convoke a provincial assembly to enact, in accordance with the General Principles of Provincial and Hsien Self-Government, regulations, provided the said regulations are not in conflict with the Constitution.\n\nThe organization of the provincial assembly and the election of the delegates shall be prescribed by law."
+    },
+    {
+      "id": "section-115",
+      "reference": "Article 113",
+      "title": "Article 113",
+      "level": 4,
+      "text": "The Provincial Self-Government Regulations shall include the following provisions:\n\n\\1. In the province, there shall be a provincial council. Members of the provincial council shall be elected by the people of the province.\n\n\\2. In the province, there shall be a provincial government with a provincial governor who shall be elected by the people of the province.\n\n\\3. Relationship between the province and the hsien. The legislative power of the province shall be exercised by the Provincial Council."
+    },
+    {
+      "id": "section-116",
+      "reference": "Article 114",
+      "title": "Article 114",
+      "level": 4,
+      "text": "The Provincial Self-Government Regulations shall, after enactment, be forthwith submitted to the Judicial Yuan. The Judicial Yuan, if it deems any part thereof unconstitutional, shall declare null and void the articles repugnant to the Constitution."
+    },
+    {
+      "id": "section-117",
+      "reference": "Article 115",
+      "title": "Article 115",
+      "level": 4,
+      "text": "If, during the enforcement of the Provincial Self-Government Regulations, there should arise any serious obstacle in the application of any of the articles contained therein, the Judicial Yuan shall first summon the various parties concerned to present their views; and thereupon the Presidents of the Executive Yuan, Legislative Yuan, Judicial Yuan, Examination Yuan and Control Yuan shall form a Committee, with the President of the Judicial Yuan as Chairman, to propose a formula for solution."
+    },
+    {
+      "id": "section-118",
+      "reference": "Article 116",
+      "title": "Article 116",
+      "level": 4,
+      "text": "Provincial rules and regulations that are in conflict with national laws shall be null and void."
+    },
+    {
+      "id": "section-119",
+      "reference": "Article 117",
+      "title": "Article 117",
+      "level": 4,
+      "text": "When doubt arises as to whether or not there is a conflict between provincial rules or regulations and national laws, interpretation thereon shall be made by the Judicial Yuan."
+    },
+    {
+      "id": "section-120",
+      "reference": "Article 118",
+      "title": "Article 118",
+      "level": 4,
+      "text": "The self-government of municipalities under the direct jurisdiction of the Executive Yuan shall be prescribed by law."
+    },
+    {
+      "id": "section-121",
+      "reference": "Article 119",
+      "title": "Article 119",
+      "level": 4,
+      "text": "The local self-government system of the Mongolian Leagues and Banners shall be prescribed by law."
+    },
+    {
+      "id": "section-122",
+      "reference": "Article 120",
+      "title": "Article 120",
+      "level": 4,
+      "text": "The self-government system of Tibet shall be safeguarded."
+    },
+    {
+      "id": "section-123",
+      "reference": "Article 121",
+      "title": "Article 121",
+      "level": 4,
+      "text": "The hsien shall enforce hsien self-government."
+    },
+    {
+      "id": "section-124",
+      "reference": "Article 122",
+      "title": "Article 122",
+      "level": 4,
+      "text": "A hsien may convoke a hsien assembly to enact, in accordance with the General Principles of Provincial and Hsien Self-Government, hsien self-government regulations, provided the said regulations are not in conflict with the Constitution or with provincial self-government regulations."
+    },
+    {
+      "id": "section-125",
+      "reference": "Article 123",
+      "title": "Article 123",
+      "level": 4,
+      "text": "The people of the hsien shall, in accordance with law, exercise the rights of initiative and referendum in matters within the sphere of hsien self-government, and shall, in accordance with law, exercise the rights of election and recall of the magistrate and other hsien self-government officials."
+    },
+    {
+      "id": "section-126",
+      "reference": "Article 124",
+      "title": "Article 124",
+      "level": 4,
+      "text": "In the hsien, there shall be a hsien council. Members of the hsien council shall be elected by the people of the hsien.\n\nThe legislative power of the hsien shall be exercised by the hsien council."
+    },
+    {
+      "id": "section-127",
+      "reference": "Article 125",
+      "title": "Article 125",
+      "level": 4,
+      "text": "Hsien rules and regulations that are in conflict with national laws, or with provincial rules and regulations, shall be null and void."
+    },
+    {
+      "id": "section-128",
+      "reference": "Article 126",
+      "title": "Article 126",
+      "level": 4,
+      "text": "In the hsien, there shall be a hsien government with a hsien magistrate who shall be elected by the people of the hsien."
+    },
+    {
+      "id": "section-129",
+      "reference": "Article 127",
+      "title": "Article 127",
+      "level": 4,
+      "text": "The hsien magistrate shall have charge of hsien self-government and shall administer matters delegated to the hsien by the central or provincial government."
+    },
+    {
+      "id": "section-130",
+      "reference": "Article 128",
+      "title": "Article 128",
+      "level": 4,
+      "text": "The provisions governing the hsien shall apply mutatis mutandis to the municipality."
+    },
+    {
+      "id": "section-131",
+      "reference": "Article 129",
+      "title": "Article 129",
+      "level": 4,
+      "text": "The various kinds of elections prescribed in this Constitution, except as otherwise provided by this Constitution, shall be by universal, equal, and direct suffrage and by secret ballot."
+    },
+    {
+      "id": "section-132",
+      "reference": "Article 130",
+      "title": "Article 130",
+      "level": 4,
+      "text": "Any citizen of the Republic of China who has attained the age of 20 years shall have the right of election in accordance with law. Except as otherwise provided by this Constitution or by law, any citizen who has attained the age of 23 years shall have the right of being elected in accordance with law."
+    },
+    {
+      "id": "section-133",
+      "reference": "Article 131",
+      "title": "Article 131",
+      "level": 4,
+      "text": "All candidates in the various kinds of elections prescribed in this Constitution shall openly campaign for their election."
+    },
+    {
+      "id": "section-134",
+      "reference": "Article 132",
+      "title": "Article 132",
+      "level": 4,
+      "text": "Intimidation or inducement shall be strictly forbidden in elections. Suits arising in connection with elections shall be tried by the courts."
+    },
+    {
+      "id": "section-135",
+      "reference": "Article 133",
+      "title": "Article 133",
+      "level": 4,
+      "text": "A person elected may, in accordance with law, be recalled by his constituency."
+    },
+    {
+      "id": "section-136",
+      "reference": "Article 134",
+      "title": "Article 134",
+      "level": 4,
+      "text": "In the various kinds of elections, the number of women to be elected shall be fixed, and measures pertaining thereto shall be prescribed by law."
+    },
+    {
+      "id": "section-137",
+      "reference": "Article 135",
+      "title": "Article 135",
+      "level": 4,
+      "text": "The number of delegates to the National Assembly and the manner of their election from people in interior areas, who have their own conditions of living and habits, shall be prescribed by law."
+    },
+    {
+      "id": "section-138",
+      "reference": "Article 136",
+      "title": "Article 136",
+      "level": 4,
+      "text": "The exercise of the rights of initiative and referendum shall be prescribed by law."
+    },
+    {
+      "id": "section-139",
+      "reference": "Article 137",
+      "title": "Article 137",
+      "level": 4,
+      "text": "The national defense of the Republic of China shall have as its objective the safeguarding of national security and the preservation of world peace.\n\nThe organization of national defense shall be prescribed by law."
+    },
+    {
+      "id": "section-140",
+      "reference": "Article 138",
+      "title": "Article 138",
+      "level": 4,
+      "text": "The land, sea and air forces of the whole country shall be above personal, regional, or party affiliations, shall be loyal to the state, and shall protect the people."
+    },
+    {
+      "id": "section-141",
+      "reference": "Article 139",
+      "title": "Article 139",
+      "level": 4,
+      "text": "No political party and no individual shall make use of armed forces as an instrument in a struggle for political powers."
+    },
+    {
+      "id": "section-142",
+      "reference": "Article 140",
+      "title": "Article 140",
+      "level": 4,
+      "text": "No military man in active service may concurrently hold a civil office."
+    },
+    {
+      "id": "section-143",
+      "reference": "Article 141",
+      "title": "Article 141",
+      "level": 4,
+      "text": "The foreign policy of the Republic of China shall, in a spirit of independence and initiative and on the basis of the principles of equality and reciprocity, cultivate good-neighborliness with other nations, and respect treaties and the Charter of the United Nations, in order to protect the rights and interests of overseas compatriots, promote international cooperation, advance international justice and ensure world peace."
+    },
+    {
+      "id": "section-144",
+      "reference": "Article 142",
+      "title": "Article 142",
+      "level": 4,
+      "text": "National economy shall be based on the Principle of the People’s Livelihood and shall seek to effect equalization of land ownership and restriction of private capital in order to attain a well-balanced sufficiency in national wealth and people’s livelihood."
+    },
+    {
+      "id": "section-145",
+      "reference": "Article 143",
+      "title": "Article 143",
+      "level": 4,
+      "text": "All land within the territory of the Republic of China shall belong to the whole body of citizens. Private ownership of land, acquired by the people in accordance with law, shall be protected and restricted by law. Privately-owned land shall be liable to taxation according to its value, and the Government may buy such land according to its value.\n\nMineral deposits which are embedded in the land, and natural power which may, for economic purposes, be utilized for the public benefit shall belong to the State, regardless of the fact that private individuals may have acquired ownership over such land.\n\nIf the value of a piece of land has increased, not through the exertion of labor or the employment of capital, the State shall levy thereon an increment tax, the proceeds of which shall be enjoyed by the people in common.\n\nIn the distribution and readjustment of land, the State shall in principle assist self-farming land-owners and persons who make use of the land by themselves, and shall also regulate their appropriate areas of operation."
+    },
+    {
+      "id": "section-146",
+      "reference": "Article 144",
+      "title": "Article 144",
+      "level": 4,
+      "text": "Public utilities and other enterprises of a monopolistic nature shall, in principle, be under public operation. In cases permitted by law, they may be operated by private citizens."
+    },
+    {
+      "id": "section-147",
+      "reference": "Article 145",
+      "title": "Article 145",
+      "level": 4,
+      "text": "With respect to private wealth and privately-operated enterprises, the State shall restrict them by law if they are deemed detrimental to a balanced development of national wealth and people’s livelihood.\n\nCooperative enterprises shall receive encouragement and assistance from the State.\n\nPrivate citizens’ productive enterprises and foreign trade shall receive encouragement, guidance and protection from the State."
+    },
+    {
+      "id": "section-148",
+      "reference": "Article 146",
+      "title": "Article 146",
+      "level": 4,
+      "text": "The State shall, by the use of scientific techniques, develop water conservancy, increase the productivity of land, improve agricultural conditions, plan for the utilization of land, develop agricultural resources and hasten the industrialization of agriculture."
+    },
+    {
+      "id": "section-149",
+      "reference": "Article 147",
+      "title": "Article 147",
+      "level": 4,
+      "text": "The Central Government, in order to attain balanced economic development among the provinces, shall give appropriate aid to poor or unproductive provinces.\n\nThe provinces, in order to attain balanced economic development among the hsien, shall give appropriate aid to poor or unproductive hsien."
+    },
+    {
+      "id": "section-150",
+      "reference": "Article 148",
+      "title": "Article 148",
+      "level": 4,
+      "text": "Within the territory of the Republic of China, all goods shall be permitted to move freely from place to place."
+    },
+    {
+      "id": "section-151",
+      "reference": "Article 149",
+      "title": "Article 149",
+      "level": 4,
+      "text": "Financial institutions shall, in accordance with law, be subject to State control."
+    },
+    {
+      "id": "section-152",
+      "reference": "Article 150",
+      "title": "Article 150",
+      "level": 4,
+      "text": "The State shall extensively establish financial institutions for the common people, with a view to relieving unemployment."
+    },
+    {
+      "id": "section-153",
+      "reference": "Article 151",
+      "title": "Article 151",
+      "level": 4,
+      "text": "With respect to overseas compatriots, the State shall foster and protect the development of their economic enterprises."
+    },
+    {
+      "id": "section-154",
+      "reference": "Article 152",
+      "title": "Article 152",
+      "level": 4,
+      "text": "The State shall provide suitable opportunity for work to people who are able to work."
+    },
+    {
+      "id": "section-155",
+      "reference": "Article 153",
+      "title": "Article 153",
+      "level": 4,
+      "text": "The State, in order to improve the livelihood of laborers and farmers and to improve their productive skill, shall enact laws and carry out policies for their protection.\n\nWomen and children engaged in labor shall, according to their age and physical condition, be accorded special protection."
+    },
+    {
+      "id": "section-156",
+      "reference": "Article 154",
+      "title": "Article 154",
+      "level": 4,
+      "text": "Capital and labor shall, in accordance with the principle of harmony and cooperation, promote productive enterprises. Conciliation and arbitration of disputes between capital and labor shall be prescribed by law."
+    },
+    {
+      "id": "section-157",
+      "reference": "Article 155",
+      "title": "Article 155",
+      "level": 4,
+      "text": "The State, in order to promote social welfare, shall establish a social insurance system. To the aged and the infirm who are unable to earn a living, and to victims of unusual calamities, the State shall give appropriate assistance and relief."
+    },
+    {
+      "id": "section-158",
+      "reference": "Article 156",
+      "title": "Article 156",
+      "level": 4,
+      "text": "The State, in order to consolidate the foundation of national existence and development, shall protect motherhood and carry out the policy of promoting the welfare of women and children."
+    },
+    {
+      "id": "section-159",
+      "reference": "Article 157",
+      "title": "Article 157",
+      "level": 4,
+      "text": "The State, in order to improve national health, shall establish extensive services for sanitation and health protection, and a system of public medical service."
+    },
+    {
+      "id": "section-160",
+      "reference": "Article 158",
+      "title": "Article 158",
+      "level": 4,
+      "text": "Education and culture shall aim at the development among the citizens of the national spirit, the spirit of self-government, national morality, good physique, scientific knowledge, and the ability to earn a living."
+    },
+    {
+      "id": "section-161",
+      "reference": "Article 159",
+      "title": "Article 159",
+      "level": 4,
+      "text": "All citizens shall have equal opportunity to receive an education."
+    },
+    {
+      "id": "section-162",
+      "reference": "Article 160",
+      "title": "Article 160",
+      "level": 4,
+      "text": "All children of school age from six to 12 years shall receive free primary education. Those from poor families shall be supplied with books by the Government.\n\nAll citizens above school age who have not received primary education shall receive supplementary education free of charge and shall also be supplied with books by the Government."
+    },
+    {
+      "id": "section-163",
+      "reference": "Article 161",
+      "title": "Article 161",
+      "level": 4,
+      "text": "The national, provincial, and local governments shall extensively establish scholarships to assist students of good scholastic standing and exemplary conduct who lack the means to continue their school education."
+    },
+    {
+      "id": "section-164",
+      "reference": "Article 162",
+      "title": "Article 162",
+      "level": 4,
+      "text": "All public and private educational and cultural institutions in the country shall, in accordance with law, be subject to State supervision."
+    },
+    {
+      "id": "section-165",
+      "reference": "Article 163",
+      "title": "Article 163",
+      "level": 4,
+      "text": "The State shall pay due attention to the balanced development of education in different regions, and shall promote social education in order to raise the cultural standard of the citizens in general. Grants from the National Treasury shall be made to frontier regions and economically poor areas to help them meet their educational and cultural expenses. The Central Government may either itself undertake the more important educational and cultural enterprises in such regions or give them financial assistance."
+    },
+    {
+      "id": "section-166",
+      "reference": "Article 164",
+      "title": "Article 164",
+      "level": 4,
+      "text": "Expenditures of educational programs, scientific studies and cultural services shall not be, in respect of the Central Government, less than 15 percent of the total national budget; in respect of each province, less than 25 percent of the total provincial budgets; and in respect of each municipality or hsien, less than 35 percent of the total municipal or hsien budget. Educational and cultural foundations established in accordance with law shall, together with their property, be protected."
+    },
+    {
+      "id": "section-167",
+      "reference": "Article 165",
+      "title": "Article 165",
+      "level": 4,
+      "text": "The State shall safeguard the livelihood of those who work in the fields of education, sciences and arts, and shall, in accordance with the development of national economy, increase their remuneration from time to time."
+    },
+    {
+      "id": "section-168",
+      "reference": "Article 166",
+      "title": "Article 166",
+      "level": 4,
+      "text": "The State shall encourage scientific discoveries and inventions, and shall protect ancient sites and articles of historical, cultural or artistic value."
+    },
+    {
+      "id": "section-169",
+      "reference": "Article 167",
+      "title": "Article 167",
+      "level": 4,
+      "text": "The State shall give encouragement or subsidies to the following enterprises or individuals:\n\n\\1. Educational enterprises in the country which have been operated with good record by private individuals;\n\n\\2. Educational enterprises which have been operated with good record by overseas compatriots;\n\n\\3. persons who have made discoveries or inventions in the fields of learning and technology; and\n\n\\4. Persons who have rendered long and meritorious services in the field of education."
+    },
+    {
+      "id": "section-170",
+      "reference": "Article 168",
+      "title": "Article 168",
+      "level": 4,
+      "text": "The State shall accord to the various racial groups in the frontier regions legal protection of their status and shall give them special assistance in their local self-government undertakings."
+    },
+    {
+      "id": "section-171",
+      "reference": "Article 169",
+      "title": "Article 169",
+      "level": 4,
+      "text": "The State shall, in a positive manner, undertake and foster the development of education, culture, communications, water conservancy, public health, and other economic and social enterprises of the various racial groups in the frontier regions. With respect to the utilization of land, the State shall, after taking into account the climatic conditions, the nature of the soil and the life and habits of the people, adopt measures to protect the land and to assist in its development."
+    },
+    {
+      "id": "section-172",
+      "reference": "Article 170",
+      "title": "Article 170",
+      "level": 4,
+      "text": "The term “law,” as used in this Constitution, shall denote any legislative bill that shall have been passed by the Legislative Yuan and promulgated by the President of the Republic."
+    },
+    {
+      "id": "section-173",
+      "reference": "Article 171",
+      "title": "Article 171",
+      "level": 4,
+      "text": "Laws that are in conflict with the Constitution shall be null and void.\n\nWhen doubt arises as to whether or not a law is in conflict with the Constitution, interpretation thereon shall be made by the Judicial Yuan."
+    },
+    {
+      "id": "section-174",
+      "reference": "Article 172",
+      "title": "Article 172",
+      "level": 4,
+      "text": "Ordinances that are in conflict with the Constitution or with laws shall be null and void."
+    },
+    {
+      "id": "section-175",
+      "reference": "Article 173",
+      "title": "Article 173",
+      "level": 4,
+      "text": "The Constitution shall be interpreted by the Judicial Yuan."
+    },
+    {
+      "id": "section-176",
+      "reference": "Article 174",
+      "title": "Article 174",
+      "level": 4,
+      "text": "Amendments to the Constitution shall be made in accordance with one of the following procedures:\n\n\\1. Upon the proposal of one-fifth of the total number of the delegates to the National Assembly and by a resolution of three-fourths of the delegates present at a meeting having a quorum of two-thirds of the entire Assembly, the Constitution may be amended.\n\n\\2. Upon the proposal of one-fourth of the Members of the Legislative Yuan and by a resolution of three-fourths of the Members present at a meeting having a quorum of three-fourths of the Members of the Yuan, an amendment may be drawn up and submitted to the National Assembly by way of referendum. Such a proposed amendment to the Constitution shall be publicly published half a year before the National Assembly convenes."
+    },
+    {
+      "id": "section-177",
+      "reference": "Article 175",
+      "title": "Article 175",
+      "level": 4,
+      "text": "Whenever necessary, enforcement procedures in regard to any matters prescribed in this Constitution shall be separately provided by law.\n\nThe preparatory procedures for the enforcement of this Constitution shall be decided upon by the same National Assembly which shall have adopted this Constitution."
+    },
+    {
+      "id": "section-178",
+      "reference": "History",
+      "title": "History",
+      "level": 2,
+      "text": "1.Adopted on December 25, 1946, by the National Assembly convened in Nanking;\n\nPromulgated by the National Government on January 1, 1947, and put into effect on December 25, 1947."
+    }
+  ]
+}

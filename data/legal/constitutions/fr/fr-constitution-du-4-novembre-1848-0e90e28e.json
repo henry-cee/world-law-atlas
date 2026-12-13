@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "countryCode": "FR",
+  "documentId": "fr-constitution-du-4-novembre-1848-0e90e28e",
+  "title": "Constitution du 4 novembre 1848",
+  "originalLanguage": "fr",
+  "sections": [
+    {
+      "id": "section-1",
+      "reference": "Article 2",
+      "title": "Article 2",
+      "level": 3,
+      "text": "Nul ne peut être arrêté ou détenu que suivant les prescriptions de la loi."
+    },
+    {
+      "id": "section-2",
+      "reference": "Article 3",
+      "title": "Article 3",
+      "level": 3,
+      "text": "La demeure de toute personne habitant le territoire français est inviolable ; il n'est permis d'y pénétrer que selon les formes et dans les cas prévus par la loi ."
+    },
+    {
+      "id": "section-3",
+      "reference": "Article 4",
+      "title": "Article 4",
+      "level": 3,
+      "text": "Nul ne sera distrait de ses juges naturels. Il ne pourra être créé de commissions et de tribunaux extraordinaires à quelque titre et sous quelque dénomination que ce soit."
+    },
+    {
+      "id": "section-4",
+      "reference": "Article 5",
+      "title": "Article 5",
+      "level": 3,
+      "text": "La peine de mort est abolie en matière politique."
+    },
+    {
+      "id": "section-5",
+      "reference": "Article 6",
+      "title": "Article 6",
+      "level": 3,
+      "text": "L'esclavage ne peut exister sur aucune terre française."
+    },
+    {
+      "id": "section-6",
+      "reference": "Article 7",
+      "title": "Article 7",
+      "level": 3,
+      "text": "Chacun professe librement sa religion et reçoit de l'Etat, pour l'exercice de son culte, une égale protection."
+    },
+    {
+      "id": "section-7",
+      "reference": "Article 16",
+      "title": "Article 16",
+      "level": 3,
+      "text": "Aucun impôt ne peut être établi ni perçu qu'en vertu de la loi."
+    },
+    {
+      "id": "section-8",
+      "reference": "Article 17",
+      "title": "Article 17",
+      "level": 3,
+      "text": "L'impôt direct n'est consenti que pour un an.\\\nLes impositions indirectes peuvent être consenties pour plusieurs années."
+    },
+    {
+      "id": "section-9",
+      "reference": "Article 81",
+      "title": "Article 81",
+      "level": 3,
+      "text": "La justice est rendue gratuitement au nom du Peuple français.\\\nLes débats sont publics, à moins que la publicité ne soit dangereuse pour l'ordre ou les moeurs ; et, dans ce cas, le tribunal le déclare par un jugement."
+    }
+  ]
+}
