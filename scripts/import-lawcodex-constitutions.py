@@ -37,7 +37,17 @@ PATH_HINT = re.compile(
     r"konstitutsia|constitucion|constituicao|costituzione|fundamental[-_ ]law)",
     re.I,
 )
-NONCOMMERCIAL = re.compile(r"\bnon[- ]commercial(?:e)?\b|\bno\s+comercial\b|\buso\s+no\s+comercial\b|\buso\s+n[aã]o\s+comercial\b|\bCC\s*BY\s*[- ]?NC\b|\bNC\s*4\.0\b", re.I)
+CC_NONCOMMERCIAL = re.compile(r"\bCC\s*BY\s*[- ]?NC\b|\bNC\s*4\.0\b", re.I)
+NONCOMMERCIAL = re.compile(r"\bnon[- ]commercial(?:e)?\b|\bno\s+comercial\b|\buso\s+no\s+comercial\b|\buso\s+n[aã]o\s+comercial\b", re.I)
+COMMERCIAL_AND_NONCOMMERCIAL = re.compile(
+    r"\b(?:both\s+)?commercial\s+and\s+non[- ]commercial\b|"
+    r"\bnon[- ]commercial\s+and\s+commercial\b|"
+    r"\bfines\s+comerciales\s+y\s+no\s+comerciales\b|"
+    r"\buso\s+comercial\s+y\s+no\s+comercial\b|"
+    r"\buso\s+comercial\s+e\s+n[aã]o\s+comercial\b|"
+    r"\bcommercial\s+et\s+non[- ]commerciale\b",
+    re.I,
+)
 ALLOW_PHRASES = [
     "not protected by copyright",
     "not subject to copyright",
@@ -46,6 +56,13 @@ ALLOW_PHRASES = [
     "public domain",
     "in the public domain",
     "no copyright in",
+    "commercial and non-commercial purposes",
+    "both commercial and non-commercial uses are permitted",
+    "commercial and non-commercial purposes are permitted",
+    "commercial and non-commercial use",
+    "fines comerciales y no comerciales",
+    "uso comercial y no comercial",
+    "uso comercial e não comercial",
     "does not infringe copyright",
     "no copyright shall subsist",
     "no copyright subsists",
@@ -160,7 +177,9 @@ def rights_section(readme: str) -> str:
 def reuse_permission(readme: str) -> tuple[str | None, str]:
     section = rights_section(readme)
     probe = " ".join(section.lower().split())
-    if not section or NONCOMMERCIAL.search(section):
+    if not section or CC_NONCOMMERCIAL.search(probe):
+        return None, section[:1400]
+    if NONCOMMERCIAL.search(probe) and not COMMERCIAL_AND_NONCOMMERCIAL.search(probe):
         return None, section[:1400]
     if any(phrase in probe for phrase in ("cc0", "cc by 4.0", "cc-by-4.0", "cc by 3.0", "cc-by-3.0", "open government licence", "open government license")):
         return "open-license", section[:1400]
