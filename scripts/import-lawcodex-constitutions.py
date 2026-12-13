@@ -324,7 +324,7 @@ def parse_one_repo(repo: dict, valid_codes: set[str], report: dict, catalog_by_c
             except Exception:
                 pass
         if write_new_text:
-            file_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+            file_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
         source_url = str(meta.get("source") or "")
         if not source_url.startswith("https://"):
