@@ -45,5 +45,7 @@ jobs:
             echo "No new constitutional texts to import."
           else
             git commit -m "Import reusable LawCodex Constitution texts [skip place refresh]"
+            git fetch origin main
+            git rebase origin/main
             git push
           fi
