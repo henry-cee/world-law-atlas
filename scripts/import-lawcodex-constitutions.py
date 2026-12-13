@@ -264,7 +264,12 @@ def parse_one_repo(repo: dict, valid_codes: set[str], report: dict, catalog_by_c
 
     # Some repositories describe folders but omit exact Markdown paths.
     if not candidates:
-        tree = get_json(f"{API}/repos/LawCodex/{name}/git/trees/{urllib.parse.quote(branch, safe='')}?recursive=1")
+        branch_info = get_json(f"{API}/repos/LawCodex/{name}/branches/{urllib.parse.quote(branch, safe='')}")
+        tree_sha = (((branch_info or {}).get("commit") or {}).get("commit") or {}).get("tree", {}).get("sha")
+        if not tree_sha:
+            report["skippedRepositories"].append({"countryCode": code, "repository": f"LawCodex/{name}", "reason": "README did not name a Constitution file and branch tree SHA was unavailable."})
+            return
+        tree = get_json(f"{API}/repos/LawCodex/{name}/git/trees/{tree_sha}?recursive=1")
         if not isinstance(tree, dict):
             report["skippedRepositories"].append({"countryCode": code, "repository": f"LawCodex/{name}", "reason": "README did not name a Constitution file and repository tree was unavailable."})
             return
