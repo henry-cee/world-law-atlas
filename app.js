@@ -689,6 +689,17 @@ function safeLegalUrl(value){
 function constitutionCatalogEntry(c){
   return (S.constitutionCatalog?.entries||[]).find(item=>String(item.countryCode||"").toUpperCase()===String(c?.alpha2||"").toUpperCase())||null;
 }
+function countryConstitutionSummary(c){
+  const entry=constitutionCatalogEntry(c);
+  const docs=(entry?.documents||[]).filter(doc=>doc&&safeConstitutionPath(doc.localTextPath));
+  const verified=docs.filter(doc=>doc.verificationStatus==="verified").length;
+  if(!docs.length)return notice("The Constitution text has not yet been imported into World Law Atlas for this country. This is a collection gap, not evidence that no Constitution exists.","Constitution not yet stored");
+  const pending=docs.length-verified;
+  const status=verified
+    ? verified+" verified local Constitution document"+(verified===1?"":"s")+(pending?", with "+pending+" additional candidate text"+(pending===1?"":"s"):"")+"."
+    : docs.length+" local Constitution text candidate"+(docs.length===1?" is":"s are")+" stored inside World Law Atlas. Official currency and consolidation review is still pending.";
+  return notice(status+" Open National Constitution to read the stored text inside the Atlas.","Local constitutional texts");
+}
 function safeConstitutionPath(value){
   const path=String(value||"");
   return /^\.\/data\/legal\/constitutions\/[A-Za-z0-9._/-]+\.json$/.test(path)&&!path.includes("..");
@@ -796,7 +807,7 @@ function renderLocation(){
       '<div id="foreignBoundaryLevels"></div>'+
       '<div id="foreignCSCLocations"></div>'+
       '<div id="foreignCountryPlaces"></div>'+
-      notice("Constitutional documents and national legislation have not yet been imported and verified.","Legal documents not loaded");
+      countryConstitutionSummary(c)+notice("National laws and regulations are a separate collection phase and are not yet fully populated.","National legislation not loaded");
   } else if(p.type==="state" && c.alpha2!=="NG"){
     const s=p.state;
     bc.push({name:s.name});
