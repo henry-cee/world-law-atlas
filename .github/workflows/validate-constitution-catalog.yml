@@ -1,0 +1,33 @@
+name: Validate Constitution Catalogue
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/world-jurisdictions.json"
+      - "data/legal/constitution-catalog.json"
+      - "scripts/validate-constitution-catalog.py"
+      - ".github/workflows/validate-constitution-catalog.yml"
+  pull_request:
+    paths:
+      - "data/world-jurisdictions.json"
+      - "data/legal/constitution-catalog.json"
+      - "scripts/validate-constitution-catalog.py"
+      - ".github/workflows/validate-constitution-catalog.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate global constitutional coverage and document evidence
+        run: python scripts/validate-constitution-catalog.py
