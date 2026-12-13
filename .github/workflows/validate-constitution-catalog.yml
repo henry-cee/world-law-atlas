@@ -6,12 +6,14 @@ on:
     paths:
       - "data/world-jurisdictions.json"
       - "data/legal/constitution-catalog.json"
+      - "data/legal/constitutions/**"
       - "scripts/validate-constitution-catalog.py"
       - ".github/workflows/validate-constitution-catalog.yml"
   pull_request:
     paths:
       - "data/world-jurisdictions.json"
       - "data/legal/constitution-catalog.json"
+      - "data/legal/constitutions/**"
       - "scripts/validate-constitution-catalog.py"
       - ".github/workflows/validate-constitution-catalog.yml"
   workflow_dispatch:
