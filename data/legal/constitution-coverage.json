@@ -1,0 +1,4541 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-13",
+  "title": "World Law Atlas — Equal Constitution Coverage Register",
+  "purpose": "A country-neutral coverage register to track constitutional texts and constitutional frameworks for every country or area already listed in the Atlas directory.",
+  "scope": {
+    "directoryEntries": 250,
+    "rule": "Every directory entry is included. No country is prioritized or given a different verification standard.",
+    "note": "The Atlas directory includes sovereign states, dependent territories and other areas. These must be researched according to their actual constitutional status; the directory flags are retained as supplied metadata and are not a legal determination.",
+    "specialCases": "Where a jurisdiction has no single codified constitution, the record must identify and source its constitutional framework. Where a territory operates under another state's constitution, charter, organic law or constitutional instrument, that relationship must be documented rather than inventing a separate constitution."
+  },
+  "statuses": {
+    "notResearched": "No authoritative-source review has yet been completed.",
+    "sourceLocated": "At least one candidate source has been found but not verified as current and authoritative.",
+    "verifiedCurrent": "The current text or constitutional framework has been checked against an authoritative source and its status/date recorded.",
+    "verifiedNoSingleText": "A no-single-codified-constitution framework has been confirmed from authoritative sources and all core instruments are listed.",
+    "sourceUnavailable": "A research attempt was made but an authoritative text could not be accessed; the gap and attempts must be documented."
+  },
+  "publicationRules": [
+    "Do not mark a constitution as verified solely because it appears in a secondary database.",
+    "Prefer official gazettes, official government or legislature portals, constitutional court portals, and official treaty or legal repositories.",
+    "Record original language and official source first. Add translations only with provenance and reuse rights recorded.",
+    "Record adoption, commencement, amendment/consolidation date, current legal status, source URL, date checked, and licence or reuse terms.",
+    "Keep historical constitutions separate from current instruments.",
+    "Do not infer that a country lacks a constitution because a source index has no result.",
+    "Do not copy third-party copyrighted translations or texts without clear permission; provide a source link where reproduction is not permitted.",
+    "Do not move to the deeper laws-and-regulations phase until all entries have been resolved to a verified current text/framework or a documented, reviewed source-unavailable result."
+  ],
+  "discoverySources": [
+    {
+      "name": "Comparative Constitutions Project / Constitute",
+      "type": "Secondary discovery and comparative research index",
+      "catalogueUrl": "https://www.constituteproject.org/constitutions",
+      "apiUrl": "https://www.constituteproject.org/service/constitutions",
+      "documentationUrl": "https://docs.google.com/document/d/1wATS_IAcOpNZKzMrvO8SMmjCgOZfgH97gmPedVxpMfw/pub",
+      "limitations": "Useful for locating candidate constitutional texts and amendment histories, but metadata may need updating and some translations have third-party rights. It is not a substitute for verification against the jurisdiction's authoritative source."
+    }
+  ],
+  "jurisdictions": [
+    {
+      "name": "Afghanistan",
+      "officialName": "Islamic Republic of Afghanistan",
+      "alpha2": "AF",
+      "alpha3": "AFG",
+      "region": "Asia",
+      "subregion": "Southern Asia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Åland Islands",
+      "officialName": "Åland Islands",
+      "alpha2": "AX",
+      "alpha3": "ALA",
+      "region": "Europe",
+      "subregion": "Northern Europe",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Albania",
+      "officialName": "Republic of Albania",
+      "alpha2": "AL",
+      "alpha3": "ALB",
+      "region": "Europe",
+      "subregion": "Southeast Europe",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Algeria",
+      "officialName": "People's Democratic Republic of Algeria",
+      "alpha2": "DZ",
+      "alpha3": "DZA",
+      "region": "Africa",
+      "subregion": "Northern Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "American Samoa",
+      "officialName": "American Samoa",
+      "alpha2": "AS",
+      "alpha3": "ASM",
+      "region": "Oceania",
+      "subregion": "Polynesia",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Andorra",
+      "officialName": "Principality of Andorra",
+      "alpha2": "AD",
+      "alpha3": "AND",
+      "region": "Europe",
+      "subregion": "Southern Europe",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Angola",
+      "officialName": "Republic of Angola",
+      "alpha2": "AO",
+      "alpha3": "AGO",
+      "region": "Africa",
+      "subregion": "Middle Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Anguilla",
+      "officialName": "Anguilla",
+      "alpha2": "AI",
+      "alpha3": "AIA",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Antarctica",
+      "officialName": "Antarctica",
+      "alpha2": "AQ",
+      "alpha3": "ATA",
+      "region": "Antarctic",
+      "subregion": "",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Antigua and Barbuda",
+      "officialName": "Antigua and Barbuda",
+      "alpha2": "AG",
+      "alpha3": "ATG",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Argentina",
+      "officialName": "Argentine Republic",
+      "alpha2": "AR",
+      "alpha3": "ARG",
+      "region": "Americas",
+      "subregion": "South America",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Armenia",
+      "officialName": "Republic of Armenia",
+      "alpha2": "AM",
+      "alpha3": "ARM",
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Aruba",
+      "officialName": "Aruba",
+      "alpha2": "AW",
+      "alpha3": "ABW",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Australia",
+      "officialName": "Commonwealth of Australia",
+      "alpha2": "AU",
+      "alpha3": "AUS",
+      "region": "Oceania",
+      "subregion": "Australia and New Zealand",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Austria",
+      "officialName": "Republic of Austria",
+      "alpha2": "AT",
+      "alpha3": "AUT",
+      "region": "Europe",
+      "subregion": "Central Europe",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Azerbaijan",
+      "officialName": "Republic of Azerbaijan",
+      "alpha2": "AZ",
+      "alpha3": "AZE",
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Bahamas",
+      "officialName": "Commonwealth of the Bahamas",
+      "alpha2": "BS",
+      "alpha3": "BHS",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Bahrain",
+      "officialName": "Kingdom of Bahrain",
+      "alpha2": "BH",
+      "alpha3": "BHR",
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Bangladesh",
+      "officialName": "People's Republic of Bangladesh",
+      "alpha2": "BD",
+      "alpha3": "BGD",
+      "region": "Asia",
+      "subregion": "Southern Asia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Barbados",
+      "officialName": "Barbados",
+      "alpha2": "BB",
+      "alpha3": "BRB",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Belarus",
+      "officialName": "Republic of Belarus",
+      "alpha2": "BY",
+      "alpha3": "BLR",
+      "region": "Europe",
+      "subregion": "Eastern Europe",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Belgium",
+      "officialName": "Kingdom of Belgium",
+      "alpha2": "BE",
+      "alpha3": "BEL",
+      "region": "Europe",
+      "subregion": "Western Europe",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Belize",
+      "officialName": "Belize",
+      "alpha2": "BZ",
+      "alpha3": "BLZ",
+      "region": "Americas",
+      "subregion": "Central America",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Benin",
+      "officialName": "Republic of Benin",
+      "alpha2": "BJ",
+      "alpha3": "BEN",
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Bermuda",
+      "officialName": "Bermuda",
+      "alpha2": "BM",
+      "alpha3": "BMU",
+      "region": "Americas",
+      "subregion": "North America",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Bhutan",
+      "officialName": "Kingdom of Bhutan",
+      "alpha2": "BT",
+      "alpha3": "BTN",
+      "region": "Asia",
+      "subregion": "Southern Asia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Bolivia",
+      "officialName": "Plurinational State of Bolivia",
+      "alpha2": "BO",
+      "alpha3": "BOL",
+      "region": "Americas",
+      "subregion": "South America",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Bosnia and Herzegovina",
+      "officialName": "Bosnia and Herzegovina",
+      "alpha2": "BA",
+      "alpha3": "BIH",
+      "region": "Europe",
+      "subregion": "Southeast Europe",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Botswana",
+      "officialName": "Republic of Botswana",
+      "alpha2": "BW",
+      "alpha3": "BWA",
+      "region": "Africa",
+      "subregion": "Southern Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Bouvet Island",
+      "officialName": "Bouvet Island",
+      "alpha2": "BV",
+      "alpha3": "BVT",
+      "region": "Antarctic",
+      "subregion": "",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Brazil",
+      "officialName": "Federative Republic of Brazil",
+      "alpha2": "BR",
+      "alpha3": "BRA",
+      "region": "Americas",
+      "subregion": "South America",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "British Indian Ocean Territory",
+      "officialName": "British Indian Ocean Territory",
+      "alpha2": "IO",
+      "alpha3": "IOT",
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "British Virgin Islands",
+      "officialName": "Virgin Islands",
+      "alpha2": "VG",
+      "alpha3": "VGB",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Brunei",
+      "officialName": "Nation of Brunei, Abode of Peace",
+      "alpha2": "BN",
+      "alpha3": "BRN",
+      "region": "Asia",
+      "subregion": "South-Eastern Asia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Bulgaria",
+      "officialName": "Republic of Bulgaria",
+      "alpha2": "BG",
+      "alpha3": "BGR",
+      "region": "Europe",
+      "subregion": "Southeast Europe",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Burkina Faso",
+      "officialName": "Burkina Faso",
+      "alpha2": "BF",
+      "alpha3": "BFA",
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Burundi",
+      "officialName": "Republic of Burundi",
+      "alpha2": "BI",
+      "alpha3": "BDI",
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Cambodia",
+      "officialName": "Kingdom of Cambodia",
+      "alpha2": "KH",
+      "alpha3": "KHM",
+      "region": "Asia",
+      "subregion": "South-Eastern Asia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Cameroon",
+      "officialName": "Republic of Cameroon",
+      "alpha2": "CM",
+      "alpha3": "CMR",
+      "region": "Africa",
+      "subregion": "Middle Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Canada",
+      "officialName": "Canada",
+      "alpha2": "CA",
+      "alpha3": "CAN",
+      "region": "Americas",
+      "subregion": "North America",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Cape Verde",
+      "officialName": "Republic of Cabo Verde",
+      "alpha2": "CV",
+      "alpha3": "CPV",
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Caribbean Netherlands",
+      "officialName": "Bonaire, Sint Eustatius and Saba",
+      "alpha2": "BQ",
+      "alpha3": "BES",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Cayman Islands",
+      "officialName": "Cayman Islands",
+      "alpha2": "KY",
+      "alpha3": "CYM",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Central African Republic",
+      "officialName": "Central African Republic",
+      "alpha2": "CF",
+      "alpha3": "CAF",
+      "region": "Africa",
+      "subregion": "Middle Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Chad",
+      "officialName": "Republic of Chad",
+      "alpha2": "TD",
+      "alpha3": "TCD",
+      "region": "Africa",
+      "subregion": "Middle Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Chile",
+      "officialName": "Republic of Chile",
+      "alpha2": "CL",
+      "alpha3": "CHL",
+      "region": "Americas",
+      "subregion": "South America",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "China",
+      "officialName": "People's Republic of China",
+      "alpha2": "CN",
+      "alpha3": "CHN",
+      "region": "Asia",
+      "subregion": "Eastern Asia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Christmas Island",
+      "officialName": "Territory of Christmas Island",
+      "alpha2": "CX",
+      "alpha3": "CXR",
+      "region": "Oceania",
+      "subregion": "Australia and New Zealand",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Cocos (Keeling) Islands",
+      "officialName": "Territory of the Cocos (Keeling) Islands",
+      "alpha2": "CC",
+      "alpha3": "CCK",
+      "region": "Oceania",
+      "subregion": "Australia and New Zealand",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Colombia",
+      "officialName": "Republic of Colombia",
+      "alpha2": "CO",
+      "alpha3": "COL",
+      "region": "Americas",
+      "subregion": "South America",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Comoros",
+      "officialName": "Union of the Comoros",
+      "alpha2": "KM",
+      "alpha3": "COM",
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Congo",
+      "officialName": "Republic of the Congo",
+      "alpha2": "CG",
+      "alpha3": "COG",
+      "region": "Africa",
+      "subregion": "Middle Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Cook Islands",
+      "officialName": "Cook Islands",
+      "alpha2": "CK",
+      "alpha3": "COK",
+      "region": "Oceania",
+      "subregion": "Polynesia",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Costa Rica",
+      "officialName": "Republic of Costa Rica",
+      "alpha2": "CR",
+      "alpha3": "CRI",
+      "region": "Americas",
+      "subregion": "Central America",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Croatia",
+      "officialName": "Republic of Croatia",
+      "alpha2": "HR",
+      "alpha3": "HRV",
+      "region": "Europe",
+      "subregion": "Southeast Europe",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Cuba",
+      "officialName": "Republic of Cuba",
+      "alpha2": "CU",
+      "alpha3": "CUB",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Curaçao",
+      "officialName": "Country of Curaçao",
+      "alpha2": "CW",
+      "alpha3": "CUW",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Cyprus",
+      "officialName": "Republic of Cyprus",
+      "alpha2": "CY",
+      "alpha3": "CYP",
+      "region": "Europe",
+      "subregion": "Southern Europe",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Czechia",
+      "officialName": "Czech Republic",
+      "alpha2": "CZ",
+      "alpha3": "CZE",
+      "region": "Europe",
+      "subregion": "Central Europe",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Denmark",
+      "officialName": "Kingdom of Denmark",
+      "alpha2": "DK",
+      "alpha3": "DNK",
+      "region": "Europe",
+      "subregion": "Northern Europe",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Djibouti",
+      "officialName": "Republic of Djibouti",
+      "alpha2": "DJ",
+      "alpha3": "DJI",
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Dominica",
+      "officialName": "Commonwealth of Dominica",
+      "alpha2": "DM",
+      "alpha3": "DMA",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Dominican Republic",
+      "officialName": "Dominican Republic",
+      "alpha2": "DO",
+      "alpha3": "DOM",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "DR Congo",
+      "officialName": "Democratic Republic of the Congo",
+      "alpha2": "CD",
+      "alpha3": "COD",
+      "region": "Africa",
+      "subregion": "Middle Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Ecuador",
+      "officialName": "Republic of Ecuador",
+      "alpha2": "EC",
+      "alpha3": "ECU",
+      "region": "Americas",
+      "subregion": "South America",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Egypt",
+      "officialName": "Arab Republic of Egypt",
+      "alpha2": "EG",
+      "alpha3": "EGY",
+      "region": "Africa",
+      "subregion": "Northern Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "El Salvador",
+      "officialName": "Republic of El Salvador",
+      "alpha2": "SV",
+      "alpha3": "SLV",
+      "region": "Americas",
+      "subregion": "Central America",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Equatorial Guinea",
+      "officialName": "Republic of Equatorial Guinea",
+      "alpha2": "GQ",
+      "alpha3": "GNQ",
+      "region": "Africa",
+      "subregion": "Middle Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Eritrea",
+      "officialName": "State of Eritrea",
+      "alpha2": "ER",
+      "alpha3": "ERI",
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Estonia",
+      "officialName": "Republic of Estonia",
+      "alpha2": "EE",
+      "alpha3": "EST",
+      "region": "Europe",
+      "subregion": "Northern Europe",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Eswatini",
+      "officialName": "Kingdom of Eswatini",
+      "alpha2": "SZ",
+      "alpha3": "SWZ",
+      "region": "Africa",
+      "subregion": "Southern Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Ethiopia",
+      "officialName": "Federal Democratic Republic of Ethiopia",
+      "alpha2": "ET",
+      "alpha3": "ETH",
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Falkland Islands",
+      "officialName": "Falkland Islands",
+      "alpha2": "FK",
+      "alpha3": "FLK",
+      "region": "Americas",
+      "subregion": "South America",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Faroe Islands",
+      "officialName": "Faroe Islands",
+      "alpha2": "FO",
+      "alpha3": "FRO",
+      "region": "Europe",
+      "subregion": "Northern Europe",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Fiji",
+      "officialName": "Republic of Fiji",
+      "alpha2": "FJ",
+      "alpha3": "FJI",
+      "region": "Oceania",
+      "subregion": "Melanesia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Finland",
+      "officialName": "Republic of Finland",
+      "alpha2": "FI",
+      "alpha3": "FIN",
+      "region": "Europe",
+      "subregion": "Northern Europe",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "France",
+      "officialName": "French Republic",
+      "alpha2": "FR",
+      "alpha3": "FRA",
+      "region": "Europe",
+      "subregion": "Western Europe",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "French Guiana",
+      "officialName": "Guiana",
+      "alpha2": "GF",
+      "alpha3": "GUF",
+      "region": "Americas",
+      "subregion": "South America",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "French Polynesia",
+      "officialName": "French Polynesia",
+      "alpha2": "PF",
+      "alpha3": "PYF",
+      "region": "Oceania",
+      "subregion": "Polynesia",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "French Southern and Antarctic Lands",
+      "officialName": "Territory of the French Southern and Antarctic Lands",
+      "alpha2": "TF",
+      "alpha3": "ATF",
+      "region": "Antarctic",
+      "subregion": "",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Gabon",
+      "officialName": "Gabonese Republic",
+      "alpha2": "GA",
+      "alpha3": "GAB",
+      "region": "Africa",
+      "subregion": "Middle Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Gambia",
+      "officialName": "Republic of the Gambia",
+      "alpha2": "GM",
+      "alpha3": "GMB",
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Georgia",
+      "officialName": "Georgia",
+      "alpha2": "GE",
+      "alpha3": "GEO",
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Germany",
+      "officialName": "Federal Republic of Germany",
+      "alpha2": "DE",
+      "alpha3": "DEU",
+      "region": "Europe",
+      "subregion": "Western Europe",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Ghana",
+      "officialName": "Republic of Ghana",
+      "alpha2": "GH",
+      "alpha3": "GHA",
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Gibraltar",
+      "officialName": "Gibraltar",
+      "alpha2": "GI",
+      "alpha3": "GIB",
+      "region": "Europe",
+      "subregion": "Southern Europe",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Greece",
+      "officialName": "Hellenic Republic",
+      "alpha2": "GR",
+      "alpha3": "GRC",
+      "region": "Europe",
+      "subregion": "Southern Europe",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Greenland",
+      "officialName": "Greenland",
+      "alpha2": "GL",
+      "alpha3": "GRL",
+      "region": "Americas",
+      "subregion": "North America",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Grenada",
+      "officialName": "Grenada",
+      "alpha2": "GD",
+      "alpha3": "GRD",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Guadeloupe",
+      "officialName": "Guadeloupe",
+      "alpha2": "GP",
+      "alpha3": "GLP",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Guam",
+      "officialName": "Guam",
+      "alpha2": "GU",
+      "alpha3": "GUM",
+      "region": "Oceania",
+      "subregion": "Micronesia",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Guatemala",
+      "officialName": "Republic of Guatemala",
+      "alpha2": "GT",
+      "alpha3": "GTM",
+      "region": "Americas",
+      "subregion": "Central America",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Guernsey",
+      "officialName": "Bailiwick of Guernsey",
+      "alpha2": "GG",
+      "alpha3": "GGY",
+      "region": "Europe",
+      "subregion": "Northern Europe",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Guinea",
+      "officialName": "Republic of Guinea",
+      "alpha2": "GN",
+      "alpha3": "GIN",
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Guinea-Bissau",
+      "officialName": "Republic of Guinea-Bissau",
+      "alpha2": "GW",
+      "alpha3": "GNB",
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Guyana",
+      "officialName": "Co-operative Republic of Guyana",
+      "alpha2": "GY",
+      "alpha3": "GUY",
+      "region": "Americas",
+      "subregion": "South America",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Haiti",
+      "officialName": "Republic of Haiti",
+      "alpha2": "HT",
+      "alpha3": "HTI",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Heard Island and McDonald Islands",
+      "officialName": "Heard Island and McDonald Islands",
+      "alpha2": "HM",
+      "alpha3": "HMD",
+      "region": "Antarctic",
+      "subregion": "",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Honduras",
+      "officialName": "Republic of Honduras",
+      "alpha2": "HN",
+      "alpha3": "HND",
+      "region": "Americas",
+      "subregion": "Central America",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Hong Kong",
+      "officialName": "Hong Kong Special Administrative Region of the People's Republic of China",
+      "alpha2": "HK",
+      "alpha3": "HKG",
+      "region": "Asia",
+      "subregion": "Eastern Asia",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Hungary",
+      "officialName": "Hungary",
+      "alpha2": "HU",
+      "alpha3": "HUN",
+      "region": "Europe",
+      "subregion": "Central Europe",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Iceland",
+      "officialName": "Iceland",
+      "alpha2": "IS",
+      "alpha3": "ISL",
+      "region": "Europe",
+      "subregion": "Northern Europe",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "India",
+      "officialName": "Republic of India",
+      "alpha2": "IN",
+      "alpha3": "IND",
+      "region": "Asia",
+      "subregion": "Southern Asia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Indonesia",
+      "officialName": "Republic of Indonesia",
+      "alpha2": "ID",
+      "alpha3": "IDN",
+      "region": "Asia",
+      "subregion": "South-Eastern Asia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Iran",
+      "officialName": "Islamic Republic of Iran",
+      "alpha2": "IR",
+      "alpha3": "IRN",
+      "region": "Asia",
+      "subregion": "Southern Asia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Iraq",
+      "officialName": "Republic of Iraq",
+      "alpha2": "IQ",
+      "alpha3": "IRQ",
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Ireland",
+      "officialName": "Republic of Ireland",
+      "alpha2": "IE",
+      "alpha3": "IRL",
+      "region": "Europe",
+      "subregion": "Northern Europe",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Isle of Man",
+      "officialName": "Isle of Man",
+      "alpha2": "IM",
+      "alpha3": "IMN",
+      "region": "Europe",
+      "subregion": "Northern Europe",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Israel",
+      "officialName": "State of Israel",
+      "alpha2": "IL",
+      "alpha3": "ISR",
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Italy",
+      "officialName": "Italian Republic",
+      "alpha2": "IT",
+      "alpha3": "ITA",
+      "region": "Europe",
+      "subregion": "Southern Europe",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Ivory Coast",
+      "officialName": "Republic of Côte d'Ivoire",
+      "alpha2": "CI",
+      "alpha3": "CIV",
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Jamaica",
+      "officialName": "Jamaica",
+      "alpha2": "JM",
+      "alpha3": "JAM",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Japan",
+      "officialName": "Japan",
+      "alpha2": "JP",
+      "alpha3": "JPN",
+      "region": "Asia",
+      "subregion": "Eastern Asia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Jersey",
+      "officialName": "Bailiwick of Jersey",
+      "alpha2": "JE",
+      "alpha3": "JEY",
+      "region": "Europe",
+      "subregion": "Northern Europe",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Jordan",
+      "officialName": "Hashemite Kingdom of Jordan",
+      "alpha2": "JO",
+      "alpha3": "JOR",
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Kazakhstan",
+      "officialName": "Republic of Kazakhstan",
+      "alpha2": "KZ",
+      "alpha3": "KAZ",
+      "region": "Asia",
+      "subregion": "Central Asia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Kenya",
+      "officialName": "Republic of Kenya",
+      "alpha2": "KE",
+      "alpha3": "KEN",
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Kiribati",
+      "officialName": "Independent and Sovereign Republic of Kiribati",
+      "alpha2": "KI",
+      "alpha3": "KIR",
+      "region": "Oceania",
+      "subregion": "Micronesia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Kosovo",
+      "officialName": "Republic of Kosovo",
+      "alpha2": "XK",
+      "alpha3": "UNK",
+      "region": "Europe",
+      "subregion": "Southeast Europe",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Kuwait",
+      "officialName": "State of Kuwait",
+      "alpha2": "KW",
+      "alpha3": "KWT",
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Kyrgyzstan",
+      "officialName": "Kyrgyz Republic",
+      "alpha2": "KG",
+      "alpha3": "KGZ",
+      "region": "Asia",
+      "subregion": "Central Asia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Laos",
+      "officialName": "Lao People's Democratic Republic",
+      "alpha2": "LA",
+      "alpha3": "LAO",
+      "region": "Asia",
+      "subregion": "South-Eastern Asia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Latvia",
+      "officialName": "Republic of Latvia",
+      "alpha2": "LV",
+      "alpha3": "LVA",
+      "region": "Europe",
+      "subregion": "Northern Europe",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Lebanon",
+      "officialName": "Lebanese Republic",
+      "alpha2": "LB",
+      "alpha3": "LBN",
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Lesotho",
+      "officialName": "Kingdom of Lesotho",
+      "alpha2": "LS",
+      "alpha3": "LSO",
+      "region": "Africa",
+      "subregion": "Southern Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Liberia",
+      "officialName": "Republic of Liberia",
+      "alpha2": "LR",
+      "alpha3": "LBR",
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Libya",
+      "officialName": "State of Libya",
+      "alpha2": "LY",
+      "alpha3": "LBY",
+      "region": "Africa",
+      "subregion": "Northern Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Liechtenstein",
+      "officialName": "Principality of Liechtenstein",
+      "alpha2": "LI",
+      "alpha3": "LIE",
+      "region": "Europe",
+      "subregion": "Western Europe",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Lithuania",
+      "officialName": "Republic of Lithuania",
+      "alpha2": "LT",
+      "alpha3": "LTU",
+      "region": "Europe",
+      "subregion": "Northern Europe",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Luxembourg",
+      "officialName": "Grand Duchy of Luxembourg",
+      "alpha2": "LU",
+      "alpha3": "LUX",
+      "region": "Europe",
+      "subregion": "Western Europe",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Macau",
+      "officialName": "Macao Special Administrative Region of the People's Republic of China",
+      "alpha2": "MO",
+      "alpha3": "MAC",
+      "region": "Asia",
+      "subregion": "Eastern Asia",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Madagascar",
+      "officialName": "Republic of Madagascar",
+      "alpha2": "MG",
+      "alpha3": "MDG",
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Malawi",
+      "officialName": "Republic of Malawi",
+      "alpha2": "MW",
+      "alpha3": "MWI",
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Malaysia",
+      "officialName": "Malaysia",
+      "alpha2": "MY",
+      "alpha3": "MYS",
+      "region": "Asia",
+      "subregion": "South-Eastern Asia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Maldives",
+      "officialName": "Republic of the Maldives",
+      "alpha2": "MV",
+      "alpha3": "MDV",
+      "region": "Asia",
+      "subregion": "Southern Asia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Mali",
+      "officialName": "Republic of Mali",
+      "alpha2": "ML",
+      "alpha3": "MLI",
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Malta",
+      "officialName": "Republic of Malta",
+      "alpha2": "MT",
+      "alpha3": "MLT",
+      "region": "Europe",
+      "subregion": "Southern Europe",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Marshall Islands",
+      "officialName": "Republic of the Marshall Islands",
+      "alpha2": "MH",
+      "alpha3": "MHL",
+      "region": "Oceania",
+      "subregion": "Micronesia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Martinique",
+      "officialName": "Martinique",
+      "alpha2": "MQ",
+      "alpha3": "MTQ",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Mauritania",
+      "officialName": "Islamic Republic of Mauritania",
+      "alpha2": "MR",
+      "alpha3": "MRT",
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Mauritius",
+      "officialName": "Republic of Mauritius",
+      "alpha2": "MU",
+      "alpha3": "MUS",
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Mayotte",
+      "officialName": "Department of Mayotte",
+      "alpha2": "YT",
+      "alpha3": "MYT",
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Mexico",
+      "officialName": "United Mexican States",
+      "alpha2": "MX",
+      "alpha3": "MEX",
+      "region": "Americas",
+      "subregion": "North America",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Micronesia",
+      "officialName": "Federated States of Micronesia",
+      "alpha2": "FM",
+      "alpha3": "FSM",
+      "region": "Oceania",
+      "subregion": "Micronesia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Moldova",
+      "officialName": "Republic of Moldova",
+      "alpha2": "MD",
+      "alpha3": "MDA",
+      "region": "Europe",
+      "subregion": "Eastern Europe",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Monaco",
+      "officialName": "Principality of Monaco",
+      "alpha2": "MC",
+      "alpha3": "MCO",
+      "region": "Europe",
+      "subregion": "Western Europe",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Mongolia",
+      "officialName": "Mongolia",
+      "alpha2": "MN",
+      "alpha3": "MNG",
+      "region": "Asia",
+      "subregion": "Eastern Asia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Montenegro",
+      "officialName": "Montenegro",
+      "alpha2": "ME",
+      "alpha3": "MNE",
+      "region": "Europe",
+      "subregion": "Southeast Europe",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Montserrat",
+      "officialName": "Montserrat",
+      "alpha2": "MS",
+      "alpha3": "MSR",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Morocco",
+      "officialName": "Kingdom of Morocco",
+      "alpha2": "MA",
+      "alpha3": "MAR",
+      "region": "Africa",
+      "subregion": "Northern Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Mozambique",
+      "officialName": "Republic of Mozambique",
+      "alpha2": "MZ",
+      "alpha3": "MOZ",
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Myanmar",
+      "officialName": "Republic of the Union of Myanmar",
+      "alpha2": "MM",
+      "alpha3": "MMR",
+      "region": "Asia",
+      "subregion": "South-Eastern Asia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Namibia",
+      "officialName": "Republic of Namibia",
+      "alpha2": "NA",
+      "alpha3": "NAM",
+      "region": "Africa",
+      "subregion": "Southern Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Nauru",
+      "officialName": "Republic of Nauru",
+      "alpha2": "NR",
+      "alpha3": "NRU",
+      "region": "Oceania",
+      "subregion": "Micronesia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Nepal",
+      "officialName": "Federal Democratic Republic of Nepal",
+      "alpha2": "NP",
+      "alpha3": "NPL",
+      "region": "Asia",
+      "subregion": "Southern Asia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Netherlands",
+      "officialName": "Kingdom of the Netherlands",
+      "alpha2": "NL",
+      "alpha3": "NLD",
+      "region": "Europe",
+      "subregion": "Western Europe",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "New Caledonia",
+      "officialName": "New Caledonia",
+      "alpha2": "NC",
+      "alpha3": "NCL",
+      "region": "Oceania",
+      "subregion": "Melanesia",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "New Zealand",
+      "officialName": "New Zealand",
+      "alpha2": "NZ",
+      "alpha3": "NZL",
+      "region": "Oceania",
+      "subregion": "Australia and New Zealand",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Nicaragua",
+      "officialName": "Republic of Nicaragua",
+      "alpha2": "NI",
+      "alpha3": "NIC",
+      "region": "Americas",
+      "subregion": "Central America",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Niger",
+      "officialName": "Republic of Niger",
+      "alpha2": "NE",
+      "alpha3": "NER",
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Nigeria",
+      "officialName": "Federal Republic of Nigeria",
+      "alpha2": "NG",
+      "alpha3": "NGA",
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Niue",
+      "officialName": "Niue",
+      "alpha2": "NU",
+      "alpha3": "NIU",
+      "region": "Oceania",
+      "subregion": "Polynesia",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Norfolk Island",
+      "officialName": "Territory of Norfolk Island",
+      "alpha2": "NF",
+      "alpha3": "NFK",
+      "region": "Oceania",
+      "subregion": "Australia and New Zealand",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "North Korea",
+      "officialName": "Democratic People's Republic of Korea",
+      "alpha2": "KP",
+      "alpha3": "PRK",
+      "region": "Asia",
+      "subregion": "Eastern Asia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "North Macedonia",
+      "officialName": "Republic of North Macedonia",
+      "alpha2": "MK",
+      "alpha3": "MKD",
+      "region": "Europe",
+      "subregion": "Southeast Europe",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Northern Mariana Islands",
+      "officialName": "Commonwealth of the Northern Mariana Islands",
+      "alpha2": "MP",
+      "alpha3": "MNP",
+      "region": "Oceania",
+      "subregion": "Micronesia",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Norway",
+      "officialName": "Kingdom of Norway",
+      "alpha2": "NO",
+      "alpha3": "NOR",
+      "region": "Europe",
+      "subregion": "Northern Europe",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Oman",
+      "officialName": "Sultanate of Oman",
+      "alpha2": "OM",
+      "alpha3": "OMN",
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Pakistan",
+      "officialName": "Islamic Republic of Pakistan",
+      "alpha2": "PK",
+      "alpha3": "PAK",
+      "region": "Asia",
+      "subregion": "Southern Asia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Palau",
+      "officialName": "Republic of Palau",
+      "alpha2": "PW",
+      "alpha3": "PLW",
+      "region": "Oceania",
+      "subregion": "Micronesia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Palestine",
+      "officialName": "State of Palestine",
+      "alpha2": "PS",
+      "alpha3": "PSE",
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Panama",
+      "officialName": "Republic of Panama",
+      "alpha2": "PA",
+      "alpha3": "PAN",
+      "region": "Americas",
+      "subregion": "Central America",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Papua New Guinea",
+      "officialName": "Independent State of Papua New Guinea",
+      "alpha2": "PG",
+      "alpha3": "PNG",
+      "region": "Oceania",
+      "subregion": "Melanesia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Paraguay",
+      "officialName": "Republic of Paraguay",
+      "alpha2": "PY",
+      "alpha3": "PRY",
+      "region": "Americas",
+      "subregion": "South America",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Peru",
+      "officialName": "Republic of Peru",
+      "alpha2": "PE",
+      "alpha3": "PER",
+      "region": "Americas",
+      "subregion": "South America",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Philippines",
+      "officialName": "Republic of the Philippines",
+      "alpha2": "PH",
+      "alpha3": "PHL",
+      "region": "Asia",
+      "subregion": "South-Eastern Asia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Pitcairn Islands",
+      "officialName": "Pitcairn Group of Islands",
+      "alpha2": "PN",
+      "alpha3": "PCN",
+      "region": "Oceania",
+      "subregion": "Polynesia",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Poland",
+      "officialName": "Republic of Poland",
+      "alpha2": "PL",
+      "alpha3": "POL",
+      "region": "Europe",
+      "subregion": "Central Europe",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Portugal",
+      "officialName": "Portuguese Republic",
+      "alpha2": "PT",
+      "alpha3": "PRT",
+      "region": "Europe",
+      "subregion": "Southern Europe",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Puerto Rico",
+      "officialName": "Commonwealth of Puerto Rico",
+      "alpha2": "PR",
+      "alpha3": "PRI",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Qatar",
+      "officialName": "State of Qatar",
+      "alpha2": "QA",
+      "alpha3": "QAT",
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Réunion",
+      "officialName": "Réunion Island",
+      "alpha2": "RE",
+      "alpha3": "REU",
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Romania",
+      "officialName": "Romania",
+      "alpha2": "RO",
+      "alpha3": "ROU",
+      "region": "Europe",
+      "subregion": "Southeast Europe",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Russia",
+      "officialName": "Russian Federation",
+      "alpha2": "RU",
+      "alpha3": "RUS",
+      "region": "Europe",
+      "subregion": "Eastern Europe",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Rwanda",
+      "officialName": "Republic of Rwanda",
+      "alpha2": "RW",
+      "alpha3": "RWA",
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Saint Barthélemy",
+      "officialName": "Collectivity of Saint Barthélemy",
+      "alpha2": "BL",
+      "alpha3": "BLM",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Saint Helena, Ascension and Tristan da Cunha",
+      "officialName": "Saint Helena, Ascension and Tristan da Cunha",
+      "alpha2": "SH",
+      "alpha3": "SHN",
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Saint Kitts and Nevis",
+      "officialName": "Federation of Saint Christopher and Nevis",
+      "alpha2": "KN",
+      "alpha3": "KNA",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Saint Lucia",
+      "officialName": "Saint Lucia",
+      "alpha2": "LC",
+      "alpha3": "LCA",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Saint Martin",
+      "officialName": "Saint Martin",
+      "alpha2": "MF",
+      "alpha3": "MAF",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Saint Pierre and Miquelon",
+      "officialName": "Saint Pierre and Miquelon",
+      "alpha2": "PM",
+      "alpha3": "SPM",
+      "region": "Americas",
+      "subregion": "North America",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Saint Vincent and the Grenadines",
+      "officialName": "Saint Vincent and the Grenadines",
+      "alpha2": "VC",
+      "alpha3": "VCT",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Samoa",
+      "officialName": "Independent State of Samoa",
+      "alpha2": "WS",
+      "alpha3": "WSM",
+      "region": "Oceania",
+      "subregion": "Polynesia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "San Marino",
+      "officialName": "Most Serene Republic of San Marino",
+      "alpha2": "SM",
+      "alpha3": "SMR",
+      "region": "Europe",
+      "subregion": "Southern Europe",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "São Tomé and Príncipe",
+      "officialName": "Democratic Republic of São Tomé and Príncipe",
+      "alpha2": "ST",
+      "alpha3": "STP",
+      "region": "Africa",
+      "subregion": "Middle Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Saudi Arabia",
+      "officialName": "Kingdom of Saudi Arabia",
+      "alpha2": "SA",
+      "alpha3": "SAU",
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Senegal",
+      "officialName": "Republic of Senegal",
+      "alpha2": "SN",
+      "alpha3": "SEN",
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Serbia",
+      "officialName": "Republic of Serbia",
+      "alpha2": "RS",
+      "alpha3": "SRB",
+      "region": "Europe",
+      "subregion": "Southeast Europe",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Seychelles",
+      "officialName": "Republic of Seychelles",
+      "alpha2": "SC",
+      "alpha3": "SYC",
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Sierra Leone",
+      "officialName": "Republic of Sierra Leone",
+      "alpha2": "SL",
+      "alpha3": "SLE",
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Singapore",
+      "officialName": "Republic of Singapore",
+      "alpha2": "SG",
+      "alpha3": "SGP",
+      "region": "Asia",
+      "subregion": "South-Eastern Asia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Sint Maarten",
+      "officialName": "Sint Maarten",
+      "alpha2": "SX",
+      "alpha3": "SXM",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Slovakia",
+      "officialName": "Slovak Republic",
+      "alpha2": "SK",
+      "alpha3": "SVK",
+      "region": "Europe",
+      "subregion": "Central Europe",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Slovenia",
+      "officialName": "Republic of Slovenia",
+      "alpha2": "SI",
+      "alpha3": "SVN",
+      "region": "Europe",
+      "subregion": "Central Europe",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Solomon Islands",
+      "officialName": "Solomon Islands",
+      "alpha2": "SB",
+      "alpha3": "SLB",
+      "region": "Oceania",
+      "subregion": "Melanesia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Somalia",
+      "officialName": "Federal Republic of Somalia",
+      "alpha2": "SO",
+      "alpha3": "SOM",
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "South Africa",
+      "officialName": "Republic of South Africa",
+      "alpha2": "ZA",
+      "alpha3": "ZAF",
+      "region": "Africa",
+      "subregion": "Southern Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "South Georgia",
+      "officialName": "South Georgia and the South Sandwich Islands",
+      "alpha2": "GS",
+      "alpha3": "SGS",
+      "region": "Antarctic",
+      "subregion": "",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "South Korea",
+      "officialName": "Republic of Korea",
+      "alpha2": "KR",
+      "alpha3": "KOR",
+      "region": "Asia",
+      "subregion": "Eastern Asia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "South Sudan",
+      "officialName": "Republic of South Sudan",
+      "alpha2": "SS",
+      "alpha3": "SSD",
+      "region": "Africa",
+      "subregion": "Middle Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Spain",
+      "officialName": "Kingdom of Spain",
+      "alpha2": "ES",
+      "alpha3": "ESP",
+      "region": "Europe",
+      "subregion": "Southern Europe",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Sri Lanka",
+      "officialName": "Democratic Socialist Republic of Sri Lanka",
+      "alpha2": "LK",
+      "alpha3": "LKA",
+      "region": "Asia",
+      "subregion": "Southern Asia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Sudan",
+      "officialName": "Republic of the Sudan",
+      "alpha2": "SD",
+      "alpha3": "SDN",
+      "region": "Africa",
+      "subregion": "Northern Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Suriname",
+      "officialName": "Republic of Suriname",
+      "alpha2": "SR",
+      "alpha3": "SUR",
+      "region": "Americas",
+      "subregion": "South America",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Svalbard and Jan Mayen",
+      "officialName": "Svalbard og Jan Mayen",
+      "alpha2": "SJ",
+      "alpha3": "SJM",
+      "region": "Europe",
+      "subregion": "Northern Europe",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Sweden",
+      "officialName": "Kingdom of Sweden",
+      "alpha2": "SE",
+      "alpha3": "SWE",
+      "region": "Europe",
+      "subregion": "Northern Europe",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Switzerland",
+      "officialName": "Swiss Confederation",
+      "alpha2": "CH",
+      "alpha3": "CHE",
+      "region": "Europe",
+      "subregion": "Western Europe",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Syria",
+      "officialName": "Syrian Arab Republic",
+      "alpha2": "SY",
+      "alpha3": "SYR",
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Taiwan",
+      "officialName": "Republic of China (Taiwan)",
+      "alpha2": "TW",
+      "alpha3": "TWN",
+      "region": "Asia",
+      "subregion": "Eastern Asia",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Tajikistan",
+      "officialName": "Republic of Tajikistan",
+      "alpha2": "TJ",
+      "alpha3": "TJK",
+      "region": "Asia",
+      "subregion": "Central Asia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Tanzania",
+      "officialName": "United Republic of Tanzania",
+      "alpha2": "TZ",
+      "alpha3": "TZA",
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Thailand",
+      "officialName": "Kingdom of Thailand",
+      "alpha2": "TH",
+      "alpha3": "THA",
+      "region": "Asia",
+      "subregion": "South-Eastern Asia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Timor-Leste",
+      "officialName": "Democratic Republic of Timor-Leste",
+      "alpha2": "TL",
+      "alpha3": "TLS",
+      "region": "Asia",
+      "subregion": "South-Eastern Asia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Togo",
+      "officialName": "Togolese Republic",
+      "alpha2": "TG",
+      "alpha3": "TGO",
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Tokelau",
+      "officialName": "Tokelau",
+      "alpha2": "TK",
+      "alpha3": "TKL",
+      "region": "Oceania",
+      "subregion": "Polynesia",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Tonga",
+      "officialName": "Kingdom of Tonga",
+      "alpha2": "TO",
+      "alpha3": "TON",
+      "region": "Oceania",
+      "subregion": "Polynesia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Trinidad and Tobago",
+      "officialName": "Republic of Trinidad and Tobago",
+      "alpha2": "TT",
+      "alpha3": "TTO",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Tunisia",
+      "officialName": "Tunisian Republic",
+      "alpha2": "TN",
+      "alpha3": "TUN",
+      "region": "Africa",
+      "subregion": "Northern Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Türkiye",
+      "officialName": "Republic of Türkiye",
+      "alpha2": "TR",
+      "alpha3": "TUR",
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Turkmenistan",
+      "officialName": "Turkmenistan",
+      "alpha2": "TM",
+      "alpha3": "TKM",
+      "region": "Asia",
+      "subregion": "Central Asia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Turks and Caicos Islands",
+      "officialName": "Turks and Caicos Islands",
+      "alpha2": "TC",
+      "alpha3": "TCA",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Tuvalu",
+      "officialName": "Tuvalu",
+      "alpha2": "TV",
+      "alpha3": "TUV",
+      "region": "Oceania",
+      "subregion": "Polynesia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Uganda",
+      "officialName": "Republic of Uganda",
+      "alpha2": "UG",
+      "alpha3": "UGA",
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Ukraine",
+      "officialName": "Ukraine",
+      "alpha2": "UA",
+      "alpha3": "UKR",
+      "region": "Europe",
+      "subregion": "Eastern Europe",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "United Arab Emirates",
+      "officialName": "United Arab Emirates",
+      "alpha2": "AE",
+      "alpha3": "ARE",
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "United Kingdom",
+      "officialName": "United Kingdom of Great Britain and Northern Ireland",
+      "alpha2": "GB",
+      "alpha3": "GBR",
+      "region": "Europe",
+      "subregion": "Northern Europe",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "United States",
+      "officialName": "United States of America",
+      "alpha2": "US",
+      "alpha3": "USA",
+      "region": "Americas",
+      "subregion": "North America",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "United States Minor Outlying Islands",
+      "officialName": "United States Minor Outlying Islands",
+      "alpha2": "UM",
+      "alpha3": "UMI",
+      "region": "Americas",
+      "subregion": "North America",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "United States Virgin Islands",
+      "officialName": "Virgin Islands of the United States",
+      "alpha2": "VI",
+      "alpha3": "VIR",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Uruguay",
+      "officialName": "Oriental Republic of Uruguay",
+      "alpha2": "UY",
+      "alpha3": "URY",
+      "region": "Americas",
+      "subregion": "South America",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Uzbekistan",
+      "officialName": "Republic of Uzbekistan",
+      "alpha2": "UZ",
+      "alpha3": "UZB",
+      "region": "Asia",
+      "subregion": "Central Asia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Vanuatu",
+      "officialName": "Republic of Vanuatu",
+      "alpha2": "VU",
+      "alpha3": "VUT",
+      "region": "Oceania",
+      "subregion": "Melanesia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Vatican City",
+      "officialName": "Vatican City State",
+      "alpha2": "VA",
+      "alpha3": "VAT",
+      "region": "Europe",
+      "subregion": "Southern Europe",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Venezuela",
+      "officialName": "Bolivarian Republic of Venezuela",
+      "alpha2": "VE",
+      "alpha3": "VEN",
+      "region": "Americas",
+      "subregion": "South America",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Vietnam",
+      "officialName": "Socialist Republic of Vietnam",
+      "alpha2": "VN",
+      "alpha3": "VNM",
+      "region": "Asia",
+      "subregion": "South-Eastern Asia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Wallis and Futuna",
+      "officialName": "Territory of the Wallis and Futuna Islands",
+      "alpha2": "WF",
+      "alpha3": "WLF",
+      "region": "Oceania",
+      "subregion": "Polynesia",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Western Sahara",
+      "officialName": "Sahrawi Arab Democratic Republic",
+      "alpha2": "EH",
+      "alpha3": "ESH",
+      "region": "Africa",
+      "subregion": "Northern Africa",
+      "directoryFlags": {
+        "independent": false,
+        "unMember": false
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Yemen",
+      "officialName": "Republic of Yemen",
+      "alpha2": "YE",
+      "alpha3": "YEM",
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Zambia",
+      "officialName": "Republic of Zambia",
+      "alpha2": "ZM",
+      "alpha3": "ZMB",
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    },
+    {
+      "name": "Zimbabwe",
+      "officialName": "Republic of Zimbabwe",
+      "alpha2": "ZW",
+      "alpha3": "ZWE",
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "directoryFlags": {
+        "independent": true,
+        "unMember": true
+      },
+      "constitutionalFrameworkStatus": "not-researched",
+      "coverageStatus": "not-researched",
+      "officialSourcesVerified": false,
+      "documents": [],
+      "lastVerified": null,
+      "notes": "Research pending. An empty document list does not mean that no constitution or constitutional framework exists."
+    }
+  ]
+}
