@@ -252,3 +252,14 @@ body.ai-open .bottom-nav{z-index:55}
   outline:2px solid var(--gold);
   outline-offset:3px;
 }
+
+/* Constitution catalogue */
+.constitution-status-list{margin:10px 0 17px}
+.constitution-record .extra-law-meta{margin:10px 0}
+.constitution-sources{padding:13px 15px;border:1px solid var(--line);border-radius:11px;background:var(--surface)}
+.constitution-sources a{display:inline-block;margin:4px 10px 4px 0;color:#ad824a;font-size:9px;font-weight:700;text-decoration:none}
+.constitution-sources a:hover,.constitution-record>a:hover{text-decoration:underline}
+.constitution-rights-note{margin-top:18px}
+@media(max-width:780px){
+ .constitution-status-list .detail-row{align-items:flex-start;flex-direction:column;gap:4px}
+}
