@@ -46,6 +46,8 @@ Full attribution and licensing details are in [DATA_SOURCES.md](DATA_SOURCES.md)
 
 The repository does **not yet** contain a verified worldwide constitution corpus, national/subnational legislation corpus, live legal AI provider, semantic legal search index, email account system or autonomous official-source ingestion pipeline. The UI deliberately marks these functions as not connected yet. It does not invent laws or imply that missing documents do not exist.
 
+A country-neutral constitutional coverage register now exists at [`data/legal/constitution-coverage.json`](data/legal/constitution-coverage.json). It contains all 250 country/area entries from the Atlas directory, with the same verification standard for every entry. The register is a research checklist, not a constitution corpus: entries remain `not-researched` until authoritative current texts or constitutional frameworks have been checked and recorded. The deeper laws-and-regulations phase must not be treated as started until the constitutional coverage register has been resolved under its publication rules.
+
 A production legal research system must retrieve authoritative sources, confirm jurisdiction and effective dates, preserve historical versions, distinguish binding laws from guidance, and attach precise citations to substantive answers.
 
 ## Planned platform architecture
