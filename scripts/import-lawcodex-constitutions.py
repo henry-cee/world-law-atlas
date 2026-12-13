@@ -257,7 +257,7 @@ def parse_one_repo(repo: dict, valid_codes: set[str], report: dict, catalog_by_c
     # Prefer exact Constitution paths named in each country's own README.
     # This avoids a tree API request for repos that document their source files.
     candidates = []
-    for item in re.findall(r"`([^`\\n]+\\.md)`", readme):
+    for item in re.findall(r"`([^`\n]+\.md)`", readme):
         path = item.strip().lstrip("./")
         if PATH_HINT.search(path) and path not in candidates:
             candidates.append(path)
