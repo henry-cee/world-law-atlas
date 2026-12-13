@@ -1,0 +1,50 @@
+name: Import reusable Constitution texts
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/import-lawcodex-constitutions.py"
+      - ".github/workflows/import-lawcodex-constitutions.yml"
+      - "data/legal/constitution-catalog.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: constitution-import
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install YAML metadata parser
+        run: python -m pip install --disable-pip-version-check PyYAML
+      - name: Discover and import reuse-cleared constitutional texts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/import-lawcodex-constitutions.py
+      - name: Validate local Constitution files and catalogue
+        run: python scripts/validate-constitution-catalog.py
+      - name: Commit imported local Constitution texts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/legal/constitution-catalog.json data/legal/constitutions data/legal/lawcodex-import-report.json
+          if git diff --cached --quiet; then
+            echo "No new constitutional texts to import."
+          else
+            git commit -m "Import reusable LawCodex Constitution texts [skip place refresh]"
+            git push
+          fi
