@@ -57,7 +57,6 @@ ALLOW_PHRASES = [
     "dominio publico",
     "official texts are excluded from copyright",
     "official texts are not subject to copyright",
-    "normative acts and official translations",
     "free reuse with attribution",
     "open government licence",
     "open government license",
