@@ -516,16 +516,6 @@
       "reusePermission": "public-domain"
     },
     {
-      "countryCode": "AF",
-      "country": "Afghanistan",
-      "documentId": "af-constitution-2004-en-8a984be9",
-      "title": "The Constitution of the Islamic Republic of Afghanistan",
-      "sourceRepository": "LawCodex/af",
-      "sourcePath": "constitution/constitution-2004-en.md",
-      "status": "unknown",
-      "reusePermission": "public-domain"
-    },
-    {
       "countryCode": "AL",
       "country": "Albania",
       "documentId": "al-1998-10-21-8417-kushtetuta-e-republikes-se-shqiperise-c366194b",
@@ -1038,6 +1028,12 @@
       "rightsExcerpt": ""
     },
     {
+      "countryCode": "af",
+      "repository": "LawCodex/af",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Licence\n\nOfficial legal texts; this compilation adds no copyrightable content.\n"
+    },
+    {
       "countryCode": "lk",
       "repository": "LawCodex/lk",
       "reason": "No clear redistributable licence/public-domain statement in README rights section.",
@@ -1390,6 +1386,12 @@
       "repository": "LawCodex/fj",
       "reason": "No clear redistributable licence/public-domain statement in README rights section.",
       "rightsExcerpt": "## Sources and licence\n\n- Official source: Office of the Attorney-General of Fiji — <https://www.laws.gov.fj>. The site is\n  a single-page application backed by a public JSON API (`/api/get_all_acts`, `/api/get_act_by_id/<id>`,\n  `/api/retrieve_html/<LegalId>`, `/api/retrieve_constitution`), which is what `scripts/fj_fetch.py`\n  uses (≈50,000 requests, 3 in parallel, identifying User-Agent, cached"
+    },
+    {
+      "countryCode": "km",
+      "repository": "LawCodex/km",
+      "reason": "No clear redistributable licence/public-domain statement in README rights section.",
+      "rightsExcerpt": "## Sources and licence\n\n| Source | URL |\n|---|---|\n| WIPO Lex — Comoros, Code pénal | https://www.wipo.int/wipolex/fr/legislation/details/8669 |\n\nWIPO Lex's FAQ states that official legal texts may be reproduced provided the source is credited\n(https://www.wipo.int/en/web/wipolex/faq); the text is credited to WIPO Lex in the front matter. Two pages were\nrequested, with an identifying User-Agent.\n"
     },
     {
       "countryCode": "mu",
