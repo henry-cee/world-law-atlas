@@ -265,3 +265,37 @@ body.ai-open .bottom-nav{z-index:55}
 }
 .constitution-reference-warning{margin:12px 2px 0;color:var(--muted);font-size:9px;line-height:1.7}
 .constitution-reference-record .extra-law-meta{margin:9px 0}
+
+/* Locally stored Constitution reader — no outbound reading redirects. */
+.constitution-read-button{margin-top:12px;min-height:39px}
+.constitution-reader{margin:22px 0 12px;padding:clamp(14px,3vw,25px);border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.constitution-reader-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding-bottom:17px;border-bottom:1px solid var(--line)}
+.constitution-reader-head h2{font:800 clamp(21px,3vw,30px)/1.2 var(--font-display);letter-spacing:-.04em;margin:8px 0}
+.constitution-reader-head p{color:var(--muted);font-size:9px;margin:0}
+.constitution-close{flex:0 0 auto}
+.constitution-reader-tools{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.constitution-reader-tools label{display:flex;flex-direction:column;gap:6px;flex:1;max-width:550px}
+.constitution-reader-tools label span{font-size:8px;font-weight:800;letter-spacing:.12em;color:var(--muted)}
+.constitution-reader-tools input{height:40px;border:1px solid var(--line);border-radius:8px;background:var(--surface2);color:var(--ink);padding:0 11px;font-size:10px}
+#constitutionSearchCount{font-size:8px;color:var(--muted);white-space:nowrap}
+.constitution-toc{padding:14px 0;border-bottom:1px solid var(--line)}
+.constitution-toc>strong{display:block;font-size:8px;letter-spacing:.13em;margin-bottom:8px}
+.constitution-toc>div{display:flex;flex-wrap:wrap;gap:7px}
+.constitution-toc a{padding:5px 8px;background:var(--surface2);border-radius:6px;color:var(--muted);font-size:8px}
+.constitution-toc a:hover{color:var(--ink);background:var(--goldsoft)}
+.constitution-full-text{max-width:850px;margin:0 auto;padding:12px 0}
+.constitution-article{padding:18px 0;border-bottom:1px solid var(--line);scroll-margin-top:20px}
+.constitution-article:last-child{border-bottom:0}
+.constitution-section-ref{font-size:8px;font-weight:800;letter-spacing:.09em;color:#ad824a;margin-bottom:7px}
+.constitution-article h2,.constitution-article h3,.constitution-article h4,.constitution-article h5{font-family:var(--font-display);line-height:1.35;margin:5px 0 10px}
+.constitution-article p{font-size:11px;line-height:1.85;white-space:normal;margin:8px 0}
+.constitution-source-note{border-top:1px solid var(--line);padding-top:13px;color:var(--muted);font-size:8px;line-height:1.8;overflow-wrap:anywhere}
+.constitution-reference-warning{display:none}
+@media(max-width:780px){
+ .constitution-reader-head{flex-direction:column}
+ .constitution-close{width:100%}
+ .constitution-reader-tools{align-items:stretch;flex-direction:column}
+ .constitution-reader-tools label{max-width:none}
+ #constitutionSearchCount{white-space:normal}
+ .constitution-article p{font-size:10px;line-height:1.8}
+}
