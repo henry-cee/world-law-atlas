@@ -46,6 +46,19 @@ ALLOW_PHRASES = [
     "public domain",
     "in the public domain",
     "no copyright in",
+    "does not infringe copyright",
+    "no copyright shall subsist",
+    "no copyright subsists",
+    "outside the scope of copyright",
+    "outside scope of copyright",
+    "no son objeto de propiedad intelectual",
+    "los textos oficiales de carácter público no son objeto de propiedad intelectual",
+    "creative commons attribution 4.0",
+    "creative commons attribution 3.0",
+    "copied printed and used by users free of charge and without any other authorisation",
+    "copied printed and used by users free of charge and without any other authorization",
+    "copied and used free of charge without any other authorisation",
+    "copied and used free of charge without any other authorization",
     "no protegidos por derechos de autor",
     "no están protegidos por derechos de autor",
     "não são protegidos por direitos de autor",
@@ -124,18 +137,29 @@ def get_text(url: str) -> str | None:
 
 def rights_section(readme: str) -> str:
     lines = readme.splitlines()
+    heading_terms = re.compile(
+        r"(?:copyright|licen[cs]e|reuse|rights|droits|derechos|direito[s]?|"
+        r"droit d.?auteur|propri[eé]t[eé] intellectuelle|propiedad intelectual|"
+        r"dominio p[uú]blico|domaine public|legal notice|terms of use|conditions of use)",
+        re.I,
+    )
     for i, line in enumerate(lines):
-        if re.match(r"^#{1,4}\s+.*(?:copyright|licen[cs]e|reuse|rights|droits|derechos|direito[s]?|droit d.?auteur|propriete intellectuelle|propiedad intelectual|dominio publico|domaine public|legal notice|terms of use|conditions of use).*", line, re.I):
-            end = i + 1
-            while end < len(lines) and not re.match(r"^#{1,4}\s+", lines[end]):
-                end += 1
-            return "\n".join(lines[i:end])
+        match = re.match(r"^(#{1,6})\s+(.+?)\s*#*\s*$", line)
+        if not match or not heading_terms.search(match.group(2)):
+            continue
+        level = len(match.group(1))
+        end = i + 1
+        while end < len(lines):
+            next_heading = re.match(r"^(#{1,6})\s+", lines[end])
+            if next_heading and len(next_heading.group(1)) <= level:
+                break
+            end += 1
+        return "\n".join(lines[i:end])
     return ""
-
 
 def reuse_permission(readme: str) -> tuple[str | None, str]:
     section = rights_section(readme)
-    probe = section.lower()
+    probe = " ".join(section.lower().split())
     if not section or NONCOMMERCIAL.search(section):
         return None, section[:1400]
     if any(phrase in probe for phrase in ("cc0", "cc by 4.0", "cc-by-4.0", "cc by 3.0", "cc-by-3.0", "open government licence", "open government license")):
