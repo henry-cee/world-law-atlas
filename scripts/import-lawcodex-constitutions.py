@@ -302,14 +302,16 @@ def parse_one_repo(repo: dict, valid_codes: set[str], report: dict, catalog_by_c
             "sections": sections,
         }
         # Preserve manually reviewed content rather than replacing it with later third-party edits.
+        write_new_text = True
         if file_path.exists():
             try:
                 existing = json.loads(file_path.read_text(encoding="utf-8"))
                 if existing.get("documentId") == doc_id and existing.get("sections"):
-                    pass
+                    write_new_text = False
             except Exception:
                 pass
-        file_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        if write_new_text:
+            file_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
 
         source_url = str(meta.get("source") or "")
         if not source_url.startswith("https://"):
