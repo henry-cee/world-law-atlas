@@ -254,21 +254,29 @@ def parse_one_repo(repo: dict, valid_codes: set[str], report: dict, catalog_by_c
         report["skippedRights"].append({"countryCode": code, "repository": f"LawCodex/{name}", "reason": "No clear redistributable licence/public-domain statement in README rights section.", "rightsExcerpt": rights[:400]})
         return
 
-    tree = get_json(f"{API}/repos/LawCodex/{name}/git/trees/{urllib.parse.quote(branch, safe='')}?recursive=1")
-    if not isinstance(tree, dict):
-        report["skippedRepositories"].append({"countryCode": code, "repository": f"LawCodex/{name}", "reason": "Repository tree unavailable."})
-        return
-    tree_rows = tree.get("tree") or []
-    if tree.get("truncated"):
-        report["truncatedTrees"].append(f"LawCodex/{name}")
-
+    # Prefer exact Constitution paths named in each country's own README.
+    # This avoids a tree API request for repos that document their source files.
     candidates = []
-    for item in tree_rows:
-        path = str(item.get("path", ""))
-        if item.get("type") != "blob" or not path.lower().endswith(".md"):
-            continue
-        if PATH_HINT.search(path):
+    for item in re.findall(r"`([^`\\n]+\\.md)`", readme):
+        path = item.strip().lstrip("./")
+        if PATH_HINT.search(path) and path not in candidates:
             candidates.append(path)
+
+    # Some repositories describe folders but omit exact Markdown paths.
+    if not candidates:
+        tree = get_json(f"{API}/repos/LawCodex/{name}/git/trees/{urllib.parse.quote(branch, safe='')}?recursive=1")
+        if not isinstance(tree, dict):
+            report["skippedRepositories"].append({"countryCode": code, "repository": f"LawCodex/{name}", "reason": "README did not name a Constitution file and repository tree was unavailable."})
+            return
+        tree_rows = tree.get("tree") or []
+        if tree.get("truncated"):
+            report["truncatedTrees"].append(f"LawCodex/{name}")
+        for item in tree_rows:
+            path = str(item.get("path", ""))
+            if item.get("type") != "blob" or not path.lower().endswith(".md"):
+                continue
+            if PATH_HINT.search(path):
+                candidates.append(path)
     for path in candidates:
         raw_url = f"{RAW}/LawCodex/{name}/{branch}/{urllib.parse.quote(path, safe='/')}"
         raw = get_text(raw_url)
