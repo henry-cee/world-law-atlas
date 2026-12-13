@@ -1,6 +1,6 @@
 
 const $ = id => document.getElementById(id);
-const S = { countries: [], ng: null, places: [], worldManifest: null, index: [], searchShards: {}, boundarySearchShards: {}, cscSearchShards: {}, aliasSearchShards: {}, searchCandidates: [], countryPacks: {}, loadingCountryPacks: {}, countryAdminIndexes: {}, loadingCountryAdminIndexes: {}, countrySupplementalPacks: {}, loadingCountrySupplementalPacks: {}, stateLookupSequence: 0, legalRegistry: {schemaVersion:1,jurisdictions:[]}, page: "home", stack: [], chats: [], activeChat: null, theme: "system" };
+const S = { countries: [], ng: null, places: [], worldManifest: null, index: [], searchShards: {}, boundarySearchShards: {}, cscSearchShards: {}, aliasSearchShards: {}, searchCandidates: [], countryPacks: {}, loadingCountryPacks: {}, countryAdminIndexes: {}, loadingCountryAdminIndexes: {}, countrySupplementalPacks: {}, loadingCountrySupplementalPacks: {}, stateLookupSequence: 0, legalRegistry: {schemaVersion:1,jurisdictions:[]}, constitutionCatalog: {schemaVersion:1,entries:[],discoverySources:[]}, page: "home", stack: [], chats: [], activeChat: null, theme: "system" };
 const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const country = code => S.countries.find(x => x.alpha2 === code);
 const stateById = id => S.ng && S.ng.states.find(x => x.id === id);
@@ -685,6 +685,43 @@ function safeLegalUrl(value){
   const url=String(value||"").trim();
   return /^https:\/\//i.test(url)?url:"";
 }
+
+function constitutionCatalogEntry(c){
+  return (S.constitutionCatalog?.entries||[]).find(item=>String(item.countryCode||"").toUpperCase()===String(c?.alpha2||"").toUpperCase())||null;
+}
+function renderConstitutionCollection(c){
+  const entry=constitutionCatalogEntry(c);
+  const docs=Array.isArray(entry?.documents)?entry.documents:[];
+  const verified=docs.filter(doc=>doc&&doc.verificationStatus==="verified"&&safeLegalUrl(doc.officialSourceUrl));
+  const docCards=verified.map(doc=>{
+    const metadata=[doc.originalLanguage?"Original language: "+doc.originalLanguage:"",doc.effectiveDate?"Effective: "+doc.effectiveDate:"",doc.currentStatus||"",doc.lastVerified?"Verified: "+doc.lastVerified:""].filter(Boolean);
+    const localPath=String(doc.localTextPath||"");
+    const canReadLocal=/^\.\/data\/legal\/constitutions\/[A-Za-z0-9._/-]+$/.test(localPath)&&!localPath.includes("..")&&doc.reusePermission&&doc.reusePermission!=="link-only";
+    return '<article class="extra-law-record constitution-record"><div class="extra-law-record-top"><strong>'+esc(doc.title||"Constitutional instrument")+'</strong><span>'+esc(doc.documentType||"Constitutional document")+'</span></div>'+
+      '<p>'+esc(doc.summary||"Verified constitutional instrument.")+'</p>'+
+      '<div class="extra-law-meta">'+metadata.map(x=>'<span>'+esc(x)+'</span>').join("")+'</div>'+
+      (canReadLocal?'<a href="'+esc(localPath)+'">Read text in World Law Atlas ↗</a> ':"")+
+      '<a href="'+esc(safeLegalUrl(doc.officialSourceUrl))+'" target="_blank" rel="noopener noreferrer">Open official source ↗</a></article>';
+  }).join("");
+  const sources=(S.constitutionCatalog?.discoverySources||[]).filter(source=>safeLegalUrl(source.url)).map(source=>
+    '<a href="'+esc(safeLegalUrl(source.url))+'" target="_blank" rel="noopener noreferrer">'+esc(source.name||"Research source")+' ↗</a>'
+  ).join("");
+  const status=entry?.coverageStatus||"research-pending";
+  const statusLabel=status==="official-text-verified"?"Official text verified":status==="framework-verified-no-single-text"?"Constitutional framework verified":status==="conflicting-authoritative-sources"?"Conflicting sources require review":status==="source-unavailable-after-review"?"Authoritative source unavailable after review":status==="source-candidate-found"?"Candidate source found":"Research pending";
+  const intro=verified.length
+    ? '<div class="extra-law-list">'+docCards+'</div>'
+    : '<div class="empty-panel"><strong>No verified constitutional text is published for '+esc(c.name)+' yet.</strong><p>This is an outstanding research and verification task. It does not mean that '+esc(c.name)+' has no constitution or constitutional framework.</p></div>';
+  return '<h2 class="section-title">Current constitutional instruments</h2>'+
+    '<p class="section-description">Only instruments verified against an authoritative source are displayed as verified. Historical texts, drafts and translations must be labelled separately.</p>'+
+    '<div class="detail-list constitution-status-list"><div class="detail-row"><span>Coverage status</span><span>'+esc(statusLabel)+'</span></div>'+
+    '<div class="detail-row"><span>Constitutional system</span><span>'+esc(entry?.constitutionalSystemType&&entry.constitutionalSystemType!=="not-yet-classified"?entry.constitutionalSystemType:"Not yet classified")+'</span></div>'+
+    '<div class="detail-row"><span>Last official-source review</span><span>'+esc(entry?.lastVerified||"Not yet reviewed")+'</span></div></div>'+
+    intro+
+    '<h2 class="section-title">Research references</h2>'+
+    '<p class="section-description">These are discovery and research references, not proof that a current official text has been verified for this jurisdiction.</p>'+
+    (sources?'<div class="extra-law-sources constitution-sources">'+sources+'</div>':"")+
+    '<div class="notice-panel constitution-rights-note"><span class="notice-icon">ⓘ</span><p>World Law Atlas links to third-party constitutional collections where appropriate. It does not copy or republish a source text unless the text’s reuse rights permit it. Official source, amendments, current status and language must be recorded before publication.</p></div>';
+}
 function jurisdictionTools(p,c){
   const j=jurisdictionContext(p,c);if(!j)return "";
   return '<section class="jurisdiction-tools" aria-label="Jurisdiction legal resources">'+
@@ -771,6 +808,10 @@ function renderLocation(){
       (sourceLinks?'<h3 class="section-title">Sources reviewed</h3><div class="extra-law-sources">'+sourceLinks+'</div>':"")+
       '<h2 class="section-title">Country-wide legal framework</h2><p class="section-description">The country constitution and national legislation apply alongside any valid subnational rules.</p><div class="jurisdiction-national-links jurisdiction-national-links-page"><button class="outline-button country-law-button" data-action="constitution">'+esc(c.name)+' Constitution</button><button class="outline-button country-law-button" data-action="national-laws">'+esc(c.name)+' National Laws &amp; Rules</button></div>'+
       notice("A legal instrument appears here only after its issuing authority, official source, jurisdiction, effective date and current status have been checked.","Verification policy");
+  } else if(p.type==="constitution"){
+    bc.push({name:"National constitution"});
+    h=hero("NATIONAL CONSTITUTION","Constitution of "+c.name,"Explore this jurisdiction’s current constitutional text or constitutional framework, verified against authoritative sources.",c.flag,[c.region||"Region unclassified",c.independent?"Independent state":"Country / area"]);
+    body=renderConstitutionCollection(c);
   } else {
     const names={"constitution":"National constitution","national-laws":"National laws & regulations","state-constitution":"State constitution","state-laws":"State laws & regulations","local-places":"Cities & local areas","subdivisions":"States, provinces & regions"};
     const title=names[p.type]||"Legal collection"; bc.push({name:title});
@@ -1440,10 +1481,12 @@ async function init(){
       fetch("./data/world-jurisdictions.json").then(r=>{if(!r.ok)throw Error("World data unavailable");return r.json();}),
       fetch("./data/nigeria-administrative-divisions.json").then(r=>{if(!r.ok)throw Error("Nigeria data unavailable");return r.json();}),
       fetch("./data/legal/registry.json").then(r=>r.ok?r.json():{schemaVersion:1,jurisdictions:[]}).catch(()=>({schemaVersion:1,jurisdictions:[]})),
-      fetch("./data/nigeria-populated-places.json").then(r=>r.ok?r.json():null).catch(()=>null)
+      fetch("./data/nigeria-populated-places.json").then(r=>r.ok?r.json():null).catch(()=>null),
+      fetch("./data/legal/constitution-catalog.json").then(r=>r.ok?r.json():{schemaVersion:1,entries:[],discoverySources:[]}).catch(()=>({schemaVersion:1,entries:[],discoverySources:[]}))
     ]);
     S.countries=loaded[0];S.ng=loaded[1];S.legalRegistry=loaded[2]||{schemaVersion:1,jurisdictions:[]};
     S.places=Array.isArray(loaded[3]?.records)?loaded[3].records:[];
+    S.constitutionCatalog=loaded[4]||{schemaVersion:1,entries:[],discoverySources:[]};
     try{
       const manifestResponse=await fetch("./data/place-search/manifest.json");
       if(manifestResponse.ok)S.worldManifest=await manifestResponse.json();
